@@ -1,5 +1,5 @@
 OpenShadingLanguage 1.00
-# Compiled by oslc 1.13.5.0dev
+# Compiled by oslc 1.13.7.0dev
 # options: -q -IC:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders -IC:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders -IC:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders -o C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl-build/src/shaders/metal.oso
 surface metal	%meta{string,help,"Shiny metallic material"} 
 param	float	Ks	1		%meta{string,help,"Specular scaling"} %meta{float,min,0} %meta{float,max,1}  %read{1,1} %write{2147483647,-1}
