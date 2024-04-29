@@ -1,6 +1,6 @@
 # Python temporary paths.
 __pycache__/
-*.py[cod]
+*.py[co]
 
 # Temporary Blender files.
 blendcache_*
