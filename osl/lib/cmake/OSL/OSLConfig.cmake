@@ -31,17 +31,17 @@ endmacro()
 include(CMakeFindDependencyMacro)
 
 # add here all the find_dependency() whenever switching to config based dependencies
-if (3.2.1 VERSION_GREATER_EQUAL 3.0)
+if (3.2.4 VERSION_GREATER_EQUAL 3.0)
     find_dependency(Imath 3.1.7)
-elseif (3.2.1 VERSION_GREATER_EQUAL 2.4 AND 1)
-    find_dependency(IlmBase 3.2.1)
-    find_dependency(OpenEXR 3.2.1)
+elseif (3.2.4 VERSION_GREATER_EQUAL 2.4 AND 1)
+    find_dependency(IlmBase 3.2.4)
+    find_dependency(OpenEXR 3.2.4)
     find_dependency(ZLIB 1.2.13)  # Because OpenEXR doesn't do it
     find_dependency(Threads)  # Because OpenEXR doesn't do it
 endif ()
 
 
-find_dependency(OpenImageIO 2.5.6.0 REQUIRED)
+find_dependency(OpenImageIO 2.5.11.0 REQUIRED)
 
 # Compute the installation prefix relative to this file
 get_filename_component(_IMPORT_PREFIX "${CMAKE_CURRENT_LIST_DIR}/../../../" ABSOLUTE)

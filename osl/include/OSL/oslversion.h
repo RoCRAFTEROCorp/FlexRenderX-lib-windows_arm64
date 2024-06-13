@@ -30,7 +30,7 @@
 #define OSL_LIBRARY_VERSION_MINOR 13
 #define OSL_LIBRARY_VERSION_PATCH 7
 #define OSL_LIBRARY_VERSION_TWEAK 0
-#define OSL_LIBRARY_VERSION_RELEASE_TYPE dev
+#define OSL_LIBRARY_VERSION_RELEASE_TYPE 
 
 #define OSL_LIBRARY_VERSION_CODE (10000 * OSL_VERSION_MAJOR + \
                                     100 * OSL_VERSION_MINOR + \
@@ -66,13 +66,13 @@
 
 
 // Establish the name spaces
-namespace OSL_v1_13_7 { }
-namespace OSL = OSL_v1_13_7;
+namespace OSL_v1_13 { }
+namespace OSL = OSL_v1_13;
 
 // Macros to use in each file to enter and exit the right name spaces.
-#define OSL_NAMESPACE OSL_v1_13_7
-#define OSL_NAMESPACE_STRING "OSL_v1_13_7"
-#define OSL_NAMESPACE_ENTER namespace OSL_v1_13_7 {
+#define OSL_NAMESPACE OSL_v1_13
+#define OSL_NAMESPACE_STRING "OSL_v1_13"
+#define OSL_NAMESPACE_ENTER namespace OSL_v1_13 {
 #define OSL_NAMESPACE_EXIT }
 
 

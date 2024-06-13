@@ -60,8 +60,8 @@ add_library(OpenImageIO::OpenImageIO_Util SHARED IMPORTED)
 
 set_target_properties(OpenImageIO::OpenImageIO_Util PROPERTIES
   INTERFACE_COMPILE_FEATURES "cxx_std_14"
-  INTERFACE_INCLUDE_DIRECTORIES "${_IMPORT_PREFIX}/include;C:/bln-lib/build/S/VS1564R/Release/fmt/include"
-  INTERFACE_LINK_LIBRARIES "\$<TARGET_NAME_IF_EXISTS:Threads::Threads>;\$<TARGET_NAME_IF_EXISTS:Imath::Imath>;\$<TARGET_NAME_IF_EXISTS:Imath::Half>;\$<TARGET_NAME_IF_EXISTS:IlmBase::Imath>;\$<TARGET_NAME_IF_EXISTS:IlmBase::Half>;\$<TARGET_NAME_IF_EXISTS:IlmBase::Iex>;\$<TARGET_NAME_IF_EXISTS:fmt::fmt>"
+  INTERFACE_INCLUDE_DIRECTORIES "${_IMPORT_PREFIX}/include"
+  INTERFACE_LINK_LIBRARIES "\$<TARGET_NAME_IF_EXISTS:Threads::Threads>;\$<TARGET_NAME_IF_EXISTS:Imath::Imath>;\$<TARGET_NAME_IF_EXISTS:Imath::Half>;\$<TARGET_NAME_IF_EXISTS:IlmBase::Imath>;\$<TARGET_NAME_IF_EXISTS:IlmBase::Half>;\$<TARGET_NAME_IF_EXISTS:IlmBase::Iex>"
 )
 
 # Create imported target OpenImageIO::OpenImageIO

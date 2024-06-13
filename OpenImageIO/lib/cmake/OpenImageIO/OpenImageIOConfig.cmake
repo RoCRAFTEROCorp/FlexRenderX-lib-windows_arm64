@@ -32,13 +32,13 @@ include(CMakeFindDependencyMacro)
 
 # add here all the find_dependency() whenever switching to config based dependencies
 if (NOT OFF AND NOT OPENIMAGEIO_CONFIG_DO_NOT_FIND_IMATH)
-    if (3.2.1 VERSION_GREATER_EQUAL 3.0)
+    if (3.2.4 VERSION_GREATER_EQUAL 3.0)
         find_dependency(Imath 3.1.7
                         HINTS C:/bln-lib/build/S/VS1564R/Release/imath/lib/cmake/Imath)
-    elseif (3.2.1 VERSION_GREATER_EQUAL 2.4 AND 1)
-        find_dependency(IlmBase 3.2.1
+    elseif (3.2.4 VERSION_GREATER_EQUAL 2.4 AND 1)
+        find_dependency(IlmBase 3.2.4
                         HINTS  C:/bln-lib/build/S/VS1564R/Release/openexr/lib/cmake/OpenEXR)
-        find_dependency(OpenEXR 3.2.1
+        find_dependency(OpenEXR 3.2.4
                         HINTS C:/bln-lib/build/S/VS1564R/Release/openexr/lib/cmake/OpenEXR)
         find_dependency(ZLIB 1.2.13)  # Because OpenEXR doesn't do it
         find_dependency(Threads)  # Because OpenEXR doesn't do it
@@ -59,6 +59,9 @@ if (NOT ON)
     endif()
     if (TRUE)
         find_dependency(PNG)
+    endif()
+    if ()
+        find_dependency(DCMTK)
     endif()
     # The following have the same problem except that INTERFACE_LINK_LIBRARIES use
     # TARGET_NAME_IF_EXISTS, so the error only happens on link time.

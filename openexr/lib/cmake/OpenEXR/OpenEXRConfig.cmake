@@ -32,11 +32,15 @@ include(CMakeFindDependencyMacro)
 set(openexr_needthreads ON)
 if (openexr_needthreads)
   set(THREADS_PREFER_PTHREAD_FLAG ON)
-  find_dependency(Threads REQUIRED)
+  find_dependency(Threads)
 endif()
 unset(openexr_needthreads)
 
-find_dependency(Imath REQUIRED)
+find_dependency(Imath)
+
+if (1)
+  find_dependency(libdeflate)
+endif()
 
 include("${CMAKE_CURRENT_LIST_DIR}/OpenEXRTargets.cmake")
 check_required_components("OpenEXR")

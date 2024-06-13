@@ -19,7 +19,7 @@ set(CMAKE_IMPORT_FILE_VERSION 1)
 set(_cmake_targets_defined "")
 set(_cmake_targets_not_defined "")
 set(_cmake_expected_targets "")
-foreach(_cmake_expected_target IN ITEMS pcre_static ftoa_static UTF_static buffer_static MathMLSolver_static OpenCOLLADABaseUtils_static OpenCOLLADAFramework_static GeneratedSaxParser_static OpenCOLLADASaxFrameworkLoader_static OpenCOLLADAStreamWriter_static)
+foreach(_cmake_expected_target IN ITEMS ftoa_static UTF_static buffer_static MathMLSolver_static OpenCOLLADABaseUtils_static OpenCOLLADAFramework_static GeneratedSaxParser_static OpenCOLLADASaxFrameworkLoader_static OpenCOLLADAStreamWriter_static)
   list(APPEND _cmake_expected_targets "${_cmake_expected_target}")
   if(TARGET "${_cmake_expected_target}")
     list(APPEND _cmake_targets_defined "${_cmake_expected_target}")
@@ -48,9 +48,6 @@ unset(_cmake_expected_targets)
 
 # The installation prefix configured by this project.
 set(_IMPORT_PREFIX "C:/bln-lib/build/S/VS1564D/Debug/opencollada")
-
-# Create imported target pcre_static
-add_library(pcre_static STATIC IMPORTED)
 
 # Create imported target ftoa_static
 add_library(ftoa_static STATIC IMPORTED)
