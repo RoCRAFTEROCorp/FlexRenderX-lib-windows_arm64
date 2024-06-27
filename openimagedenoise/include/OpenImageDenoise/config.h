@@ -7,7 +7,7 @@
 #define OIDN_VERSION_MINOR 3
 #define OIDN_VERSION_PATCH 0
 #define OIDN_VERSION 20300
-#define OIDN_VERSION_STRING "2.3.0-beta"
+#define OIDN_VERSION_STRING "2.3.0"
 
 /* #undef OIDN_API_NAMESPACE */
 /* #undef OIDN_STATIC_LIB */
