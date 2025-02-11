@@ -30,7 +30,7 @@ if (NOT ON) # NOT ON
     ########################
 
     if (NOT TARGET expat::expat)
-        find_dependency(expat 2.5.0)
+        find_dependency(expat 2.6.4)
     endif()
 
     if (NOT TARGET Imath::Imath)
@@ -53,10 +53,10 @@ if (NOT ON) # NOT ON
         # ZLIB_VERSION_STRING is still available for backward compatibility.
         # See https://cmake.org/cmake/help/git-stage/module/FindZLIB.html
 
-        if (1.2.13) # 1.2.13
-            find_dependency(ZLIB 1.2.13)
+        if (1.3.1) # 1.3.1
+            find_dependency(ZLIB 1.3.1)
         else()
-            find_dependency(ZLIB 1.2.13)
+            find_dependency(ZLIB 1.3.1)
         endif()
     endif()
 

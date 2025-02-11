@@ -1,25 +1,8 @@
 //
 // Copyright 2016 Pixar
 //
-// Licensed under the Apache License, Version 2.0 (the "Apache License")
-// with the following modification; you may not use this file except in
-// compliance with the Apache License and the following modification to it:
-// Section 6. Trademarks. is deleted and replaced with:
-//
-// 6. Trademarks. This License does not grant permission to use the trade
-//    names, trademarks, service marks, or product names of the Licensor
-//    and its affiliates, except as required to comply with Section 4(c) of
-//    the License and to reproduce the content of the NOTICE file.
-//
-// You may obtain a copy of the Apache License at
-//
-//     http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the Apache License with the above modification is
-// distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
-// KIND, either express or implied. See the Apache License for the specific
-// language governing permissions and limitations under the Apache License.
+// Licensed under the terms set forth in the LICENSE.txt file available at
+// https://openusd.org/license.
 //
 #ifndef PXR_BASE_ARCH_ATTRIBUTES_H
 #define PXR_BASE_ARCH_ATTRIBUTES_H
@@ -176,6 +159,7 @@ PXR_NAMESPACE_OPEN_SCOPE
 #   define ARCH_SCANF_FUNCTION(_fmt, _firstArg)	\
         __attribute__((format(scanf, _fmt, _firstArg)))
 #   define ARCH_NOINLINE __attribute__((noinline))
+#   define ARCH_ALWAYS_INLINE __attribute__((always_inline))
 #   define ARCH_UNUSED_ARG   __attribute__ ((unused))
 #   define ARCH_UNUSED_FUNCTION __attribute__((unused))
 #   define ARCH_USED_FUNCTION __attribute__((used))
@@ -186,6 +170,7 @@ PXR_NAMESPACE_OPEN_SCOPE
 #   define ARCH_PRINTF_FUNCTION(_fmt, _firstArg)
 #   define ARCH_SCANF_FUNCTION(_fmt, _firstArg)
 #   define ARCH_NOINLINE // __declspec(noinline)
+#   define ARCH_ALWAYS_INLINE
 #   define ARCH_UNUSED_ARG
 #   define ARCH_UNUSED_FUNCTION
 #   define ARCH_USED_FUNCTION
@@ -242,22 +227,22 @@ struct Arch_ConstructorEntry {
     unsigned int priority:8;    // Priority of function
 };
 
-// Emit a Arch_ConstructorEntry in the __Data,pxrctor section.
+// Emit a Arch_ConstructorEntry in the __Data,pxbctor section.
 #   define ARCH_CONSTRUCTOR(_name, _priority, ...)                             \
     static void _name(__VA_ARGS__);                                            \
     static const Arch_ConstructorEntry _ARCH_CAT_NOEXPAND(arch_ctor_, _name)   \
-        __attribute__((used, section("__DATA,pxrctor"))) = {                   \
+        __attribute__((used, section("__DATA,pxbctor"))) = {            \
         reinterpret_cast<Arch_ConstructorEntry::Type>(&_name),                 \
         static_cast<unsigned>(PXR_VERSION),                                    \
         _priority                                                              \
     };                                                                         \
     static void _name(__VA_ARGS__)
     
-// Emit a Arch_ConstructorEntry in the __Data,pxrdtor section.
+// Emit a Arch_ConstructorEntry in the __Data,pxbdtor section.
 #   define ARCH_DESTRUCTOR(_name, _priority, ...)                              \
     static void _name(__VA_ARGS__);                                            \
     static const Arch_ConstructorEntry _ARCH_CAT_NOEXPAND(arch_dtor_, _name)   \
-        __attribute__((used, section("__DATA,pxrdtor"))) = {                   \
+        __attribute__((used, section("__DATA,pxbdtor"))) = {            \
         reinterpret_cast<Arch_ConstructorEntry::Type>(&_name),                 \
         static_cast<unsigned>(PXR_VERSION),                                    \
         _priority                                                              \
@@ -269,10 +254,10 @@ struct Arch_ConstructorEntry {
 // The used attribute is required to prevent these apparently unused functions
 // from being removed by the linker.
 #   define ARCH_CONSTRUCTOR(_name, _priority, ...) \
-        __attribute__((used, section(".pxrctor"), constructor((_priority) + 100))) \
+        __attribute__((used, section(".pxbctor"), constructor((_priority) + 100))) \
         static void _name(__VA_ARGS__)
 #   define ARCH_DESTRUCTOR(_name, _priority, ...) \
-        __attribute__((used, section(".pxrdtor"), destructor((_priority) + 100))) \
+        __attribute__((used, section(".pxbdtor"), destructor((_priority) + 100))) \
         static void _name(__VA_ARGS__)
 
 #elif defined(ARCH_OS_WINDOWS)
@@ -289,8 +274,8 @@ struct Arch_ConstructorEntry {
     };
 
 // Declare the special sections.
-#   pragma section(".pxrctor", read)
-#   pragma section(".pxrdtor", read)
+#   pragma section(".pxbctor", read)
+#   pragma section(".pxbdtor", read)
 
 // Objects of this type run the ARCH_CONSTRUCTOR and ARCH_DESTRUCTOR functions
 // for the library containing the object in the c'tor and d'tor, respectively.
@@ -300,14 +285,14 @@ struct Arch_ConstructorInit {
     ARCH_API ~Arch_ConstructorInit();
 };
 
-// Emit a Arch_ConstructorEntry in the .pxrctor section.  The namespace and
+// Emit a Arch_ConstructorEntry in the .pxbctor section.  The namespace and
 // extern are to convince the compiler and linker to leave the object in the
 // final library/executable instead of stripping it out.  In clang/gcc we use
 // __attribute__((used)) to do that.
 #   define ARCH_CONSTRUCTOR(_name, _priority, ...)                             \
     static void _name(__VA_ARGS__);                                            \
     namespace {                                                                \
-    __declspec(allocate(".pxrctor"))                                           \
+    __declspec(allocate(".pxbctor"))                                    \
     extern const Arch_ConstructorEntry                                         \
     _ARCH_CAT_NOEXPAND(arch_ctor_, _name) = {                                  \
         reinterpret_cast<Arch_ConstructorEntry::Type>(&_name),                 \
@@ -318,11 +303,11 @@ struct Arch_ConstructorInit {
     _ARCH_ENSURE_PER_LIB_INIT(Arch_ConstructorInit, _archCtorInit);            \
     static void _name(__VA_ARGS__)
 
-    // Emit a Arch_ConstructorEntry in the .pxrdtor section.
+    // Emit a Arch_ConstructorEntry in the .pxbdtor section.
 #   define ARCH_DESTRUCTOR(_name, _priority, ...)                              \
     static void _name(__VA_ARGS__);                                            \
     namespace {                                                                \
-    __declspec(allocate(".pxrdtor"))                                           \
+    __declspec(allocate(".pxbdtor"))                                    \
     extern const Arch_ConstructorEntry                                         \
     _ARCH_CAT_NOEXPAND(arch_dtor_, _name) = {                                  \
         reinterpret_cast<Arch_ConstructorEntry::Type>(&_name),                 \

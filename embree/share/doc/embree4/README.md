@@ -1,4 +1,4 @@
-% Embree: High Performance Ray Tracing Kernels 4.3.2
+% Embree: High Performance Ray Tracing Kernels 4.3.3
 % Intel Corporation
 
 Intel® Embree Overview
@@ -100,7 +100,7 @@ Windows Installation
 --------------------
 
 A pre-built version of Embree for Windows is provided as a ZIP archive
-[embree-4.3.2.x64.windows.zip](https://github.com/embree/embree/releases/download/v4.3.2/embree-4.3.2.x64.windows.zip). After
+[embree-4.3.3.x64.windows.zip](https://github.com/embree/embree/releases/download/v4.3.3/embree-4.3.3.x64.windows.zip). After
 unpacking this ZIP file, you should set the path to the `lib` folder
 manually to your `PATH` environment variable for applications to find
 Embree.
@@ -110,13 +110,13 @@ Linux Installation
 ------------------
 
 A pre-built version of Embree for Linux is provided as a `tar.gz` archive:
-[embree-4.3.2.x86_64.linux.tar.gz](https://github.com/embree/embree/releases/download/v4.3.2/embree-4.3.2.x86_64.linux.tar.gz). Unpack
+[embree-4.3.3.x86_64.linux.tar.gz](https://github.com/embree/embree/releases/download/v4.3.3/embree-4.3.3.x86_64.linux.tar.gz). Unpack
 this file using `tar` and source the provided `embree-vars.sh` (if you
 are using the bash shell) or `embree-vars.csh` (if you are using the C
 shell) to set up the environment properly:
 
-    tar xzf embree-4.3.2.x86_64.linux.tar.gz
-    source embree-4.3.2.x86_64.linux/embree-vars.sh
+    tar xzf embree-4.3.3.x86_64.linux.tar.gz
+    source embree-4.3.3.x86_64.linux/embree-vars.sh
 
 We recommend adding a relative `RPATH` to your application that points
 to the location where Embree (and TBB) can be found, e.g. `$ORIGIN/../lib`.
@@ -126,12 +126,12 @@ macOS Installation
 ------------------
 
 The macOS version of Embree is also delivered as a ZIP file:
-[embree-4.3.2.x86_64.macosx.zip](https://github.com/embree/embree/releases/download/v4.3.2/embree-4.3.2.x86_64.macosx.zip). Unpack
+[embree-4.3.3.x86_64.macosx.zip](https://github.com/embree/embree/releases/download/v4.3.3/embree-4.3.3.x86_64.macosx.zip). Unpack
 this file using `tar` and source the provided `embree-vars.sh` (if you
 are using the bash shell) or `embree-vars.csh` (if you are using the C
 shell) to set up the environment properly:
 
-    unzip embree-4.3.2.x64.macosx.zip    source embree-4.3.2.x64.macosx/embree-vars.sh
+    unzip embree-4.3.3.x64.macosx.zip    source embree-4.3.3.x64.macosx/embree-vars.sh
 
 If you want to ship Embree with your application, please use the Embree
 library of the provided ZIP file. The library name of that Embree
@@ -156,7 +156,7 @@ set the `TBB_DIR` variable to the path containing `TBB-config.cmake` of a local
 TBB install, in case you do not have TBB installed globally on your system,
 e.g:
 
-    cmake -D embree_DIR=path_to_embree_package/lib/cmake/embree-4.3.2/ \
+    cmake -D embree_DIR=path_to_embree_package/lib/cmake/embree-4.3.3/ \
           -D TBB_DIR=path_to_tbb_package/lib/cmake/tbb/ \
           ..
 
@@ -257,7 +257,7 @@ Embree is released with a bundle of tests in an optional testing package.
 To run these tests extract the testing package in the same folder as your embree installation.
 e.g.:
     
-    tar -xzf embree-4.3.2-testing.zip -C /path/to/installed/embree
+    tar -xzf embree-4.3.3-testing.zip -C /path/to/installed/embree
 
 The tests are extracted into a new folder inside you embree installation and can be run with:
 
@@ -470,6 +470,11 @@ your Intel Xe HPG/HPC GPUs from here
 [https://dgpu-docs.intel.com/](https://dgpu-docs.intel.com/). Follow
 the driver installation instructions for your graphics card and
 operating system.
+
+After installing the drivers you have to install an additional package
+manually using
+
+    sudo apt install intel-level-zero-gpu-raytracing
 
 
 Windows
@@ -1936,11 +1941,27 @@ Possible error codes returned by `rtcGetDeviceError` are:
 -   `RTC_ERROR_CANCELLED`: The operation got canceled by a memory
     monitor callback or progress monitor callback function.
 
+-   `RTC_ERROR_LEVEL_ZERO_RAYTRACING_SUPPORT_MISSING`: This error can
+    occur when creating an Embree device with SYCL support using
+    `rtcNewSYCLDevice` fails. This error probably means that the GPU
+    driver is to old or not installed properly. Install a new GPU
+    driver and on Linux make sure that the package
+    `intel-level-zero-gpu-raytracing` is installed. For general driver
+    installation information for Linux refer to
+    <https://dgpu-docs.intel.com>.
+
 When the device construction fails, `rtcNewDevice` returns `NULL` as
 device. To detect the error code of a such a failed device
 construction, pass `NULL` as device to the `rtcGetDeviceError`
 function. For all other invocations of `rtcGetDeviceError`, a proper
 device pointer must be specified.
+
+The API function `rtcGetDeviceLastErrorMessage` can be used to get more
+details about the last `RTCError` a `RTCDevice` encountered.
+
+For convenient reporting of a `RTCError`, the API function
+`rtcGetErrorString` can be used, which returns a string representation
+of a given `RTCError`.
 
 #### EXIT STATUS {#exit-status}
 
@@ -1948,7 +1969,85 @@ Returns the error code for the device.
 
 #### SEE ALSO {#see-also}
 
-[rtcSetDeviceErrorFunction]
+[rtcSetDeviceErrorFunction], [rtcGetDeviceLastErrorMessage],
+[rtcGetErrorString]
+
+```{=tex}
+
+```
+rtcGetDeviceLastErrorMessage
+----------------------------
+
+#### NAME {#name}
+
+    rtcGetDeviceLastErrorMessage - returns a message corresponding
+      to the last error code
+
+#### SYNOPSIS {#synopsis}
+
+    #include <embree4/rtcore.h>
+
+    const char* rtcGetDeviceLastErrorMessage(RTCDevice device);
+
+#### DESCRIPTION {#description}
+
+This function can be used to get a message corresponding to the last
+error code (returned by `rtcGetDeviceError`) which often provides
+details about the error that happened. The message is the same as the
+message that will written to console when verbosity is \> 0 or which is
+passed as the `str` argument of the `RTCErrorFunction` (see
+[rtcSetDeviceErrorFunction]). However, when device construction fails
+this is the only way to get additional information about the error. In
+this case, `rtcNewDevice` returns `NULL` as device. To query the error
+message for such a failed device construction, pass `NULL` as device to
+the `rtcGetDeviceLastErrorMessage` function. For all other invocations
+of `rtcGetDeviceLastErrorMessage`, a proper device pointer must be
+specified.
+
+#### EXIT STATUS {#exit-status}
+
+Returns a message corresponding to the last error code.
+
+#### SEE ALSO {#see-also}
+
+[rtcGetDeviceError], [rtcSetDeviceErrorFunction]
+
+```{=tex}
+
+```
+rtcGetErrorString
+-----------------
+
+#### NAME {#name}
+
+    rtcGetErrorString - returns a string representation
+      of a given RTCError
+
+#### SYNOPSIS {#synopsis}
+
+    #include <embree4/rtcore.h>
+
+    const char* rtcGetErrorString(RTCError code);
+
+#### DESCRIPTION {#description}
+
+Returns a string representation for a `RTCError` error code. For
+example, for the `RTCError` RTC\_ERROR\_UNKNOWN this function will
+return the string "Unknown Error". This is purely a convenience
+function for printing error information on the user side.
+
+The returned strings should not be used for comparing different
+`RTCError` error codes or make other decisions based on the type of
+error that occurred. For such things only the `RTCError` enum values
+should be used.
+
+#### EXIT STATUS {#exit-status}
+
+Returns a string representation of a given `RTCError` error code.
+
+#### SEE ALSO {#see-also}
+
+[rtcGetDeviceError]
 
 ```{=tex}
 

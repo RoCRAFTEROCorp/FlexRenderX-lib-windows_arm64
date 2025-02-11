@@ -28,7 +28,7 @@ using ConstImagePtr = shared_ptr<const Image>;
 /// A map from strings to images.
 using ImageMap = std::unordered_map<string, ImagePtr>;
 
-/// A vetor of images.
+/// A vector of images.
 using ImageVec = std::vector<ImagePtr>;
 
 /// A pair of images.
@@ -47,10 +47,12 @@ class MX_RENDER_API Image
   public:
     enum class BaseType
     {
-        UINT8 = 0,
-        UINT16 = 1,
-        HALF = 2,
-        FLOAT = 3
+        UINT8,
+        INT8,
+        UINT16,
+        INT16,
+        HALF,
+        FLOAT
     };
 
   public:
@@ -145,6 +147,10 @@ class MX_RENDER_API Image
 
     /// Apply a 7x7 Gaussian blur to this image, returning a new blurred image.
     ImagePtr applyGaussianBlur();
+
+    /// Downsample this image by an integer factor using a box filter,
+    /// returning the new reduced image.
+    ImagePtr applyBoxDownsample(unsigned int factor);
 
     /// Split this image by the given luminance threshold, returning the
     /// resulting underflow and overflow images.

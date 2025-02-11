@@ -59,18 +59,18 @@ endif()
 add_library(OpenImageIO::OpenImageIO_Util SHARED IMPORTED)
 
 set_target_properties(OpenImageIO::OpenImageIO_Util PROPERTIES
-  INTERFACE_COMPILE_FEATURES "cxx_std_14"
+  INTERFACE_COMPILE_FEATURES "cxx_std_17"
   INTERFACE_INCLUDE_DIRECTORIES "${_IMPORT_PREFIX}/include"
-  INTERFACE_LINK_LIBRARIES "\$<TARGET_NAME_IF_EXISTS:Threads::Threads>;\$<TARGET_NAME_IF_EXISTS:Imath::Imath>;\$<TARGET_NAME_IF_EXISTS:Imath::Half>;\$<TARGET_NAME_IF_EXISTS:IlmBase::Imath>;\$<TARGET_NAME_IF_EXISTS:IlmBase::Half>;\$<TARGET_NAME_IF_EXISTS:IlmBase::Iex>"
+  INTERFACE_LINK_LIBRARIES "\$<TARGET_NAME_IF_EXISTS:Threads::Threads>"
 )
 
 # Create imported target OpenImageIO::OpenImageIO
 add_library(OpenImageIO::OpenImageIO SHARED IMPORTED)
 
 set_target_properties(OpenImageIO::OpenImageIO PROPERTIES
-  INTERFACE_COMPILE_FEATURES "cxx_std_14"
-  INTERFACE_INCLUDE_DIRECTORIES "${_IMPORT_PREFIX}/include;C:/bln-lib/build/S/VS1564R/Release/openexr/include"
-  INTERFACE_LINK_LIBRARIES "OpenImageIO::OpenImageIO_Util;\$<TARGET_NAME_IF_EXISTS:Imath::Imath>;\$<TARGET_NAME_IF_EXISTS:Imath::Half>;\$<TARGET_NAME_IF_EXISTS:IlmBase::Imath>;\$<TARGET_NAME_IF_EXISTS:IlmBase::Half>;\$<TARGET_NAME_IF_EXISTS:IlmBase::Iex>"
+  INTERFACE_COMPILE_FEATURES "cxx_std_17"
+  INTERFACE_INCLUDE_DIRECTORIES "${_IMPORT_PREFIX}/include"
+  INTERFACE_LINK_LIBRARIES "OpenImageIO::OpenImageIO_Util"
 )
 
 # Create imported target OpenImageIO::iconvert

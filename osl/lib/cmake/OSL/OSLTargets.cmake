@@ -59,36 +59,36 @@ endif()
 add_library(OSL::oslcomp SHARED IMPORTED)
 
 set_target_properties(OSL::oslcomp PROPERTIES
-  INTERFACE_COMPILE_FEATURES "cxx_std_14"
-  INTERFACE_INCLUDE_DIRECTORIES "C:/bln-lib/build/S/VS1564R/Release/osl/include;C:/bln-lib/build/S/VS1564R/Release/imath/include"
-  INTERFACE_LINK_LIBRARIES "OpenImageIO::OpenImageIO;\$<TARGET_NAME_IF_EXISTS:Imath::Imath>;\$<TARGET_NAME_IF_EXISTS:Imath::Half>;\$<TARGET_NAME_IF_EXISTS:IlmBase::Imath>;\$<TARGET_NAME_IF_EXISTS:IlmBase::Half>;\$<TARGET_NAME_IF_EXISTS:IlmBase::IlmThread>;\$<TARGET_NAME_IF_EXISTS:IlmBase::Iex>;Imath::ImathConfig"
+  INTERFACE_COMPILE_FEATURES "cxx_std_17"
+  INTERFACE_INCLUDE_DIRECTORIES "C:/bln-lib/build/S/VS1564R/Release/osl/include"
+  INTERFACE_LINK_LIBRARIES "OpenImageIO::OpenImageIO;\$<TARGET_NAME_IF_EXISTS:Imath::Imath>;\$<TARGET_NAME_IF_EXISTS:Imath::Half>"
 )
 
 # Create imported target OSL::oslquery
 add_library(OSL::oslquery SHARED IMPORTED)
 
 set_target_properties(OSL::oslquery PROPERTIES
-  INTERFACE_COMPILE_FEATURES "cxx_std_14"
-  INTERFACE_INCLUDE_DIRECTORIES "C:/bln-lib/build/S/VS1564R/Release/osl/include;C:/bln-lib/build/S/VS1564R/Release/imath/include"
-  INTERFACE_LINK_LIBRARIES "OpenImageIO::OpenImageIO"
+  INTERFACE_COMPILE_FEATURES "cxx_std_17"
+  INTERFACE_INCLUDE_DIRECTORIES "C:/bln-lib/build/S/VS1564R/Release/osl/include"
+  INTERFACE_LINK_LIBRARIES "OpenImageIO::OpenImageIO_Util"
 )
 
 # Create imported target OSL::oslexec
 add_library(OSL::oslexec SHARED IMPORTED)
 
 set_target_properties(OSL::oslexec PROPERTIES
-  INTERFACE_COMPILE_FEATURES "cxx_std_14"
+  INTERFACE_COMPILE_FEATURES "cxx_std_17"
   INTERFACE_INCLUDE_DIRECTORIES "C:/bln-lib/build/S/VS1564R/Release/osl/include;C:/bln-lib/build/S/VS1564R/Release/imath/include"
-  INTERFACE_LINK_LIBRARIES "OSL::oslquery;OSL::oslnoise;OpenImageIO::OpenImageIO;\$<TARGET_NAME_IF_EXISTS:Imath::Imath>;\$<TARGET_NAME_IF_EXISTS:Imath::Half>;\$<TARGET_NAME_IF_EXISTS:IlmBase::Imath>;\$<TARGET_NAME_IF_EXISTS:IlmBase::Half>;\$<TARGET_NAME_IF_EXISTS:IlmBase::IlmThread>;\$<TARGET_NAME_IF_EXISTS:IlmBase::Iex>;Imath::ImathConfig"
+  INTERFACE_LINK_LIBRARIES "OSL::oslquery;OSL::oslnoise;OpenImageIO::OpenImageIO;\$<TARGET_NAME_IF_EXISTS:Imath::Imath>;\$<TARGET_NAME_IF_EXISTS:Imath::Half>"
 )
 
 # Create imported target OSL::oslnoise
 add_library(OSL::oslnoise SHARED IMPORTED)
 
 set_target_properties(OSL::oslnoise PROPERTIES
-  INTERFACE_COMPILE_FEATURES "cxx_std_14"
-  INTERFACE_INCLUDE_DIRECTORIES "C:/bln-lib/build/S/VS1564R/Release/osl/include;C:/bln-lib/build/S/VS1564R/Release/imath/include"
-  INTERFACE_LINK_LIBRARIES "OpenImageIO::OpenImageIO;\$<TARGET_NAME_IF_EXISTS:Imath::Imath>;\$<TARGET_NAME_IF_EXISTS:Imath::Half>;\$<TARGET_NAME_IF_EXISTS:IlmBase::Imath>;\$<TARGET_NAME_IF_EXISTS:IlmBase::Half>;\$<TARGET_NAME_IF_EXISTS:IlmBase::IlmThread>;\$<TARGET_NAME_IF_EXISTS:IlmBase::Iex>;Imath::ImathConfig"
+  INTERFACE_COMPILE_FEATURES "cxx_std_17"
+  INTERFACE_INCLUDE_DIRECTORIES "C:/bln-lib/build/S/VS1564R/Release/osl/include"
+  INTERFACE_LINK_LIBRARIES "OpenImageIO::OpenImageIO;\$<TARGET_NAME_IF_EXISTS:Imath::Imath>;\$<TARGET_NAME_IF_EXISTS:Imath::Half>"
 )
 
 # Create imported target OSL::oslc

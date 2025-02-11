@@ -151,7 +151,7 @@ class MX_GENSHADER_API ShaderGenerator
 
     /// Register a shader node implementation for a given implementation element name
     void registerImplementation(const string& name, CreatorFunction<ShaderNodeImpl> creator);
-    
+
     /// Register a shader node implementation for a given set of implementation element names
     void registerImplementation(const StringVec& nameVec, CreatorFunction<ShaderNodeImpl> creator);
 
@@ -190,6 +190,12 @@ class MX_GENSHADER_API ShaderGenerator
     {
         return _tokenSubstitutions;
     }
+
+    /// Load any struct type definitions from the document in to the type cache.
+    void loadStructTypeDefs(const DocumentPtr& doc);
+
+    /// Clear any struct type definitions loaded
+    void clearStructTypeDefs();
 
     /// Register metadata that should be exported to the generated shaders.
     /// Supported metadata includes standard UI attributes like "uiname", "uifolder",

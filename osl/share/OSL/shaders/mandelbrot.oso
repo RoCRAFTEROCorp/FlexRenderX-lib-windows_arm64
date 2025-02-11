@@ -1,5 +1,5 @@
 OpenShadingLanguage 1.00
-# Compiled by oslc 1.13.7.0
+# Compiled by oslc 1.14.4.0dev
 # options: -q -IC:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders -IC:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders -IC:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders -o C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl-build/src/shaders/mandelbrot.oso
 surface mandelbrot
 param	point	center	0 0 0		%meta{string,help,"Center point where uv=(0.5,0.5)"}  %read{0,0} %write{2147483647,-1}
@@ -17,9 +17,9 @@ local	point	c	%read{9,38} %write{8,8}
 local	point	z	%read{13,38} %write{9,38}
 local	point	iota	%read{2147483647,-1} %write{10,10}
 local	int	i	%read{13,42} %write{12,38}
-local	float	___345_x	%read{13,38} %write{13,38}
-local	float	___345_y	%read{13,38} %write{13,38}
-local	float	___348_f	%read{51,51} %write{50,50}
+local	float	___346_x	%read{13,38} %write{13,38}
+local	float	___346_y	%read{13,38} %write{13,38}
+local	float	___349_f	%read{51,51} %write{50,50}
 temp	point	$tmp1	%read{7,7} %write{6,6}
 const	float	$const2	0.5		%read{1,4} %write{2147483647,-1}
 temp	float	$tmp2	%read{2,2} %write{1,1}
@@ -97,27 +97,27 @@ code ___main___
 	neq		$tmp13 $tmp9 $const6 	%argrw{"wrr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/mandelbrot.osl:46
 #         float x = z[0], y = z[1];
-	compref		___345_x z $const6 	%line{46} %argrw{"wrr"}
-	compref		___345_y z $const4 	%argrw{"wrr"}
+	compref		___346_x z $const6 	%line{46} %argrw{"wrr"}
+	compref		___346_y z $const4 	%argrw{"wrr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/mandelbrot.osl:47
 #         if (julia) {
 	if		julia 31 38 	%line{47} %argrw{"r"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/mandelbrot.osl:48
 #             z = point (x*x - y*y, 2*x*y, 0) + P_julia;
-	mul		$tmp15 ___345_x ___345_x 	%line{48} %argrw{"wrr"}
-	mul		$tmp16 ___345_y ___345_y 	%argrw{"wrr"}
+	mul		$tmp15 ___346_x ___346_x 	%line{48} %argrw{"wrr"}
+	mul		$tmp16 ___346_y ___346_y 	%argrw{"wrr"}
 	sub		$tmp17 $tmp15 $tmp16 	%argrw{"wrr"}
-	mul		$tmp18 $const3 ___345_x 	%argrw{"wrr"}
-	mul		$tmp19 $tmp18 ___345_y 	%argrw{"wrr"}
+	mul		$tmp18 $const3 ___346_x 	%argrw{"wrr"}
+	mul		$tmp19 $tmp18 ___346_y 	%argrw{"wrr"}
 	point		$tmp14 $tmp17 $tmp19 $const7 	%argrw{"wrrr"}
 	add		z $tmp14 P_julia 	%argrw{"wrr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/mandelbrot.osl:50
 #             z = point (x*x - y*y, 2*x*y, 0) + c;
-	mul		$tmp21 ___345_x ___345_x 	%line{50} %argrw{"wrr"}
-	mul		$tmp22 ___345_y ___345_y 	%argrw{"wrr"}
+	mul		$tmp21 ___346_x ___346_x 	%line{50} %argrw{"wrr"}
+	mul		$tmp22 ___346_y ___346_y 	%argrw{"wrr"}
 	sub		$tmp23 $tmp21 $tmp22 	%argrw{"wrr"}
-	mul		$tmp24 $const3 ___345_x 	%argrw{"wrr"}
-	mul		$tmp25 $tmp24 ___345_y 	%argrw{"wrr"}
+	mul		$tmp24 $const3 ___346_x 	%argrw{"wrr"}
+	mul		$tmp25 $tmp24 ___346_y 	%argrw{"wrr"}
 	point		$tmp20 $tmp23 $tmp25 $const7 	%argrw{"wrrr"}
 	add		z $tmp20 c 	%argrw{"wrr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/mandelbrot.osl:40
@@ -140,10 +140,10 @@ code ___main___
 	assign		$tmp32 $tmp33 	%argrw{"wr"}
 	log10		$tmp31 $tmp32 	%argrw{"wr"}
 	div		$tmp34 $const5 $tmp31 	%argrw{"wrr"}
-	pow		___348_f $tmp29 $tmp34 	%argrw{"wrr"}
+	pow		___349_f $tmp29 $tmp34 	%argrw{"wrr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/mandelbrot.osl:56
 #         Cout = (color)spline ("linear", f, colormap);
-	spline		Cout $const10 ___348_f colormap 	%line{56} %argrw{"wrrr"}
+	spline		Cout $const10 ___349_f colormap 	%line{56} %argrw{"wrrr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/mandelbrot.osl:58
 #         Cout = 0;
 	assign		Cout $const6 	%line{58} %argrw{"wr"}

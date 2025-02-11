@@ -32,17 +32,8 @@ include(CMakeFindDependencyMacro)
 
 # add here all the find_dependency() whenever switching to config based dependencies
 if (NOT OFF AND NOT OPENIMAGEIO_CONFIG_DO_NOT_FIND_IMATH)
-    if (3.2.4 VERSION_GREATER_EQUAL 3.0)
-        find_dependency(Imath 3.1.7
-                        HINTS C:/bln-lib/build/S/VS1564R/Release/imath/lib/cmake/Imath)
-    elseif (3.2.4 VERSION_GREATER_EQUAL 2.4 AND 1)
-        find_dependency(IlmBase 3.2.4
-                        HINTS  C:/bln-lib/build/S/VS1564R/Release/openexr/lib/cmake/OpenEXR)
-        find_dependency(OpenEXR 3.2.4
-                        HINTS C:/bln-lib/build/S/VS1564R/Release/openexr/lib/cmake/OpenEXR)
-        find_dependency(ZLIB 1.2.13)  # Because OpenEXR doesn't do it
-        find_dependency(Threads)  # Because OpenEXR doesn't do it
-    endif ()
+    find_dependency(Imath 3.1.7
+                    HINTS C:/bln-lib/build/S/VS1564R/Release/imath/lib/cmake/Imath)
 endif ()
 
 if (NOT FALSE AND NOT ON)
@@ -54,13 +45,14 @@ if (NOT ON)
     # INTERFACE_LINK_LIBRARIES. If the project does not know about PNG target, it will cause
     # configuration error about unknown targets being linked in.
     find_dependency(TIFF)
+    find_dependency(OpenColorIO)
     if (TRUE)
         find_dependency(JPEG)
     endif()
     if (TRUE)
         find_dependency(PNG)
     endif()
-    if ()
+    if (FALSE)
         find_dependency(DCMTK)
     endif()
     # The following have the same problem except that INTERFACE_LINK_LIBRARIES use
@@ -100,4 +92,4 @@ include ("${CMAKE_CURRENT_LIST_DIR}/OpenImageIOTargets.cmake")
 check_required_components ("OpenImageIO")
 
 # Set a CMake variable that says if this OpenImageIO build has OCIO support
-set (OpenImageIO_HAS_OpenColorIO 0)
+set (OpenImageIO_HAS_OpenColorIO 1)

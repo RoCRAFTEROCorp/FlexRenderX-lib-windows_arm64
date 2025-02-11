@@ -85,16 +85,6 @@ set_target_properties(MaterialXRender PROPERTIES
 list(APPEND _cmake_import_check_targets MaterialXRender )
 list(APPEND _cmake_import_check_files_for_MaterialXRender "${_IMPORT_PREFIX}/lib/MaterialXRender.lib" "${_IMPORT_PREFIX}/bin/MaterialXRender.dll" )
 
-# Import target "MaterialXRenderHw" for configuration "Release"
-set_property(TARGET MaterialXRenderHw APPEND PROPERTY IMPORTED_CONFIGURATIONS RELEASE)
-set_target_properties(MaterialXRenderHw PROPERTIES
-  IMPORTED_IMPLIB_RELEASE "${_IMPORT_PREFIX}/lib/MaterialXRenderHw.lib"
-  IMPORTED_LOCATION_RELEASE "${_IMPORT_PREFIX}/bin/MaterialXRenderHw.dll"
-  )
-
-list(APPEND _cmake_import_check_targets MaterialXRenderHw )
-list(APPEND _cmake_import_check_files_for_MaterialXRenderHw "${_IMPORT_PREFIX}/lib/MaterialXRenderHw.lib" "${_IMPORT_PREFIX}/bin/MaterialXRenderHw.dll" )
-
 # Import target "MaterialXRenderGlsl" for configuration "Release"
 set_property(TARGET MaterialXRenderGlsl APPEND PROPERTY IMPORTED_CONFIGURATIONS RELEASE)
 set_target_properties(MaterialXRenderGlsl PROPERTIES
@@ -104,6 +94,16 @@ set_target_properties(MaterialXRenderGlsl PROPERTIES
 
 list(APPEND _cmake_import_check_targets MaterialXRenderGlsl )
 list(APPEND _cmake_import_check_files_for_MaterialXRenderGlsl "${_IMPORT_PREFIX}/lib/MaterialXRenderGlsl.lib" "${_IMPORT_PREFIX}/bin/MaterialXRenderGlsl.dll" )
+
+# Import target "MaterialXRenderHw" for configuration "Release"
+set_property(TARGET MaterialXRenderHw APPEND PROPERTY IMPORTED_CONFIGURATIONS RELEASE)
+set_target_properties(MaterialXRenderHw PROPERTIES
+  IMPORTED_IMPLIB_RELEASE "${_IMPORT_PREFIX}/lib/MaterialXRenderHw.lib"
+  IMPORTED_LOCATION_RELEASE "${_IMPORT_PREFIX}/bin/MaterialXRenderHw.dll"
+  )
+
+list(APPEND _cmake_import_check_targets MaterialXRenderHw )
+list(APPEND _cmake_import_check_files_for_MaterialXRenderHw "${_IMPORT_PREFIX}/lib/MaterialXRenderHw.lib" "${_IMPORT_PREFIX}/bin/MaterialXRenderHw.dll" )
 
 # Import target "MaterialXRenderOsl" for configuration "Release"
 set_property(TARGET MaterialXRenderOsl APPEND PROPERTY IMPORTED_CONFIGURATIONS RELEASE)

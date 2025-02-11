@@ -10,7 +10,7 @@
 #include <OSL/variant.h>
 
 
-OSL_NAMESPACE_ENTER
+OSL_NAMESPACE_BEGIN
 
 class RendererServices;
 template<int WidthT> class BatchedRendererServices;
@@ -32,18 +32,29 @@ typedef void (*PrepareClosureFunc)(RendererServices*, int id, void* data);
 typedef void (*SetupClosureFunc)(RendererServices*, int id, void* data);
 
 enum class AttributeSpecBuiltinArg {
-    ShaderGlobalsPointer,  // void* (TODO: ideally ShaderGlobals*)
-    ShadeIndex,            // int
-    Derivatives,           // bool
-    Type,                  // TypeDesc_pod
-    ArrayIndex,            // int, Always zero for non-indexed array lookups.
-    IsArrayLookup,         // bool
-    ObjectName,            // const char* (TODO: change to ustringhash)
-    AttributeName,         // const char* (TODO: change to ustringhash)
+    OpaqueExecutionContext,  // OpaqueExecContextPtr
+    ShadeIndex,              // int
+    Derivatives,             // bool
+    Type,                    // TypeDesc_pod
+    ArrayIndex,              // int, Always zero for non-indexed array lookups.
+    IsArrayLookup,           // bool
+    ObjectName,              // ustringhash_pod
+    AttributeName,           // ustringhash_pod
 };
 
 using AttributeSpecArg    = ArgVariant<AttributeSpecBuiltinArg>;
 using AttributeGetterSpec = FunctionSpec<AttributeSpecArg>;
+
+enum class InterpolatedSpecBuiltinArg {
+    OpaqueExecutionContext,  // OpaqueExecContextPtr
+    ShadeIndex,              // int
+    Derivatives,             // bool
+    Type,                    // TypeDesc_pod
+    ParamName,               // ustringhash_pod
+};
+
+using InterpolatedSpecArg    = ArgVariant<InterpolatedSpecBuiltinArg>;
+using InterpolatedGetterSpec = FunctionSpec<InterpolatedSpecArg>;
 
 // Turn off warnings about unused params for this file, since we have lots
 // of declarations with stub function bodies.
@@ -68,6 +79,7 @@ public:
     /// supports it. Feature names include:
     ///    "OptiX"
     ///    "build_attribute_getter"
+    ///    "build_interpolated_getter"
     ///
     /// This allows some customization of JIT generated code based on the
     /// facilities and features of a particular renderer. It also allows
@@ -252,6 +264,8 @@ public:
     /// specified (object == ustring()), then the renderer should search *first*
     /// for the attribute on the currently shaded object, and next, if
     /// unsuccessful, on the currently shaded "scene".
+    /// NOTE: During shader execution when type==TypeDesc::STRING,
+    ///       val should be populated with a ustringhash
     ///
     /// Note to renderers: if sg is NULL, that means
     /// get_attribute is being called speculatively by the runtime
@@ -259,6 +273,8 @@ public:
     /// run on. Be robust to this situation, return 'true' (retrieve the
     /// attribute) if you can (known object and attribute name), but
     /// otherwise just fail by returning 'false'.
+    /// NOTE: During shader compilation/optimization when type==TypeDesc::STRING,
+    ///       val should be populated with a ustring
     virtual bool get_attribute(ShaderGlobals* sg, bool derivatives,
                                ustringhash object, TypeDesc type,
                                ustringhash name, void* val);
@@ -269,10 +285,36 @@ public:
                                      ustringhash object, TypeDesc type,
                                      ustringhash name, int index, void* val);
 
+    /// Builds a free function to provide a value for a given interpolated value.
+    /// This occurs at shader compile time, not at execution time.
+    ///
+    /// @param group
+    ///     The shader group currently requesting the attribute.
+    ///
+    /// @param param_name
+    ///     The parameter name.
+    ///
+    /// @param type
+    ///     The type of the value being requested.
+    ///
+    /// @param derivatives
+    ///     True if derivatives are also being requested.
+    ///
+    /// @param spec
+    ///     The built interpolated getter. An empty function name is interpreted
+    ///     as a missing attribute.
+    ///
+    virtual void build_interpolated_getter(const ShaderGroup& group,
+                                           const ustring& param_name,
+                                           TypeDesc type, bool derivatives,
+                                           InterpolatedGetterSpec& spec);
+
     /// Get the named user-data from the current object and write it into
     /// 'val'. If derivatives is true, the derivatives should be written into val
     /// as well. Return false if no user-data with the given name and type was
     /// found.
+    /// NOTE: During shader execution when type==TypeDesc::STRING,
+    ///       val should be populated with a ustringhash
     virtual bool get_userdata(bool derivatives, ustringhash name, TypeDesc type,
                               ShaderGlobals* sg, void* val);
 
@@ -436,43 +478,32 @@ public:
     /// Return the number of points found, always < max_points
     virtual int pointcloud_search(ShaderGlobals* sg, ustringhash filename,
                                   const OSL::Vec3& center, float radius,
-                                  int max_points, bool sort,
-                                  size_t* out_indices, float* out_distances,
-                                  int derivs_offset);
+                                  int max_points, bool sort, int* out_indices,
+                                  float* out_distances, int derivs_offset);
 
     /// Retrieve an attribute for an index list. The result is another array
     /// of the requested type stored in out_data.
     ///
     /// Return 1 if the attribute is found, 0 otherwise.
+    /// NOTE: During shader execution when attr_type==TypeDesc::STRING,
+    ///       out_data should be populated with a ustringhash
     virtual int pointcloud_get(ShaderGlobals* sg, ustringhash filename,
-                               size_t* indices, int count,
+                               const int* indices, int count,
                                ustringhash attr_name, TypeDesc attr_type,
                                void* out_data);
 
     /// Write a point to the named pointcloud, which will be saved
     /// at the end of the frame.  Return true if everything is ok,
     /// false if there was an error.
+    /// NOTE: During shader execution when attribute types[i] == TypeDesc::STRING,
+    ///       data[i] will point to a a ustringhash
     virtual bool pointcloud_write(ShaderGlobals* sg, ustringhash filename,
                                   const OSL::Vec3& pos, int nattribs,
-                                  const ustringrep* names,
+                                  const ustringhash* names,
                                   const TypeDesc* types, const void** data);
 
     /// Options for the trace call.
-    struct TraceOpt {
-        float mindist;        ///< ignore hits closer than this
-        float maxdist;        ///< ignore hits farther than this
-        bool shade;           ///< whether to shade what is hit
-        ustringrep traceset;  ///< named trace set
-        TraceOpt() : mindist(0.0f), maxdist(1.0e30), shade(false) {}
-
-        enum class LLVMMemberIndex {
-            mindist = 0,
-            maxdist,
-            shade,
-            traceset,
-            count
-        };
-    };
+    using TraceOpt = OSL::TraceOpt;
 
     /// Immediately trace a ray from P in the direction R.  Return true
     /// if anything hit, otherwise false.
@@ -484,6 +515,8 @@ public:
     /// Get the named message from the renderer and if found then
     /// write it into 'val'.  Otherwise, return false.  This is only
     /// called for "sourced" messages, not ordinary intra-group messages.
+    /// NOTE: During shader execution when type==TypeDesc::STRING,
+    ///       val should be populated with a ustringhash
     virtual bool getmessage(ShaderGlobals* sg, ustringhash source,
                             ustringhash name, TypeDesc type, void* val,
                             bool derivatives);
@@ -553,6 +586,7 @@ public:
     /// Unless overridden, a nullptr is returned.
     virtual BatchedRendererServices<16>* batched(WidthOf<16>);
     virtual BatchedRendererServices<8>* batched(WidthOf<8>);
+    virtual BatchedRendererServices<4>* batched(WidthOf<4>);
 
 protected:
     TextureSystem* m_texturesys;  // A place to hold a TextureSystem
@@ -560,4 +594,4 @@ protected:
 
 
 OSL_PRAGMA_WARNING_POP
-OSL_NAMESPACE_EXIT
+OSL_NAMESPACE_END

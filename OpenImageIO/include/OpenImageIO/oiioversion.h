@@ -39,13 +39,13 @@
 // prior release.
 //
 // Note that these designations only apply to released branches. Changes
-// in the main development branch ("master") do not make any compatibility
+// in the main development branch ("main") do not make any compatibility
 // guarantees at all.
 //
-#define OIIO_VERSION_MAJOR 2
-#define OIIO_VERSION_MINOR 5
-#define OIIO_VERSION_PATCH 11
-#define OIIO_VERSION_TWEAK 0
+#define OIIO_VERSION_MAJOR 3
+#define OIIO_VERSION_MINOR 0
+#define OIIO_VERSION_PATCH 3
+#define OIIO_VERSION_TWEAK 1
 #define OIIO_VERSION_RELEASE_TYPE 
 
 // Preprocessor utility: stringize
@@ -117,13 +117,13 @@
 #endif
 
 // Establish the name spaces
-namespace OpenImageIO_v2_5 { }
-namespace OIIO = OpenImageIO_v2_5;
+namespace OpenImageIO_v3_0 { }
+namespace OIIO = OpenImageIO_v3_0;
 
 // Macros to use in each file to enter and exit the right name spaces.
-#define OIIO_NAMESPACE OpenImageIO_v2_5
-#define OIIO_NAMESPACE_STRING "OpenImageIO_v2_5"
-#define OIIO_NAMESPACE_BEGIN namespace OpenImageIO_v2_5 {
+#define OIIO_NAMESPACE OpenImageIO_v3_0
+#define OIIO_NAMESPACE_STRING "OpenImageIO_v3_0"
+#define OIIO_NAMESPACE_BEGIN namespace OpenImageIO_v3_0 {
 #define OIIO_NAMESPACE_END }
 #define OIIO_NAMESPACE_USING using namespace OIIO;
 
@@ -167,8 +167,10 @@ namespace OIIO = OpenImageIO_v2_5;
 /// Version 24 Added a PIMPL pointers to ImageInput and ImageOutput and
 ///     removed some unnecessary fields that were exposed.
 /// Version 25 added the thumbnail retrieval and set. (OIIO 2.3)
+/// Version 26 deprecated the old stateful ImageInput::read_* methods.
+///     (OIIO 2.6.3/3.0)
 
-#define OIIO_PLUGIN_VERSION 25
+#define OIIO_PLUGIN_VERSION 26
 
 #define OIIO_PLUGIN_NAMESPACE_BEGIN OIIO_NAMESPACE_BEGIN
 #define OIIO_PLUGIN_NAMESPACE_END OIIO_NAMESPACE_END
@@ -185,7 +187,7 @@ namespace OIIO = OpenImageIO_v2_5;
 #define OIIO_USING_IMATH_VERSION_MAJOR 3
 #define OIIO_USING_IMATH_VERSION_MINOR 1
 
-// Which CPP standard (11, 14, etc.) was this copy of OIIO *built* with?
+// Which CPP standard (17, 20, etc.) was this copy of OIIO *built* with?
 #define OIIO_BUILD_CPP 17
 
 // DEPRECATED(2.1): old macros separately giving compatibility.

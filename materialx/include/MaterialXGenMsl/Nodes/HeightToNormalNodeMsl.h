@@ -18,14 +18,16 @@ class MX_GENMSL_API HeightToNormalNodeMsl : public ConvolutionNode
   public:
     static ShaderNodeImplPtr create();
 
+    void createVariables(const ShaderNode&, GenContext&, Shader& shader) const override;
+
     void emitFunctionDefinition(const ShaderNode& node, GenContext& context, ShaderStage& stage) const override;
     void emitFunctionCall(const ShaderNode& node, GenContext& context, ShaderStage& stage) const override;
 
     const string& getTarget() const override;
 
   protected:
-    /// Return if given type is an acceptible input
-    bool acceptsInputType(const TypeDesc* type) const override;
+    /// Return if given type is an acceptable input
+    bool acceptsInputType(TypeDesc type) const override;
 
     /// Compute offset strings for sampling
     void computeSampleOffsetStrings(const string& sampleSizeName, const string& offsetTypeString,

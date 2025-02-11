@@ -6,7 +6,7 @@
 
 #include <OSL/wide.h>
 
-OSL_NAMESPACE_ENTER
+OSL_NAMESPACE_BEGIN
 
 namespace Tex {
 
@@ -18,9 +18,11 @@ using OIIO::Tex::Wrap;
 
 struct UniformTextureOptions {
     // Options that must be the same for all points we're texturing at once
-    int firstchannel = 0;                  ///< First channel of the lookup
-    int subimage     = 0;                  ///< Subimage or face ID
-    ustring subimagename;                  ///< Subimage name
+    int firstchannel = 0;  ///< First channel of the lookup
+    int subimage     = 0;  ///< Subimage or face ID
+    ustring subimagename;  ///< Subimage name
+#if defined(OIIO_TEXTUREOPTBATCH_VERSION) && OIIO_TEXTUREOPTBATCH_VERSION >= 2
+    // Future expansion of an ideal v2 of OIIO's TextureOptBatch. But not yet.
     Tex::Wrap swrap = Tex::Wrap::Default;  ///< Wrap mode in the s direction
     Tex::Wrap twrap = Tex::Wrap::Default;  ///< Wrap mode in the t direction
     Tex::Wrap rwrap
@@ -28,8 +30,19 @@ struct UniformTextureOptions {
     Tex::MipMode mipmode = Tex::MipMode::Default;  ///< Mip mode
     Tex::InterpMode interpmode
         = Tex::InterpMode::SmartBicubic;  ///< Interpolation mode
-    int anisotropic           = 32;       ///< Maximum anisotropic ratio
-    int conservative_filter   = 1;        ///< True: over-blur rather than alias
+    int anisotropic         = 32;         ///< Maximum anisotropic ratio
+    int conservative_filter = 1;          ///< True: over-blur rather than alias
+#else
+    // Original (v1) sizing and layout of the TextureOptBatch struct.
+    int swrap      = int(Tex::Wrap::Default);  ///< Wrap mode in the s direction
+    int twrap      = int(Tex::Wrap::Default);  ///< Wrap mode in the t direction
+    int rwrap      = int(Tex::Wrap::Default);  ///< Wrap mode in r (volumetric)
+    int mipmode    = int(Tex::MipMode::Default);  ///< Mip mode
+    int interpmode = int(
+        Tex::InterpMode::SmartBicubic);  ///< Interpolation mode
+    int anisotropic         = 32;        ///< Maximum anisotropic ratio
+    int conservative_filter = 1;         ///< True: over-blur rather than alias
+#endif
     float fill                = 0.0f;     ///< Fill value for missing channels
     const float* missingcolor = nullptr;  ///< Color for missing texture
 };
@@ -48,6 +61,9 @@ static_assert(std::alignment_of<VaryingTextureOptions<16>>::value
               "Expect alignment of data member to set alignment of struct");
 static_assert(std::alignment_of<VaryingTextureOptions<8>>::value
                   == VecReg<8>::alignment,
+              "Expect alignment of data member to set alignment of struct");
+static_assert(std::alignment_of<VaryingTextureOptions<4>>::value
+                  == VecReg<4>::alignment,
               "Expect alignment of data member to set alignment of struct");
 
 template<int WidthT> struct BatchedTextureOptions {
@@ -90,11 +106,15 @@ static_assert(std::alignment_of<BatchedTextureOptions<16>>::value
 static_assert(std::alignment_of<BatchedTextureOptions<8>>::value
                   == VecReg<8>::alignment,
               "Expect alignment of data member to set alignment of struct");
+static_assert(std::alignment_of<BatchedTextureOptions<4>>::value
+                  == VecReg<4>::alignment,
+              "Expect alignment of data member to set alignment of struct");
 
 #ifdef OIIO_TEXTURE_SIMD_BATCH_WIDTH
 // Code here is to validate our OSL BatchedTextureOptions<WidthT> is binary compatible
 // and safe to reinterpret_cast<TextureOptBatch*>
-static_assert((OIIO::Tex::BatchWidth == 16) || (OIIO::Tex::BatchWidth == 8),
+static_assert((OIIO::Tex::BatchWidth == 16) || (OIIO::Tex::BatchWidth == 8)
+                  || (OIIO::Tex::BatchWidth == 4),
               "This validation requires OIIO_TEXTURE_SIMD_BATCH_WIDTH=16");
 
 namespace validate_offsets {
@@ -219,13 +239,13 @@ public:
                                    void* errormessage, Mask<WidthT> mask)
         : m_result(result)
         , m_resultHasDerivs(resultHasDerivs)
-        , m_resultType((chans == 1) ? TypeDesc::TypeFloat : TypeDesc::TypeColor)
+        , m_resultType((chans == 1) ? TypeFloat : TypeColor)
         , m_alpha(alpha)
         , m_alphaHasDerivs(alphaHasDerivs)
         , m_errormessage(errormessage)
         , m_mask(mask)
     {
-        ASSERT(chans == 1 || chans == 3);
+        OSL_ASSERT(chans == 1 || chans == 3);
     }
 
     OSL_FORCEINLINE Mask<WidthT> mask() const { return m_mask; }
@@ -240,15 +260,13 @@ public:
     // The return value maybe invalid or be Masked<float, WidthT>
     OSL_FORCEINLINE MaskedData<WidthT> alpha()
     {
-        return MaskedData<WidthT>(TypeDesc::TypeFloat, m_alphaHasDerivs, m_mask,
-                                  m_alpha);
+        return MaskedData<WidthT>(TypeFloat, m_alphaHasDerivs, m_mask, m_alpha);
     }
 
     // The return value maybe invalid or be Masked<ustring, WidthT>
     OSL_FORCEINLINE MaskedData<WidthT> errormessage()
     {
-        return MaskedData<WidthT>(TypeDesc::TypeString, false, m_mask,
-                                  m_errormessage);
+        return MaskedData<WidthT>(TypeString, false, m_mask, m_errormessage);
     }
 
 private:
@@ -261,11 +279,10 @@ private:
     Mask<WidthT> m_mask;
 };
 
-#define __OSL_USING_BATCHED_TEXTURE(WIDTH_OF_OSL_DATA)             \
-    using BatchedTextureOutputs                                    \
-        = OSL_NAMESPACE::BatchedTextureOutputs<WIDTH_OF_OSL_DATA>; \
-    using BatchedTextureOptions                                    \
-        = OSL_NAMESPACE::BatchedTextureOptions<WIDTH_OF_OSL_DATA>;
+#define __OSL_USING_BATCHED_TEXTURE(WIDTH_OF_OSL_DATA)   \
+    using BatchedTextureOutputs                          \
+        = OSL::BatchedTextureOutputs<WIDTH_OF_OSL_DATA>; \
+    using BatchedTextureOptions = OSL::BatchedTextureOptions<WIDTH_OF_OSL_DATA>;
 
 #undef OSL_USING_DATA_WIDTH
 #ifdef __OSL_USING_SHADERGLOBALS
@@ -279,4 +296,4 @@ private:
         __OSL_USING_BATCHED_TEXTURE(WIDTH_OF_OSL_DATA)
 #endif
 
-OSL_NAMESPACE_EXIT
+OSL_NAMESPACE_END

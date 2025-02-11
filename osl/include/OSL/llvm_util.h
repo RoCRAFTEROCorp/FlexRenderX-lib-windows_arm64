@@ -27,6 +27,7 @@ class DISubroutineType;
 class ExecutionEngine;
 class Function;
 class FunctionType;
+class GlobalVariable;
 class SectionMemoryManager;
 class JITEventListener;
 class Linker;
@@ -47,7 +48,7 @@ class PassManager;
 
 
 
-OSL_NAMESPACE_ENTER
+OSL_NAMESPACE_BEGIN
 
 namespace pvt {  // OSL::pvt
 
@@ -546,6 +547,7 @@ public:
     llvm::Type* type_matrix() const { return m_llvm_type_matrix; }
     llvm::Type* type_typedesc() const { return m_llvm_type_longlong; }
     llvm::Type* type_ustring() { return m_llvm_type_ustring; }
+    llvm::Type* type_real_ustring() { return m_llvm_type_real_ustring; }
     llvm::PointerType* type_void_ptr() const { return m_llvm_type_void_ptr; }
     llvm::PointerType* type_ustring_ptr() const
     {
@@ -691,6 +693,8 @@ public:
     llvm::Constant* constant(uint32_t i);
 
     /// Return an llvm::Constant holding the given integer constant.
+    llvm::Constant* constant4(int8_t i);
+    llvm::Constant* constant4(uint8_t i);
     llvm::Constant* constant8(int8_t i);
     llvm::Constant* constant8(uint8_t i);
     llvm::Constant* constant16(int16_t i);
@@ -717,6 +721,10 @@ public:
     /// determined by the ustring_rep).
     llvm::Value* constant(ustring s);
     llvm::Value* constant(string_view s) { return constant(ustring(s)); }
+
+    llvm::Constant* constant_array(cspan<llvm::Constant*> constants);
+    llvm::GlobalVariable* create_global_constant(llvm::Constant* initializer,
+                                                 const std::string& llname = {});
 
     llvm::Value* llvm_mask_to_native(llvm::Value* llvm_mask);
     llvm::Value* native_to_llvm_mask(llvm::Value* native_mask);
@@ -965,6 +973,8 @@ public:
     llvm::Value* op_mul(llvm::Value* a, llvm::Value* b);
     llvm::Value* op_div(llvm::Value* a, llvm::Value* b);
     llvm::Value* op_mod(llvm::Value* a, llvm::Value* b);
+    llvm::Value* op_int8_to_int(llvm::Value* a);
+    llvm::Value* op_int_to_int8(llvm::Value* a);
     llvm::Value* op_float_to_int(llvm::Value* a);
     llvm::Value* op_int_to_float(llvm::Value* a);
     llvm::Value* op_bool_to_int(llvm::Value* a);
@@ -1087,7 +1097,9 @@ private:
     llvm::Type* m_llvm_type_void;
     llvm::Type* m_llvm_type_triple;
     llvm::Type* m_llvm_type_matrix;
-    llvm::Type* m_llvm_type_ustring;
+    llvm::Type* m_llvm_type_real_ustring;  // True const char *
+    llvm::Type*
+        m_llvm_type_ustring;  // UStringRep can change between int64(hash) and a const char *
     llvm::PointerType* m_llvm_type_void_ptr;
     llvm::PointerType* m_llvm_type_char_ptr;
     llvm::PointerType* m_llvm_type_bool_ptr;
@@ -1219,6 +1231,7 @@ private:
 
     llvm::Value* op_linearize_16x_indices(llvm::Value* wide_index);
     llvm::Value* op_linearize_8x_indices(llvm::Value* wide_index);
+    llvm::Value* op_linearize_4x_indices(llvm::Value* wide_index);
     std::array<llvm::Value*, 2> op_split_16x(llvm::Value* vector_val);
     std::array<llvm::Value*, 2> op_split_8x(llvm::Value* vector_val);
     std::array<llvm::Value*, 4> op_quarter_16x(llvm::Value* vector_val);
@@ -1234,4 +1247,4 @@ private:
 
 
 };  // namespace pvt
-OSL_NAMESPACE_EXIT
+OSL_NAMESPACE_END

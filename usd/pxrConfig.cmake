@@ -12,9 +12,9 @@
 get_filename_component(PXR_CMAKE_DIR "${CMAKE_CURRENT_LIST_FILE}" PATH)
 
 set(PXR_MAJOR_VERSION "0")
-set(PXR_MINOR_VERSION "24")
-set(PXR_PATCH_VERSION "5")
-set(PXR_VERSION "2405")
+set(PXR_MINOR_VERSION "25")
+set(PXR_PATCH_VERSION "2")
+set(PXR_VERSION "2502")
 
 # If Python support was enabled for this USD build, find the import
 # targets by invoking the appropriate FindPython module. Use the same
@@ -41,7 +41,7 @@ if(ON)
     endif()
 
     if (NOT DEFINED Python3_VERSION)
-        find_package(Python3 "3.11.7" EXACT COMPONENTS Development REQUIRED)
+        find_package(Python3 "3.11.11" EXACT COMPONENTS Development REQUIRED)
     else()
         find_package(Python3 COMPONENTS Development REQUIRED)
     endif()
@@ -78,7 +78,7 @@ include("${PXR_CMAKE_DIR}/cmake/pxrTargets.cmake")
 if (TARGET usd_ms)
     set(libs "usd_ms")
 else()
-    set(libs "arch;tf;gf;js;trace;work;plug;vt;ts;ar;kind;sdf;ndr;sdr;pcp;usd;usdGeom;usdVol;usdMedia;usdShade;usdLux;usdProc;usdRender;usdHydra;usdRi;usdSkel;usdUI;usdUtils;usdPhysics;usdMtlx;garch;hf;hio;cameraUtil;pxOsd;geomUtil;glf;hgi;hgiGL;hgiInterop;hd;hdar;hdGp;hdsi;hdMtlx;hioOpenVDB;hdSt;hdx;usdImaging;usdImagingGL;usdProcImaging;usdRiPxrImaging;usdSkelImaging;usdVolImaging;usdAppUtils")
+    set(libs "boost;python;arch;tf;gf;pegtl;js;trace;work;plug;vt;ts;ar;kind;sdf;ndr;sdr;pcp;usd;usdGeom;usdVol;usdMedia;usdShade;usdLux;usdProc;usdRender;usdHydra;usdRi;usdSemantics;usdSkel;usdUI;usdUtils;usdPhysics;usdMtlx;usdValidation;usdGeomValidators;usdShadeValidators;usdSkelValidators;usdUtilsValidators;garch;hf;hio;cameraUtil;pxOsd;geomUtil;glf;hgi;hgiGL;hgiInterop;hd;hdar;hdGp;hdsi;hdMtlx;hioOpenVDB;hdSt;hdx;usdImaging;usdImagingGL;usdProcImaging;usdRiPxrImaging;usdSkelImaging;usdVolImaging;usdAppUtils")
 endif()
 set(PXR_LIBRARIES "")
 set(PXR_INCLUDE_DIRS "${PXR_CMAKE_DIR}/include")

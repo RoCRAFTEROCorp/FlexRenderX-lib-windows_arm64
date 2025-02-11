@@ -33,7 +33,7 @@ class MX_GENGLSL_API GlslSyntax : public Syntax
 
     /// Given an input specification attempt to remap this to an enumeration which is accepted by
     /// the shader generator. The enumeration may be converted to a different type than the input.
-    bool remapEnumeration(const string& value, const TypeDesc* type, const string& enumNames, std::pair<const TypeDesc*, ValuePtr>& result) const override;
+    bool remapEnumeration(const string& value, TypeDesc type, const string& enumNames, std::pair<TypeDesc, ValuePtr>& result) const override;
 
     static const string INPUT_QUALIFIER;
     static const string OUTPUT_QUALIFIER;
@@ -45,6 +45,20 @@ class MX_GENGLSL_API GlslSyntax : public Syntax
     static const StringVec VEC2_MEMBERS;
     static const StringVec VEC3_MEMBERS;
     static const StringVec VEC4_MEMBERS;
+
+  protected:
+    StructTypeSyntaxPtr createStructSyntax(const string& structTypeName, const string& defaultValue,
+                                           const string& uniformDefaultValue, const string& typeAlias,
+                                           const string& typeDefinition) const override;
+};
+
+/// Specialization of TypeSyntax for aggregate types.
+class MX_GENGLSL_API GlslStructTypeSyntax : public StructTypeSyntax
+{
+  public:
+    using StructTypeSyntax::StructTypeSyntax;
+
+    string getValue(const Value& value, bool uniform) const override;
 };
 
 MATERIALX_NAMESPACE_END

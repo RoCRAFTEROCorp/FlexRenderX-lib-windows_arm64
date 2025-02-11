@@ -1,5 +1,5 @@
 OpenShadingLanguage 1.00
-# Compiled by oslc 1.13.7.0
+# Compiled by oslc 1.14.4.0dev
 # options: -q -IC:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders -IC:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders -IC:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders -o C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl-build/src/shaders/ubersurface.oso
 surface ubersurface
 param	float	Opacity	1		%meta{string,help,"The overall opacity of the surface"} %meta{string,page,"Opacity"} %meta{float,UImin,0} %meta{float,UImax,1}  %read{17,17} %write{2147483647,-1}
@@ -73,25 +73,25 @@ global	normal	N	%read{0,0} %write{2147483647,-1} %derivs
 global	float	u	%read{1,1} %write{2147483647,-1} %derivs
 global	float	v	%read{2,2} %write{2147483647,-1} %derivs
 global	closure color	Ci	%read{2147483647,-1} %write{161,161}
-local	float	___345_u_tex	%read{68,142} %write{65,140} %derivs
-local	float	___345_v_tex	%read{70,142} %write{66,141} %derivs
-local	float	___347_u_tex	%read{11,50} %write{8,48} %derivs
-local	float	___347_v_tex	%read{13,50} %write{9,49} %derivs
+local	float	___346_u_tex	%read{68,142} %write{65,140} %derivs
+local	float	___346_v_tex	%read{70,142} %write{66,141} %derivs
+local	float	___348_u_tex	%read{11,50} %write{8,48} %derivs
+local	float	___348_v_tex	%read{13,50} %write{9,49} %derivs
 local	normal	Nshading	%read{54,129} %write{3,58} %derivs
 local	float	opacity	%read{17,158} %write{4,17}
 local	closure color	transparencyClosure	%read{24,160} %write{20,20}
 local	color	refractionFilter	%read{156,156} %write{21,150}
-local	closure color	___350_diffuseClosure	%read{147,151} %write{28,147}
-local	closure color	___350_specularClosure	%read{100,151} %write{29,100}
-local	closure color	___350_emissionClosure	%read{152,152} %write{30,121}
-local	closure color	___350_refractionClosure	%read{145,158} %write{31,145}
-local	float	___350_eta	%read{82,129} %write{32,35}
-local	float	___351_bumpTexture	%read{51,55} %write{38,51} %derivs
-local	point	___352_Pbump	%read{57,57} %write{56,56} %derivs
-local	color	___353_diffuseTexture	%read{77,77} %write{61,73}
-local	color	___354_specularTexture	%read{98,98} %write{85,97}
-local	color	___357_emissionTexture	%read{121,121} %write{103,115}
-local	color	___358_refractionTexture	%read{143,148} %write{130,142}
+local	closure color	___351_diffuseClosure	%read{147,151} %write{28,147}
+local	closure color	___351_specularClosure	%read{100,151} %write{29,100}
+local	closure color	___351_emissionClosure	%read{152,152} %write{30,121}
+local	closure color	___351_refractionClosure	%read{145,158} %write{31,145}
+local	float	___351_eta	%read{82,129} %write{32,35}
+local	float	___352_bumpTexture	%read{51,55} %write{38,51} %derivs
+local	point	___353_Pbump	%read{57,57} %write{56,56} %derivs
+local	color	___354_diffuseTexture	%read{77,77} %write{61,73}
+local	color	___355_specularTexture	%read{98,98} %write{85,97}
+local	color	___358_emissionTexture	%read{121,121} %write{103,115}
+local	color	___359_refractionTexture	%read{143,148} %write{130,142}
 const	int	$const1	1		%read{4,129} %write{2147483647,-1}
 const	string	$const2	"evaluateTexture"		%read{5,131} %write{2147483647,-1}
 const	string	$const3	""		%read{6,132} %write{2147483647,-1}
@@ -186,31 +186,31 @@ code ___main___
 	if		$tmp1 17 17 	%argrw{"r"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:102
 #         float u_tex = uu ;
-	assign		___347_u_tex In_U 	%line{102} %argrw{"wr"}
+	assign		___348_u_tex In_U 	%line{102} %argrw{"wr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:103
 #         float v_tex = vv ;
-	assign		___347_v_tex In_V 	%line{103} %argrw{"wr"}
+	assign		___348_v_tex In_V 	%line{103} %argrw{"wr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:105
 #         if(flip_u)
 	if		Texture_Opacity_Flip_U 12 12 	%line{105} %argrw{"r"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:106
 #             u_tex = 1.0 - u_tex;
-	sub		___347_u_tex $const4 ___347_u_tex 	%line{106} %argrw{"wrr"}
+	sub		___348_u_tex $const4 ___348_u_tex 	%line{106} %argrw{"wrr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:108
 #         if(flip_v)
 	if		Texture_Opacity_Flip_V 14 14 	%line{108} %argrw{"r"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:109
 #             v_tex = 1.0 - v_tex;
-	sub		___347_v_tex $const4 ___347_v_tex 	%line{109} %argrw{"wrr"}
+	sub		___348_v_tex $const4 ___348_v_tex 	%line{109} %argrw{"wrr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:111
 #         u_tex *= scale_u;
-	mul		___347_u_tex ___347_u_tex Texture_Opacity_Scale_U 	%line{111} %argrw{"wrr"}
+	mul		___348_u_tex ___348_u_tex Texture_Opacity_Scale_U 	%line{111} %argrw{"wrr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:112
 #         v_tex *= scale_v;
-	mul		___347_v_tex ___347_v_tex Texture_Opacity_Scale_V 	%line{112} %argrw{"wrr"}
+	mul		___348_v_tex ___348_v_tex Texture_Opacity_Scale_V 	%line{112} %argrw{"wrr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:114
 #         result = texture(texfile, u_tex, v_tex, "width", width, "blur", blur, "swrap", wrap, "twrap", wrap);
-	texture		opacity Texture_Opacity_Name ___347_u_tex ___347_v_tex $const5 Texture_Opacity_Width $const6 Texture_Opacity_Blur $const7 Texture_Opacity_Wrap_Mode $const8 Texture_Opacity_Wrap_Mode 	%line{114} %argrw{"wrrrrrrrrrrr"} %argderivs{2,3}
+	texture		opacity Texture_Opacity_Name ___348_u_tex ___348_v_tex $const5 Texture_Opacity_Width $const6 Texture_Opacity_Blur $const7 Texture_Opacity_Wrap_Mode $const8 Texture_Opacity_Wrap_Mode 	%line{114} %argrw{"wrrrrrrrrrrr"} %argderivs{2,3}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:229
 #     opacity *= Opacity;
 	mul		opacity opacity Opacity 	%line{229} %argrw{"wrr"}
@@ -238,31 +238,31 @@ code ___main___
 	add		Out_Ci Out_Ci Next_Layer 	%line{241} %argrw{"wrr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:246
 #         closure color diffuseClosure	= 0;
-	assign		___350_diffuseClosure $const11 	%line{246} %argrw{"wr"}
+	assign		___351_diffuseClosure $const11 	%line{246} %argrw{"wr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:247
 #     	closure color specularClosure	= 0;
-	assign		___350_specularClosure $const11 	%line{247} %argrw{"wr"}
+	assign		___351_specularClosure $const11 	%line{247} %argrw{"wr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:248
 # 	closure color emissionClosure	= 0;
-	assign		___350_emissionClosure $const11 	%line{248} %argrw{"wr"}
+	assign		___351_emissionClosure $const11 	%line{248} %argrw{"wr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:249
 #     	closure color refractionClosure = 0;
-	assign		___350_refractionClosure $const11 	%line{249} %argrw{"wr"}
+	assign		___351_refractionClosure $const11 	%line{249} %argrw{"wr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:252
 # 	float eta = IOR;
-	assign		___350_eta IOR 	%line{252} %argrw{"wr"}
+	assign		___351_eta IOR 	%line{252} %argrw{"wr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:253
 # 	if(backfacing()) eta = 1.0/IOR;
 	backfacing	$tmp6 	%line{253} %argrw{"w"}
 	if		$tmp6 36 36 	%argrw{"r"}
-	div		___350_eta $const4 IOR 	%argrw{"wrr"}
+	div		___351_eta $const4 IOR 	%argrw{"wrr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:256
 # 	if(Kbump) {
 	neq		$tmp7 Kbump $const12 	%line{256} %argrw{"wrr"}
 	if		$tmp7 59 59 	%argrw{"r"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:257
 #             float bumpTexture = 0;
-	assign		___351_bumpTexture $const11 	%line{257} %argrw{"wr"}
+	assign		___352_bumpTexture $const11 	%line{257} %argrw{"wr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:258
 #     	    TEXTURE_EVAL(Bump, bumpTexture)
 	functioncall	$const2 51 	%line{258} %argrw{"r"}
@@ -272,46 +272,46 @@ code ___main___
 	if		$tmp8 51 51 	%argrw{"r"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:102
 #         float u_tex = uu ;
-	assign		___347_u_tex In_U 	%line{102} %argrw{"wr"}
+	assign		___348_u_tex In_U 	%line{102} %argrw{"wr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:103
 #         float v_tex = vv ;
-	assign		___347_v_tex In_V 	%line{103} %argrw{"wr"}
+	assign		___348_v_tex In_V 	%line{103} %argrw{"wr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:105
 #         if(flip_u)
 	if		Texture_Bump_Flip_U 46 46 	%line{105} %argrw{"r"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:106
 #             u_tex = 1.0 - u_tex;
-	sub		___347_u_tex $const4 ___347_u_tex 	%line{106} %argrw{"wrr"}
+	sub		___348_u_tex $const4 ___348_u_tex 	%line{106} %argrw{"wrr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:108
 #         if(flip_v)
 	if		Texture_Bump_Flip_V 48 48 	%line{108} %argrw{"r"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:109
 #             v_tex = 1.0 - v_tex;
-	sub		___347_v_tex $const4 ___347_v_tex 	%line{109} %argrw{"wrr"}
+	sub		___348_v_tex $const4 ___348_v_tex 	%line{109} %argrw{"wrr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:111
 #         u_tex *= scale_u;
-	mul		___347_u_tex ___347_u_tex Texture_Bump_Scale_U 	%line{111} %argrw{"wrr"}
+	mul		___348_u_tex ___348_u_tex Texture_Bump_Scale_U 	%line{111} %argrw{"wrr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:112
 #         v_tex *= scale_v;
-	mul		___347_v_tex ___347_v_tex Texture_Bump_Scale_V 	%line{112} %argrw{"wrr"}
+	mul		___348_v_tex ___348_v_tex Texture_Bump_Scale_V 	%line{112} %argrw{"wrr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:114
 #         result = texture(texfile, u_tex, v_tex, "width", width, "blur", blur, "swrap", wrap, "twrap", wrap);
-	texture		___351_bumpTexture Texture_Bump_Name ___347_u_tex ___347_v_tex $const5 Texture_Bump_Width $const6 Texture_Bump_Blur $const7 Texture_Bump_Wrap_Mode $const8 Texture_Bump_Wrap_Mode 	%line{114} %argrw{"wrrrrrrrrrrr"} %argderivs{2,3}
+	texture		___352_bumpTexture Texture_Bump_Name ___348_u_tex ___348_v_tex $const5 Texture_Bump_Width $const6 Texture_Bump_Blur $const7 Texture_Bump_Wrap_Mode $const8 Texture_Bump_Wrap_Mode 	%line{114} %argrw{"wrrrrrrrrrrr"} %argderivs{2,3}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:259
 #             bumpTexture *= Kbump;
-	mul		___351_bumpTexture ___351_bumpTexture Kbump 	%line{259} %argrw{"wrr"}
+	mul		___352_bumpTexture ___352_bumpTexture Kbump 	%line{259} %argrw{"wrr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:260
 #             if(bumpTexture) {
-	neq		$tmp9 ___351_bumpTexture $const12 	%line{260} %argrw{"wrr"}
+	neq		$tmp9 ___352_bumpTexture $const12 	%line{260} %argrw{"wrr"}
 	if		$tmp9 59 59 	%argrw{"r"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:261
 # 	        point Pbump = P + normalize(Nshading) * bumpTexture;
 	normalize	$tmp10 Nshading 	%line{261} %argrw{"wr"}
-	mul		$tmp11 $tmp10 ___351_bumpTexture 	%argrw{"wrr"}
-	add		___352_Pbump P $tmp11 	%argrw{"wrr"}
+	mul		$tmp11 $tmp10 ___352_bumpTexture 	%argrw{"wrr"}
+	add		___353_Pbump P $tmp11 	%argrw{"wrr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:262
 #                 Nshading = normalize(calculatenormal(Pbump));
-	calculatenormal	$tmp12 ___352_Pbump 	%line{262} %argrw{"wr"} %argderivs{1}
+	calculatenormal	$tmp12 ___353_Pbump 	%line{262} %argrw{"wr"} %argderivs{1}
 	normalize	Nshading $tmp12 	%argrw{"wr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:267
 # 	if(Kd) {
@@ -319,7 +319,7 @@ code ___main___
 	if		$tmp13 78 78 	%argrw{"r"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:268
 #             color diffuseTexture = color(1);
-	assign		___353_diffuseTexture $const13 	%line{268} %argrw{"wr"}
+	assign		___354_diffuseTexture $const13 	%line{268} %argrw{"wr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:269
 #     	    TEXTURE_EVAL(Diffuse, diffuseTexture)
 	functioncall	$const2 74 	%line{269} %argrw{"r"}
@@ -329,37 +329,37 @@ code ___main___
 	if		$tmp14 74 74 	%argrw{"r"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:79
 #         float u_tex = uu ;
-	assign		___345_u_tex In_U 	%line{79} %argrw{"wr"}
+	assign		___346_u_tex In_U 	%line{79} %argrw{"wr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:80
 #         float v_tex = vv ;
-	assign		___345_v_tex In_V 	%line{80} %argrw{"wr"}
+	assign		___346_v_tex In_V 	%line{80} %argrw{"wr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:82
 #         if(flip_u)
 	if		Texture_Diffuse_Flip_U 69 69 	%line{82} %argrw{"r"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:83
 #             u_tex = 1.0 - u_tex;
-	sub		___345_u_tex $const4 ___345_u_tex 	%line{83} %argrw{"wrr"}
+	sub		___346_u_tex $const4 ___346_u_tex 	%line{83} %argrw{"wrr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:85
 #         if(flip_v)
 	if		Texture_Diffuse_Flip_V 71 71 	%line{85} %argrw{"r"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:86
 #             v_tex = 1.0 - v_tex;
-	sub		___345_v_tex $const4 ___345_v_tex 	%line{86} %argrw{"wrr"}
+	sub		___346_v_tex $const4 ___346_v_tex 	%line{86} %argrw{"wrr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:88
 #         u_tex *= scale_u;
-	mul		___345_u_tex ___345_u_tex Texture_Diffuse_Scale_U 	%line{88} %argrw{"wrr"}
+	mul		___346_u_tex ___346_u_tex Texture_Diffuse_Scale_U 	%line{88} %argrw{"wrr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:89
 #         v_tex *= scale_v;
-	mul		___345_v_tex ___345_v_tex Texture_Diffuse_Scale_V 	%line{89} %argrw{"wrr"}
+	mul		___346_v_tex ___346_v_tex Texture_Diffuse_Scale_V 	%line{89} %argrw{"wrr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:91
 #         result = texture(texfile, u_tex, v_tex, "width", width, "blur", blur, "swrap", wrap, "twrap", wrap);
-	texture		___353_diffuseTexture Texture_Diffuse_Name ___345_u_tex ___345_v_tex $const5 Texture_Diffuse_Width $const6 Texture_Diffuse_Blur $const7 Texture_Diffuse_Wrap_Mode $const8 Texture_Diffuse_Wrap_Mode 	%line{91} %argrw{"wrrrrrrrrrrr"} %argderivs{2,3}
+	texture		___354_diffuseTexture Texture_Diffuse_Name ___346_u_tex ___346_v_tex $const5 Texture_Diffuse_Width $const6 Texture_Diffuse_Blur $const7 Texture_Diffuse_Wrap_Mode $const8 Texture_Diffuse_Wrap_Mode 	%line{91} %argrw{"wrrrrrrrrrrr"} %argderivs{2,3}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:270
 #             diffuseClosure = diffuse(Nshading) * Kd * Diffuse_Color * diffuseTexture;
 	closure		$tmp15 $const14 Nshading 	%line{270} %argrw{"wrr"}
 	mul		$tmp16 $tmp15 Kd 	%argrw{"wrr"}
 	mul		$tmp17 $tmp16 Diffuse_Color 	%argrw{"wrr"}
-	mul		___350_diffuseClosure $tmp17 ___353_diffuseTexture 	%argrw{"wrr"}
+	mul		___351_diffuseClosure $tmp17 ___354_diffuseTexture 	%argrw{"wrr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:274
 #         if(Ks) {
 	neq		$tmp18 Ks $const12 	%line{274} %argrw{"wrr"}
@@ -370,16 +370,16 @@ code ___main___
 	if		$tmp19 83 85 	%argrw{"r"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:276
 # 	        specularClosure = reflection(Nshading, eta);
-	closure		___350_specularClosure $const16 Nshading ___350_eta 	%line{276} %argrw{"wrrr"}
+	closure		___351_specularClosure $const16 Nshading ___351_eta 	%line{276} %argrw{"wrrr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:278
 #         	specularClosure = microfacet("beckmann", Nshading, Roughness, eta, 0);
 	functioncall	$const18 85 	%line{278} %argrw{"r"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/stdosl.h:463
 #     return microfacet(distribution, N, vector(0), alpha, alpha, eta, refr);
-	closure		___350_specularClosure $const18 $const17 Nshading $const19 Roughness Roughness ___350_eta $const11 	%filename{"C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/stdosl.h"} %line{463} %argrw{"wrrrrrrrr"}
+	closure		___351_specularClosure $const18 $const17 Nshading $const19 Roughness Roughness ___351_eta $const11 	%filename{"C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/stdosl.h"} %line{463} %argrw{"wrrrrrrrr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:281
 #     	    color specularTexture = color(1);
-	assign		___354_specularTexture $const13 	%filename{"C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl"} %line{281} %argrw{"wr"}
+	assign		___355_specularTexture $const13 	%filename{"C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl"} %line{281} %argrw{"wr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:282
 #             TEXTURE_EVAL(Specular, specularTexture)
 	functioncall	$const2 98 	%line{282} %argrw{"r"}
@@ -389,43 +389,43 @@ code ___main___
 	if		$tmp21 98 98 	%argrw{"r"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:79
 #         float u_tex = uu ;
-	assign		___345_u_tex In_U 	%line{79} %argrw{"wr"}
+	assign		___346_u_tex In_U 	%line{79} %argrw{"wr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:80
 #         float v_tex = vv ;
-	assign		___345_v_tex In_V 	%line{80} %argrw{"wr"}
+	assign		___346_v_tex In_V 	%line{80} %argrw{"wr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:82
 #         if(flip_u)
 	if		Texture_Specular_Flip_U 93 93 	%line{82} %argrw{"r"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:83
 #             u_tex = 1.0 - u_tex;
-	sub		___345_u_tex $const4 ___345_u_tex 	%line{83} %argrw{"wrr"}
+	sub		___346_u_tex $const4 ___346_u_tex 	%line{83} %argrw{"wrr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:85
 #         if(flip_v)
 	if		Texture_Specular_Flip_V 95 95 	%line{85} %argrw{"r"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:86
 #             v_tex = 1.0 - v_tex;
-	sub		___345_v_tex $const4 ___345_v_tex 	%line{86} %argrw{"wrr"}
+	sub		___346_v_tex $const4 ___346_v_tex 	%line{86} %argrw{"wrr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:88
 #         u_tex *= scale_u;
-	mul		___345_u_tex ___345_u_tex Texture_Specular_Scale_U 	%line{88} %argrw{"wrr"}
+	mul		___346_u_tex ___346_u_tex Texture_Specular_Scale_U 	%line{88} %argrw{"wrr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:89
 #         v_tex *= scale_v;
-	mul		___345_v_tex ___345_v_tex Texture_Specular_Scale_V 	%line{89} %argrw{"wrr"}
+	mul		___346_v_tex ___346_v_tex Texture_Specular_Scale_V 	%line{89} %argrw{"wrr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:91
 #         result = texture(texfile, u_tex, v_tex, "width", width, "blur", blur, "swrap", wrap, "twrap", wrap);
-	texture		___354_specularTexture Texture_Specular_Name ___345_u_tex ___345_v_tex $const5 Texture_Specular_Width $const6 Texture_Specular_Blur $const7 Texture_Specular_Wrap_Mode $const8 Texture_Specular_Wrap_Mode 	%line{91} %argrw{"wrrrrrrrrrrr"} %argderivs{2,3}
+	texture		___355_specularTexture Texture_Specular_Name ___346_u_tex ___346_v_tex $const5 Texture_Specular_Width $const6 Texture_Specular_Blur $const7 Texture_Specular_Wrap_Mode $const8 Texture_Specular_Wrap_Mode 	%line{91} %argrw{"wrrrrrrrrrrr"} %argderivs{2,3}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:283
 # 	    specularClosure *= specularTexture * Ks * Specular_Color;
-	mul		$tmp22 ___354_specularTexture Ks 	%line{283} %argrw{"wrr"}
+	mul		$tmp22 ___355_specularTexture Ks 	%line{283} %argrw{"wrr"}
 	mul		$tmp23 $tmp22 Specular_Color 	%argrw{"wrr"}
-	mul		___350_specularClosure ___350_specularClosure $tmp23 	%argrw{"wrr"}
+	mul		___351_specularClosure ___351_specularClosure $tmp23 	%argrw{"wrr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:287
 # 	if(Ke) {
 	neq		$tmp24 Ke $const12 	%line{287} %argrw{"wrr"}
 	if		$tmp24 122 122 	%argrw{"r"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:296
 # 	    color emissionTexture = color(1);
-	assign		___357_emissionTexture $const13 	%line{296} %argrw{"wr"}
+	assign		___358_emissionTexture $const13 	%line{296} %argrw{"wr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:297
 #     	    TEXTURE_EVAL(Emission, emissionTexture)
 	functioncall	$const2 116 	%line{297} %argrw{"r"}
@@ -435,31 +435,31 @@ code ___main___
 	if		$tmp25 116 116 	%argrw{"r"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:79
 #         float u_tex = uu ;
-	assign		___345_u_tex In_U 	%line{79} %argrw{"wr"}
+	assign		___346_u_tex In_U 	%line{79} %argrw{"wr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:80
 #         float v_tex = vv ;
-	assign		___345_v_tex In_V 	%line{80} %argrw{"wr"}
+	assign		___346_v_tex In_V 	%line{80} %argrw{"wr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:82
 #         if(flip_u)
 	if		Texture_Emission_Flip_U 111 111 	%line{82} %argrw{"r"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:83
 #             u_tex = 1.0 - u_tex;
-	sub		___345_u_tex $const4 ___345_u_tex 	%line{83} %argrw{"wrr"}
+	sub		___346_u_tex $const4 ___346_u_tex 	%line{83} %argrw{"wrr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:85
 #         if(flip_v)
 	if		Texture_Emission_Flip_V 113 113 	%line{85} %argrw{"r"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:86
 #             v_tex = 1.0 - v_tex;
-	sub		___345_v_tex $const4 ___345_v_tex 	%line{86} %argrw{"wrr"}
+	sub		___346_v_tex $const4 ___346_v_tex 	%line{86} %argrw{"wrr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:88
 #         u_tex *= scale_u;
-	mul		___345_u_tex ___345_u_tex Texture_Emission_Scale_U 	%line{88} %argrw{"wrr"}
+	mul		___346_u_tex ___346_u_tex Texture_Emission_Scale_U 	%line{88} %argrw{"wrr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:89
 #         v_tex *= scale_v;
-	mul		___345_v_tex ___345_v_tex Texture_Emission_Scale_V 	%line{89} %argrw{"wrr"}
+	mul		___346_v_tex ___346_v_tex Texture_Emission_Scale_V 	%line{89} %argrw{"wrr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:91
 #         result = texture(texfile, u_tex, v_tex, "width", width, "blur", blur, "swrap", wrap, "twrap", wrap);
-	texture		___357_emissionTexture Texture_Emission_Name ___345_u_tex ___345_v_tex $const5 Texture_Emission_Width $const6 Texture_Emission_Blur $const7 Texture_Emission_Wrap_Mode $const8 Texture_Emission_Wrap_Mode 	%line{91} %argrw{"wrrrrrrrrrrr"} %argderivs{2,3}
+	texture		___358_emissionTexture Texture_Emission_Name ___346_u_tex ___346_v_tex $const5 Texture_Emission_Width $const6 Texture_Emission_Blur $const7 Texture_Emission_Wrap_Mode $const8 Texture_Emission_Wrap_Mode 	%line{91} %argrw{"wrrrrrrrrrrr"} %argderivs{2,3}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:298
 # 	    emissionClosure = emission() * (Ke / surfacearea()) * Emission_Color * emissionTexture;
 	closure		$tmp26 $const20 	%line{298} %argrw{"wr"}
@@ -467,7 +467,7 @@ code ___main___
 	div		$tmp28 Ke $tmp27 	%argrw{"wrr"}
 	mul		$tmp29 $tmp26 $tmp28 	%argrw{"wrr"}
 	mul		$tmp30 $tmp29 Emission_Color 	%argrw{"wrr"}
-	mul		___350_emissionClosure $tmp30 ___357_emissionTexture 	%argrw{"wrr"}
+	mul		___351_emissionClosure $tmp30 ___358_emissionTexture 	%argrw{"wrr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:303
 #     	refractionFilter = 1.0-opacity;
 	sub		$tmp31 $const4 opacity 	%line{303} %argrw{"wrr"}
@@ -482,13 +482,13 @@ code ___main___
 	if		$tmp33 129 130 	%argrw{"r"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:306
 #                 refractionClosure = refraction(Nshading, eta, "absorption", Absorption_Color);
-	closure		___350_refractionClosure $const22 Nshading ___350_eta $const21 Absorption_Color 	%line{306} %argrw{"wrrrrr"}
+	closure		___351_refractionClosure $const22 Nshading ___351_eta $const21 Absorption_Color 	%line{306} %argrw{"wrrrrr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:308
 #                 refractionClosure = microfacet("beckmann", Nshading, vector(0), Roughness, Roughness,  eta, 1, "absorption", Absorption_Color);
-	closure		___350_refractionClosure $const18 $const17 Nshading $const19 Roughness Roughness ___350_eta $const1 $const21 Absorption_Color 	%line{308} %argrw{"wrrrrrrrrrr"}
+	closure		___351_refractionClosure $const18 $const17 Nshading $const19 Roughness Roughness ___351_eta $const1 $const21 Absorption_Color 	%line{308} %argrw{"wrrrrrrrrrr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:311
 # 	    color refractionTexture = color(1);
-	assign		___358_refractionTexture $const13 	%line{311} %argrw{"wr"}
+	assign		___359_refractionTexture $const13 	%line{311} %argrw{"wr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:312
 #     	    TEXTURE_EVAL(Refraction, refractionTexture)
 	functioncall	$const2 143 	%line{312} %argrw{"r"}
@@ -498,49 +498,49 @@ code ___main___
 	if		$tmp35 143 143 	%argrw{"r"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:79
 #         float u_tex = uu ;
-	assign		___345_u_tex In_U 	%line{79} %argrw{"wr"}
+	assign		___346_u_tex In_U 	%line{79} %argrw{"wr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:80
 #         float v_tex = vv ;
-	assign		___345_v_tex In_V 	%line{80} %argrw{"wr"}
+	assign		___346_v_tex In_V 	%line{80} %argrw{"wr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:82
 #         if(flip_u)
 	if		Texture_Refraction_Flip_U 138 138 	%line{82} %argrw{"r"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:83
 #             u_tex = 1.0 - u_tex;
-	sub		___345_u_tex $const4 ___345_u_tex 	%line{83} %argrw{"wrr"}
+	sub		___346_u_tex $const4 ___346_u_tex 	%line{83} %argrw{"wrr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:85
 #         if(flip_v)
 	if		Texture_Refraction_Flip_V 140 140 	%line{85} %argrw{"r"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:86
 #             v_tex = 1.0 - v_tex;
-	sub		___345_v_tex $const4 ___345_v_tex 	%line{86} %argrw{"wrr"}
+	sub		___346_v_tex $const4 ___346_v_tex 	%line{86} %argrw{"wrr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:88
 #         u_tex *= scale_u;
-	mul		___345_u_tex ___345_u_tex Texture_Refraction_Scale_U 	%line{88} %argrw{"wrr"}
+	mul		___346_u_tex ___346_u_tex Texture_Refraction_Scale_U 	%line{88} %argrw{"wrr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:89
 #         v_tex *= scale_v;
-	mul		___345_v_tex ___345_v_tex Texture_Refraction_Scale_V 	%line{89} %argrw{"wrr"}
+	mul		___346_v_tex ___346_v_tex Texture_Refraction_Scale_V 	%line{89} %argrw{"wrr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:91
 #         result = texture(texfile, u_tex, v_tex, "width", width, "blur", blur, "swrap", wrap, "twrap", wrap);
-	texture		___358_refractionTexture Texture_Refraction_Name ___345_u_tex ___345_v_tex $const5 Texture_Refraction_Width $const6 Texture_Refraction_Blur $const7 Texture_Refraction_Wrap_Mode $const8 Texture_Refraction_Wrap_Mode 	%line{91} %argrw{"wrrrrrrrrrrr"} %argderivs{2,3}
+	texture		___359_refractionTexture Texture_Refraction_Name ___346_u_tex ___346_v_tex $const5 Texture_Refraction_Width $const6 Texture_Refraction_Blur $const7 Texture_Refraction_Wrap_Mode $const8 Texture_Refraction_Wrap_Mode 	%line{91} %argrw{"wrrrrrrrrrrr"} %argderivs{2,3}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:313
 # 	    refractionClosure *= refractionTexture * Kt * Refraction_Color;
-	mul		$tmp36 ___358_refractionTexture Kt 	%line{313} %argrw{"wrr"}
+	mul		$tmp36 ___359_refractionTexture Kt 	%line{313} %argrw{"wrr"}
 	mul		$tmp37 $tmp36 Refraction_Color 	%argrw{"wrr"}
-	mul		___350_refractionClosure ___350_refractionClosure $tmp37 	%argrw{"wrr"}
+	mul		___351_refractionClosure ___351_refractionClosure $tmp37 	%argrw{"wrr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:315
 # 	    diffuseClosure *= 1.0-Kt;
 	sub		$tmp38 $const4 Kt 	%line{315} %argrw{"wrr"}
-	mul		___350_diffuseClosure ___350_diffuseClosure $tmp38 	%argrw{"wrr"}
+	mul		___351_diffuseClosure ___351_diffuseClosure $tmp38 	%argrw{"wrr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:316
 # 	    refractionFilter = mix(color(1), refractionTexture * Refraction_Color, Kt*opacity );
-	mul		$tmp40 ___358_refractionTexture Refraction_Color 	%line{316} %argrw{"wrr"}
+	mul		$tmp40 ___359_refractionTexture Refraction_Color 	%line{316} %argrw{"wrr"}
 	mul		$tmp41 Kt opacity 	%argrw{"wrr"}
 	mix		refractionFilter $const13 $tmp40 $tmp41 	%argrw{"wrrr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:320
 #     	Out_Ci = ((diffuseClosure + specularClosure + emissionClosure) * opacity);
-	add		$tmp42 ___350_diffuseClosure ___350_specularClosure 	%line{320} %argrw{"wrr"}
-	add		$tmp43 $tmp42 ___350_emissionClosure 	%argrw{"wrr"}
+	add		$tmp42 ___351_diffuseClosure ___351_specularClosure 	%line{320} %argrw{"wrr"}
+	add		$tmp43 $tmp42 ___351_emissionClosure 	%argrw{"wrr"}
 	mul		Out_Ci $tmp43 opacity 	%argrw{"wrr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:322
 # 	if(isconnected(Next_Layer))
@@ -552,7 +552,7 @@ code ___main___
 	add		Out_Ci $tmp45 Out_Ci 	%argrw{"wrr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:326
 # 	   Out_Ci = Out_Ci + (refractionClosure*opacity) + transparencyClosure;
-	mul		$tmp46 ___350_refractionClosure opacity 	%line{326} %argrw{"wrr"}
+	mul		$tmp46 ___351_refractionClosure opacity 	%line{326} %argrw{"wrr"}
 	add		$tmp47 Out_Ci $tmp46 	%argrw{"wrr"}
 	add		Out_Ci $tmp47 transparencyClosure 	%argrw{"wrr"}
 # C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders/ubersurface.osl:330

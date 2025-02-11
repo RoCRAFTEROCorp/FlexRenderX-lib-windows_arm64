@@ -5,23 +5,21 @@
 
 #pragma once
 
-// Determine which Imath we're dealing with and include the appropriate path
-// to half.h.
-
-#if defined(__has_include) && __has_include(<Imath/half.h>)
-#    include <Imath/half.h>
-#elif 3 >= 3
-#    include <Imath/half.h>
-#else
-#    include <OpenEXR/half.h>
+// Define IMATH_HALF_NO_LOOKUP_TABLE to ensure we convert float<->half without
+// using the lookup table (and thus eliminating the need to link against
+// libImath just for half conversion).
+#ifndef IMATH_HALF_NO_LOOKUP_TABLE
+#    define IMATH_HALF_NO_LOOKUP_TABLE
 #endif
+
+#include <Imath/half.h>
 
 
 #if defined(FMT_VERSION) && !defined(OIIO_HALF_FORMATTER)
-#if FMT_VERSION >= 100000
-#define OIIO_HALF_FORMATTER
+#    if FMT_VERSION >= 100000
+#        define OIIO_HALF_FORMATTER
 FMT_BEGIN_NAMESPACE
 template<> struct formatter<half> : ostream_formatter {};
 FMT_END_NAMESPACE
-#endif
+#    endif
 #endif

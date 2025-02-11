@@ -12,7 +12,7 @@
 #include <OpenImageIO/refcnt.h>
 
 
-OSL_NAMESPACE_ENTER
+OSL_NAMESPACE_BEGIN
 
 // Various forward declarations
 class RendererServices;
@@ -50,12 +50,6 @@ namespace pvt {
 class ShadingSystemImpl;
 }
 
-#ifdef __CUDA_ARCH__
-#    define STRING_PARAMS(x) \
-        UStringHash::HashConstEval<UStringHash::Hash(__OSL_STRINGIFY(x))>
-#else
-#    define STRING_PARAMS(x) StringParams::x
-#endif
 
 namespace Strings {
 #ifdef __CUDA_ARCH__
@@ -234,6 +228,8 @@ public:
     ///                              output connections (1). For debugging.
     ///    int lazyerror          Run layers lazily even if they have error
     ///                              ops after optimization (1).
+    ///    int lazytrace          Run layers lazily even if they have trace
+    ///                              operations (1). Recommend 0 for OptiX.
     ///    int lazy_userdata      Retrieve userdata lazily (0).
     ///    int userdata_isconnected  Should interpolated=1 params (that may
     ///                              receive userdata) return true from
@@ -576,7 +572,7 @@ public:
     //       float blur = 0.001;
     //       ss->Parameter (*group, "blur", blur);
     //       Vec3 colorfilter (0.5f, 0.5f, 1.0f);
-    //       ss->Parameter (*group, "colorfilter", TypeDesc::TypeColor,
+    //       ss->Parameter (*group, "colorfilter", TypeColor,
     //                      &colorfilter);
     //    ss->Shader ("surface", "texmap", "texturelayer");
     //    /* Second layer - generate the BSDF closure: */
@@ -1163,9 +1159,9 @@ shade_image(ShadingSystem& shadingsys, ShaderGroup& group,
             const ShaderGlobals* defaultsg, OIIO::ImageBuf& buf,
             cspan<ustring> outputs,
             ShadeImageLocations shadelocations = ShadePixelCenters,
-            OIIO::ROI roi = OIIO::ROI(), OIIO::parallel_options popt = 0);
+            OIIO::ROI roi = OIIO::ROI(), OIIO::paropt popt = 0);
 
 #endif
 
 
-OSL_NAMESPACE_EXIT
+OSL_NAMESPACE_END
