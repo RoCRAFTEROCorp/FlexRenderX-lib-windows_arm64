@@ -1,0 +1,12 @@
+prefix=C:/bln-lib/build/S/VS1564D/Debug/manifold
+exec_prefix=${prefix}
+libdir=C:/bln-lib/build/S/VS1564D/Debug/manifold/lib
+includedir=C:/bln-lib/build/S/VS1564D/Debug/manifold/include
+
+Name: manifold
+Description: Geometry library for topological robustness
+Version: 3.0.1
+URL: https://github.com/elalish/manifold
+Requires-private: tbb 
+Libs: -L${libdir} -lmanifold
+Cflags: -I${includedir} -std=c++17
