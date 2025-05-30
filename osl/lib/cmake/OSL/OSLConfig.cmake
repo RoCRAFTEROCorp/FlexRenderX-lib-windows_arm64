@@ -32,7 +32,7 @@ include(CMakeFindDependencyMacro)
 
 # add here all the find_dependency() whenever switching to config based dependencies
 find_dependency(Imath 3.1.7)
-find_dependency(OpenImageIO 3.0.3.1 REQUIRED)
+find_dependency(OpenImageIO 3.0.6.1 REQUIRED)
 
 # Compute the installation prefix relative to this file
 get_filename_component(_IMPORT_PREFIX "${CMAKE_CURRENT_LIST_DIR}/../../../" ABSOLUTE)

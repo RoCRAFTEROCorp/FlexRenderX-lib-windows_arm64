@@ -4,7 +4,7 @@
 
 #pragma once
 
-#define OSL_USE_OPTIX 1
+#define OSL_USE_OPTIX 0
 #define OSL_BUILD_BATCHED 0
 #define OSL_USE_BATCHED OSL_BUILD_BATCHED
 
