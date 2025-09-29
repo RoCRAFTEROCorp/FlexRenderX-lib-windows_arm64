@@ -3,6 +3,7 @@
 |* A CRTP writer for Clang Type nodes                                         *|
 |*                                                                            *|
 |* Automatically generated file, do not edit!                                 *|
+|* From: TypeProperties.td                                                    *|
 |*                                                                            *|
 \*===----------------------------------------------------------------------===*/
 
@@ -21,6 +22,8 @@ public:
       return writeDecayedType(static_cast<const DecayedType *>(node));
     case Type::ConstantArray:
       return writeConstantArrayType(static_cast<const ConstantArrayType *>(node));
+    case Type::ArrayParameter:
+      return writeArrayParameterType(static_cast<const ArrayParameterType *>(node));
     case Type::DependentSizedArray:
       return writeDependentSizedArrayType(static_cast<const DependentSizedArrayType *>(node));
     case Type::IncompleteArray:
@@ -37,6 +40,8 @@ public:
       return writeBitIntType(static_cast<const BitIntType *>(node));
     case Type::BlockPointer:
       return writeBlockPointerType(static_cast<const BlockPointerType *>(node));
+    case Type::CountAttributed:
+      return writeCountAttributedType(static_cast<const CountAttributedType *>(node));
     case Type::Builtin:
       return writeBuiltinType(static_cast<const BuiltinType *>(node));
     case Type::Complex:
@@ -65,6 +70,8 @@ public:
       return writeFunctionNoProtoType(static_cast<const FunctionNoProtoType *>(node));
     case Type::FunctionProto:
       return writeFunctionProtoType(static_cast<const FunctionProtoType *>(node));
+    case Type::HLSLAttributedResource:
+      return writeHLSLAttributedResourceType(static_cast<const HLSLAttributedResourceType *>(node));
     case Type::InjectedClassName:
       return writeInjectedClassNameType(static_cast<const InjectedClassNameType *>(node));
     case Type::MacroQualified:
@@ -85,6 +92,8 @@ public:
       return writeObjCTypeParamType(static_cast<const ObjCTypeParamType *>(node));
     case Type::PackExpansion:
       return writePackExpansionType(static_cast<const PackExpansionType *>(node));
+    case Type::PackIndexing:
+      return writePackIndexingType(static_cast<const PackIndexingType *>(node));
     case Type::Paren:
       return writeParenType(static_cast<const ParenType *>(node));
     case Type::Pipe:
@@ -146,7 +155,20 @@ public:
     W.find("size").writeExprRef(size);
     QualType elementType = ( node->getElementType() );
     W.find("elementType").writeQualType(elementType);
-    ArrayType::ArraySizeModifier sizeModifier = ( node->getSizeModifier() );
+    ArraySizeModifier sizeModifier = ( node->getSizeModifier() );
+    W.find("sizeModifier").writeArraySizeModifier(sizeModifier);
+    Qualifiers indexQualifiers = ( Qualifiers::fromCVRMask(node->getIndexTypeCVRQualifiers()) );
+    W.find("indexQualifiers").writeQualifiers(indexQualifiers);
+  }
+
+  void writeArrayParameterType(const ArrayParameterType *node) {
+    llvm::APInt sizeValue = ( node->getSize() );
+    W.find("sizeValue").writeAPInt(sizeValue);
+    const Expr* size = ( node->getSizeExpr() );
+    W.find("size").writeExprRef(size);
+    QualType elementType = ( node->getElementType() );
+    W.find("elementType").writeQualType(elementType);
+    ArraySizeModifier sizeModifier = ( node->getSizeModifier() );
     W.find("sizeModifier").writeArraySizeModifier(sizeModifier);
     Qualifiers indexQualifiers = ( Qualifiers::fromCVRMask(node->getIndexTypeCVRQualifiers()) );
     W.find("indexQualifiers").writeQualifiers(indexQualifiers);
@@ -161,7 +183,7 @@ public:
     W.find("rightBracketLoc").writeSourceLocation(rightBracketLoc);
     QualType elementType = ( node->getElementType() );
     W.find("elementType").writeQualType(elementType);
-    ArrayType::ArraySizeModifier sizeModifier = ( node->getSizeModifier() );
+    ArraySizeModifier sizeModifier = ( node->getSizeModifier() );
     W.find("sizeModifier").writeArraySizeModifier(sizeModifier);
     Qualifiers indexQualifiers = ( Qualifiers::fromCVRMask(node->getIndexTypeCVRQualifiers()) );
     W.find("indexQualifiers").writeQualifiers(indexQualifiers);
@@ -170,7 +192,7 @@ public:
   void writeIncompleteArrayType(const IncompleteArrayType *node) {
     QualType elementType = ( node->getElementType() );
     W.find("elementType").writeQualType(elementType);
-    ArrayType::ArraySizeModifier sizeModifier = ( node->getSizeModifier() );
+    ArraySizeModifier sizeModifier = ( node->getSizeModifier() );
     W.find("sizeModifier").writeArraySizeModifier(sizeModifier);
     Qualifiers indexQualifiers = ( Qualifiers::fromCVRMask(node->getIndexTypeCVRQualifiers()) );
     W.find("indexQualifiers").writeQualifiers(indexQualifiers);
@@ -185,7 +207,7 @@ public:
     W.find("size").writeExprRef(size);
     QualType elementType = ( node->getElementType() );
     W.find("elementType").writeQualType(elementType);
-    ArrayType::ArraySizeModifier sizeModifier = ( node->getSizeModifier() );
+    ArraySizeModifier sizeModifier = ( node->getSizeModifier() );
     W.find("sizeModifier").writeArraySizeModifier(sizeModifier);
     Qualifiers indexQualifiers = ( Qualifiers::fromCVRMask(node->getIndexTypeCVRQualifiers()) );
     W.find("indexQualifiers").writeQualifiers(indexQualifiers);
@@ -201,8 +223,10 @@ public:
     W.find("modifiedType").writeQualType(modifiedType);
     QualType equivalentType = ( node->getEquivalentType() );
     W.find("equivalentType").writeQualType(equivalentType);
-    attr::Kind attribute = ( node->getAttrKind() );
-    W.find("attribute").writeAttrKind(attribute);
+    attr::Kind attrKind = ( node->getAttrKind() );
+    W.find("attrKind").writeAttrKind(attrKind);
+    const Attr * attribute = ( node->getAttr() );
+    W.find("attribute").writeAttr(attribute);
   }
 
   void writeBTFTagAttributedType(const BTFTagAttributedType *node) {
@@ -222,6 +246,19 @@ public:
   void writeBlockPointerType(const BlockPointerType *node) {
     QualType pointeeType = ( node->getPointeeType() );
     W.find("pointeeType").writeQualType(pointeeType);
+  }
+
+  void writeCountAttributedType(const CountAttributedType *node) {
+    QualType WrappedTy = ( node->desugar() );
+    W.find("WrappedTy").writeQualType(WrappedTy);
+    const Expr* CountExpr = ( node->getCountExpr() );
+    W.find("CountExpr").writeExprRef(CountExpr);
+    bool CountInBytes = ( node->isCountInBytes() );
+    W.find("CountInBytes").writeBool(CountInBytes);
+    bool OrNull = ( node->isOrNull() );
+    W.find("OrNull").writeBool(OrNull);
+    llvm::ArrayRef<TypeCoupledDeclRefInfo> CoupledDecls = ( node->getCoupledDecls() );
+    W.find("CoupledDecls").writeArray(CoupledDecls);
   }
 
   void writeBuiltinType(const BuiltinType *node) {
@@ -325,7 +362,7 @@ public:
     W.find("size").writeExprRef(size);
     SourceLocation attributeLoc = ( node->getAttributeLoc() );
     W.find("attributeLoc").writeSourceLocation(attributeLoc);
-    VectorType::VectorKind vectorKind = ( node->getVectorKind() );
+    VectorKind vectorKind = ( node->getVectorKind() );
     W.find("vectorKind").writeVectorKind(vectorKind);
   }
 
@@ -379,6 +416,12 @@ public:
                     ? node->getExtParameterInfos()
                     : llvm::ArrayRef<FunctionProtoType::ExtParameterInfo>() );
     W.find("extParameterInfo").writeArray(extParameterInfo);
+    uint32_t AArch64SMEAttributes = ( node->getAArch64SMEAttributes() );
+    W.find("AArch64SMEAttributes").writeUInt32(AArch64SMEAttributes);
+    llvm::ArrayRef<FunctionEffect> functionEffects = ( node->getFunctionEffectsWithoutConditions() );
+    W.find("functionEffects").writeArray(functionEffects);
+    llvm::ArrayRef<EffectConditionExpr> functionEffectConds = ( node->getFunctionEffectConditions() );
+    W.find("functionEffectConds").writeArray(functionEffectConds);
     QualType returnType = ( node->getReturnType() );
     W.find("returnType").writeQualType(returnType);
     bool noReturn = ( node->getExtInfo().getNoReturn() );
@@ -397,6 +440,19 @@ public:
     W.find("noCfCheck").writeBool(noCfCheck);
     bool cmseNSCall = ( node->getExtInfo().getCmseNSCall() );
     W.find("cmseNSCall").writeBool(cmseNSCall);
+  }
+
+  void writeHLSLAttributedResourceType(const HLSLAttributedResourceType *node) {
+    uint32_t resClass = ( static_cast<uint32_t>(node->getAttrs().ResourceClass) );
+    W.find("resClass").writeUInt32(resClass);
+    bool isROV = ( node->getAttrs().IsROV );
+    W.find("isROV").writeBool(isROV);
+    bool rawBuffer = ( node->getAttrs().RawBuffer );
+    W.find("rawBuffer").writeBool(rawBuffer);
+    QualType wrappedTy = ( node->getWrappedType() );
+    W.find("wrappedTy").writeQualType(wrappedTy);
+    QualType containedTy = ( node->getContainedType() );
+    W.find("containedTy").writeQualType(containedTy);
   }
 
   void writeInjectedClassNameType(const InjectedClassNameType *node) {
@@ -475,6 +531,15 @@ public:
     W.find("numExpansions").writeOptional(numExpansions);
   }
 
+  void writePackIndexingType(const PackIndexingType *node) {
+    QualType pattern = ( node->getPattern() );
+    W.find("pattern").writeQualType(pattern);
+    const Expr* indexExpression = ( node->getIndexExpr() );
+    W.find("indexExpression").writeExprRef(indexExpression);
+    bool isFullySubstituted = ( node->isFullySubstituted() );
+    W.find("isFullySubstituted").writeBool(isFullySubstituted);
+  }
+
   void writeParenType(const ParenType *node) {
     QualType innerType = ( node->getInnerType() );
     W.find("innerType").writeQualType(innerType);
@@ -524,6 +589,8 @@ public:
     W.find("Index").writeUInt32(Index);
     std::optional<uint32_t> PackIndex = ( node->getPackIndex() );
     W.find("PackIndex").writeOptional(PackIndex);
+    SubstTemplateTypeParmTypeFlag SubstitutionFlag = ( node->getSubstitutionFlag() );
+    W.find("SubstitutionFlag").writeSubstTemplateTypeParmTypeFlag(SubstitutionFlag);
   }
 
   void writeEnumType(const EnumType *node) {
@@ -616,7 +683,7 @@ public:
     W.find("elementType").writeQualType(elementType);
     uint32_t numElements = ( node->getNumElements() );
     W.find("numElements").writeUInt32(numElements);
-    VectorType::VectorKind vectorKind = ( node->getVectorKind() );
+    VectorKind vectorKind = ( node->getVectorKind() );
     W.find("vectorKind").writeVectorKind(vectorKind);
   }
 

@@ -10,14 +10,49 @@ namespace omp {
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_allocate {
-    llvm::omp::Clause::OMPC_allocator,
     llvm::omp::Clause::OMPC_align,
+    llvm::omp::Clause::OMPC_allocator,
   };
 
   static OmpClauseSet allowedExclusiveClauses_OMPD_allocate {
   };
 
   static OmpClauseSet requiredClauses_OMPD_allocate {
+  };
+
+  // Sets for allocators
+
+  static OmpClauseSet allowedClauses_OMPD_allocators {
+    llvm::omp::Clause::OMPC_allocate,
+  };
+
+  static OmpClauseSet allowedOnceClauses_OMPD_allocators {
+  };
+
+  static OmpClauseSet allowedExclusiveClauses_OMPD_allocators {
+  };
+
+  static OmpClauseSet requiredClauses_OMPD_allocators {
+  };
+
+  // Sets for assume
+
+  static OmpClauseSet allowedClauses_OMPD_assume {
+  };
+
+  static OmpClauseSet allowedOnceClauses_OMPD_assume {
+    llvm::omp::Clause::OMPC_absent,
+    llvm::omp::Clause::OMPC_contains,
+    llvm::omp::Clause::OMPC_holds,
+    llvm::omp::Clause::OMPC_no_openmp,
+    llvm::omp::Clause::OMPC_no_openmp_routines,
+    llvm::omp::Clause::OMPC_no_parallelism,
+  };
+
+  static OmpClauseSet allowedExclusiveClauses_OMPD_assume {
+  };
+
+  static OmpClauseSet requiredClauses_OMPD_assume {
   };
 
   // Sets for assumes
@@ -37,20 +72,22 @@ namespace omp {
   // Sets for atomic
 
   static OmpClauseSet allowedClauses_OMPD_atomic {
-    llvm::omp::Clause::OMPC_read,
-    llvm::omp::Clause::OMPC_write,
-    llvm::omp::Clause::OMPC_update,
     llvm::omp::Clause::OMPC_capture,
     llvm::omp::Clause::OMPC_compare,
+    llvm::omp::Clause::OMPC_read,
+    llvm::omp::Clause::OMPC_update,
+    llvm::omp::Clause::OMPC_write,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_atomic {
-    llvm::omp::Clause::OMPC_seq_cst,
     llvm::omp::Clause::OMPC_acq_rel,
     llvm::omp::Clause::OMPC_acquire,
-    llvm::omp::Clause::OMPC_release,
-    llvm::omp::Clause::OMPC_relaxed,
+    llvm::omp::Clause::OMPC_fail,
     llvm::omp::Clause::OMPC_hint,
+    llvm::omp::Clause::OMPC_relaxed,
+    llvm::omp::Clause::OMPC_release,
+    llvm::omp::Clause::OMPC_seq_cst,
+    llvm::omp::Clause::OMPC_weak,
   };
 
   static OmpClauseSet allowedExclusiveClauses_OMPD_atomic {
@@ -90,10 +127,10 @@ namespace omp {
   // Sets for begin declare target
 
   static OmpClauseSet allowedClauses_OMPD_begin_declare_target {
-    llvm::omp::Clause::OMPC_to,
-    llvm::omp::Clause::OMPC_link,
     llvm::omp::Clause::OMPC_device_type,
     llvm::omp::Clause::OMPC_indirect,
+    llvm::omp::Clause::OMPC_link,
+    llvm::omp::Clause::OMPC_to,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_begin_declare_target {
@@ -122,10 +159,10 @@ namespace omp {
   // Sets for cancel
 
   static OmpClauseSet allowedClauses_OMPD_cancel {
-    llvm::omp::Clause::OMPC_if,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_cancel {
+    llvm::omp::Clause::OMPC_if,
   };
 
   static OmpClauseSet allowedExclusiveClauses_OMPD_cancel {
@@ -166,7 +203,6 @@ namespace omp {
   // Sets for declare mapper
 
   static OmpClauseSet allowedClauses_OMPD_declare_mapper {
-    llvm::omp::Clause::OMPC_map,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_declare_mapper {
@@ -176,6 +212,7 @@ namespace omp {
   };
 
   static OmpClauseSet requiredClauses_OMPD_declare_mapper {
+    llvm::omp::Clause::OMPC_map,
   };
 
   // Sets for declare reduction
@@ -195,8 +232,8 @@ namespace omp {
   // Sets for declare simd
 
   static OmpClauseSet allowedClauses_OMPD_declare_simd {
-    llvm::omp::Clause::OMPC_linear,
     llvm::omp::Clause::OMPC_aligned,
+    llvm::omp::Clause::OMPC_linear,
     llvm::omp::Clause::OMPC_uniform,
   };
 
@@ -215,9 +252,10 @@ namespace omp {
   // Sets for declare target
 
   static OmpClauseSet allowedClauses_OMPD_declare_target {
-    llvm::omp::Clause::OMPC_to,
-    llvm::omp::Clause::OMPC_link,
+    llvm::omp::Clause::OMPC_enter,
     llvm::omp::Clause::OMPC_indirect,
+    llvm::omp::Clause::OMPC_link,
+    llvm::omp::Clause::OMPC_to,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_declare_target {
@@ -251,9 +289,9 @@ namespace omp {
 
   static OmpClauseSet allowedClauses_OMPD_depobj {
     llvm::omp::Clause::OMPC_depend,
+    llvm::omp::Clause::OMPC_depobj,
     llvm::omp::Clause::OMPC_destroy,
     llvm::omp::Clause::OMPC_update,
-    llvm::omp::Clause::OMPC_depobj,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_depobj {
@@ -268,15 +306,16 @@ namespace omp {
   // Sets for distribute
 
   static OmpClauseSet allowedClauses_OMPD_distribute {
-    llvm::omp::Clause::OMPC_private,
+    llvm::omp::Clause::OMPC_allocate,
     llvm::omp::Clause::OMPC_firstprivate,
     llvm::omp::Clause::OMPC_lastprivate,
-    llvm::omp::Clause::OMPC_allocate,
+    llvm::omp::Clause::OMPC_private,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_distribute {
     llvm::omp::Clause::OMPC_collapse,
     llvm::omp::Clause::OMPC_dist_schedule,
+    llvm::omp::Clause::OMPC_order,
   };
 
   static OmpClauseSet allowedExclusiveClauses_OMPD_distribute {
@@ -288,15 +327,15 @@ namespace omp {
   // Sets for distribute parallel do
 
   static OmpClauseSet allowedClauses_OMPD_distribute_parallel_do {
-    llvm::omp::Clause::OMPC_private,
+    llvm::omp::Clause::OMPC_allocate,
+    llvm::omp::Clause::OMPC_copyin,
+    llvm::omp::Clause::OMPC_default,
     llvm::omp::Clause::OMPC_firstprivate,
     llvm::omp::Clause::OMPC_lastprivate,
-    llvm::omp::Clause::OMPC_allocate,
-    llvm::omp::Clause::OMPC_default,
-    llvm::omp::Clause::OMPC_shared,
-    llvm::omp::Clause::OMPC_reduction,
-    llvm::omp::Clause::OMPC_copyin,
     llvm::omp::Clause::OMPC_linear,
+    llvm::omp::Clause::OMPC_private,
+    llvm::omp::Clause::OMPC_reduction,
+    llvm::omp::Clause::OMPC_shared,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_distribute_parallel_do {
@@ -304,10 +343,9 @@ namespace omp {
     llvm::omp::Clause::OMPC_dist_schedule,
     llvm::omp::Clause::OMPC_if,
     llvm::omp::Clause::OMPC_num_threads,
+    llvm::omp::Clause::OMPC_order,
     llvm::omp::Clause::OMPC_proc_bind,
     llvm::omp::Clause::OMPC_schedule,
-    llvm::omp::Clause::OMPC_ordered,
-    llvm::omp::Clause::OMPC_order,
   };
 
   static OmpClauseSet allowedExclusiveClauses_OMPD_distribute_parallel_do {
@@ -319,26 +357,26 @@ namespace omp {
   // Sets for distribute parallel do simd
 
   static OmpClauseSet allowedClauses_OMPD_distribute_parallel_do_simd {
-    llvm::omp::Clause::OMPC_firstprivate,
-    llvm::omp::Clause::OMPC_lastprivate,
-    llvm::omp::Clause::OMPC_collapse,
-    llvm::omp::Clause::OMPC_dist_schedule,
-    llvm::omp::Clause::OMPC_if,
-    llvm::omp::Clause::OMPC_num_threads,
-    llvm::omp::Clause::OMPC_default,
-    llvm::omp::Clause::OMPC_proc_bind,
-    llvm::omp::Clause::OMPC_private,
-    llvm::omp::Clause::OMPC_shared,
-    llvm::omp::Clause::OMPC_reduction,
-    llvm::omp::Clause::OMPC_copyin,
-    llvm::omp::Clause::OMPC_schedule,
-    llvm::omp::Clause::OMPC_linear,
     llvm::omp::Clause::OMPC_aligned,
-    llvm::omp::Clause::OMPC_safelen,
-    llvm::omp::Clause::OMPC_simdlen,
     llvm::omp::Clause::OMPC_allocate,
+    llvm::omp::Clause::OMPC_collapse,
+    llvm::omp::Clause::OMPC_copyin,
+    llvm::omp::Clause::OMPC_default,
+    llvm::omp::Clause::OMPC_dist_schedule,
+    llvm::omp::Clause::OMPC_firstprivate,
+    llvm::omp::Clause::OMPC_if,
+    llvm::omp::Clause::OMPC_lastprivate,
+    llvm::omp::Clause::OMPC_linear,
     llvm::omp::Clause::OMPC_nontemporal,
+    llvm::omp::Clause::OMPC_num_threads,
     llvm::omp::Clause::OMPC_order,
+    llvm::omp::Clause::OMPC_private,
+    llvm::omp::Clause::OMPC_proc_bind,
+    llvm::omp::Clause::OMPC_reduction,
+    llvm::omp::Clause::OMPC_safelen,
+    llvm::omp::Clause::OMPC_schedule,
+    llvm::omp::Clause::OMPC_shared,
+    llvm::omp::Clause::OMPC_simdlen,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_distribute_parallel_do_simd {
@@ -353,21 +391,22 @@ namespace omp {
   // Sets for distribute parallel for
 
   static OmpClauseSet allowedClauses_OMPD_distribute_parallel_for {
-    llvm::omp::Clause::OMPC_firstprivate,
-    llvm::omp::Clause::OMPC_lastprivate,
-    llvm::omp::Clause::OMPC_collapse,
-    llvm::omp::Clause::OMPC_dist_schedule,
-    llvm::omp::Clause::OMPC_if,
-    llvm::omp::Clause::OMPC_num_threads,
-    llvm::omp::Clause::OMPC_default,
-    llvm::omp::Clause::OMPC_proc_bind,
-    llvm::omp::Clause::OMPC_private,
-    llvm::omp::Clause::OMPC_shared,
-    llvm::omp::Clause::OMPC_reduction,
-    llvm::omp::Clause::OMPC_copyin,
-    llvm::omp::Clause::OMPC_schedule,
     llvm::omp::Clause::OMPC_allocate,
+    llvm::omp::Clause::OMPC_collapse,
+    llvm::omp::Clause::OMPC_copyin,
+    llvm::omp::Clause::OMPC_default,
+    llvm::omp::Clause::OMPC_dist_schedule,
+    llvm::omp::Clause::OMPC_firstprivate,
+    llvm::omp::Clause::OMPC_if,
+    llvm::omp::Clause::OMPC_lastprivate,
+    llvm::omp::Clause::OMPC_num_threads,
+    llvm::omp::Clause::OMPC_ompx_attribute,
     llvm::omp::Clause::OMPC_order,
+    llvm::omp::Clause::OMPC_private,
+    llvm::omp::Clause::OMPC_proc_bind,
+    llvm::omp::Clause::OMPC_reduction,
+    llvm::omp::Clause::OMPC_schedule,
+    llvm::omp::Clause::OMPC_shared,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_distribute_parallel_for {
@@ -382,26 +421,27 @@ namespace omp {
   // Sets for distribute parallel for simd
 
   static OmpClauseSet allowedClauses_OMPD_distribute_parallel_for_simd {
-    llvm::omp::Clause::OMPC_firstprivate,
-    llvm::omp::Clause::OMPC_lastprivate,
-    llvm::omp::Clause::OMPC_collapse,
-    llvm::omp::Clause::OMPC_dist_schedule,
-    llvm::omp::Clause::OMPC_if,
-    llvm::omp::Clause::OMPC_num_threads,
-    llvm::omp::Clause::OMPC_default,
-    llvm::omp::Clause::OMPC_proc_bind,
-    llvm::omp::Clause::OMPC_private,
-    llvm::omp::Clause::OMPC_shared,
-    llvm::omp::Clause::OMPC_reduction,
-    llvm::omp::Clause::OMPC_copyin,
-    llvm::omp::Clause::OMPC_schedule,
-    llvm::omp::Clause::OMPC_linear,
     llvm::omp::Clause::OMPC_aligned,
-    llvm::omp::Clause::OMPC_safelen,
-    llvm::omp::Clause::OMPC_simdlen,
     llvm::omp::Clause::OMPC_allocate,
+    llvm::omp::Clause::OMPC_collapse,
+    llvm::omp::Clause::OMPC_copyin,
+    llvm::omp::Clause::OMPC_default,
+    llvm::omp::Clause::OMPC_dist_schedule,
+    llvm::omp::Clause::OMPC_firstprivate,
+    llvm::omp::Clause::OMPC_if,
+    llvm::omp::Clause::OMPC_lastprivate,
+    llvm::omp::Clause::OMPC_linear,
     llvm::omp::Clause::OMPC_nontemporal,
+    llvm::omp::Clause::OMPC_num_threads,
+    llvm::omp::Clause::OMPC_ompx_attribute,
     llvm::omp::Clause::OMPC_order,
+    llvm::omp::Clause::OMPC_private,
+    llvm::omp::Clause::OMPC_proc_bind,
+    llvm::omp::Clause::OMPC_reduction,
+    llvm::omp::Clause::OMPC_safelen,
+    llvm::omp::Clause::OMPC_schedule,
+    llvm::omp::Clause::OMPC_shared,
+    llvm::omp::Clause::OMPC_simdlen,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_distribute_parallel_for_simd {
@@ -420,9 +460,9 @@ namespace omp {
     llvm::omp::Clause::OMPC_allocate,
     llvm::omp::Clause::OMPC_copyin,
     llvm::omp::Clause::OMPC_default,
-    llvm::omp::Clause::OMPC_linear,
     llvm::omp::Clause::OMPC_firstprivate,
     llvm::omp::Clause::OMPC_lastprivate,
+    llvm::omp::Clause::OMPC_linear,
     llvm::omp::Clause::OMPC_nontemporal,
     llvm::omp::Clause::OMPC_private,
     llvm::omp::Clause::OMPC_reduction,
@@ -433,12 +473,11 @@ namespace omp {
     llvm::omp::Clause::OMPC_dist_schedule,
     llvm::omp::Clause::OMPC_if,
     llvm::omp::Clause::OMPC_num_threads,
-    llvm::omp::Clause::OMPC_ordered,
-    llvm::omp::Clause::OMPC_proc_bind,
-    llvm::omp::Clause::OMPC_schedule,
-    llvm::omp::Clause::OMPC_safelen,
-    llvm::omp::Clause::OMPC_simdlen,
     llvm::omp::Clause::OMPC_order,
+    llvm::omp::Clause::OMPC_proc_bind,
+    llvm::omp::Clause::OMPC_safelen,
+    llvm::omp::Clause::OMPC_schedule,
+    llvm::omp::Clause::OMPC_simdlen,
   };
 
   static OmpClauseSet allowedExclusiveClauses_OMPD_distribute_simd {
@@ -450,19 +489,19 @@ namespace omp {
   // Sets for do
 
   static OmpClauseSet allowedClauses_OMPD_do {
-    llvm::omp::Clause::OMPC_private,
     llvm::omp::Clause::OMPC_firstprivate,
     llvm::omp::Clause::OMPC_lastprivate,
     llvm::omp::Clause::OMPC_linear,
+    llvm::omp::Clause::OMPC_private,
     llvm::omp::Clause::OMPC_reduction,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_do {
-    llvm::omp::Clause::OMPC_schedule,
     llvm::omp::Clause::OMPC_collapse,
-    llvm::omp::Clause::OMPC_ordered,
     llvm::omp::Clause::OMPC_nowait,
     llvm::omp::Clause::OMPC_order,
+    llvm::omp::Clause::OMPC_ordered,
+    llvm::omp::Clause::OMPC_schedule,
   };
 
   static OmpClauseSet allowedExclusiveClauses_OMPD_do {
@@ -475,21 +514,22 @@ namespace omp {
 
   static OmpClauseSet allowedClauses_OMPD_do_simd {
     llvm::omp::Clause::OMPC_aligned,
-    llvm::omp::Clause::OMPC_private,
     llvm::omp::Clause::OMPC_firstprivate,
     llvm::omp::Clause::OMPC_lastprivate,
     llvm::omp::Clause::OMPC_linear,
+    llvm::omp::Clause::OMPC_private,
     llvm::omp::Clause::OMPC_reduction,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_do_simd {
-    llvm::omp::Clause::OMPC_schedule,
     llvm::omp::Clause::OMPC_collapse,
-    llvm::omp::Clause::OMPC_ordered,
-    llvm::omp::Clause::OMPC_safelen,
-    llvm::omp::Clause::OMPC_simdlen,
+    llvm::omp::Clause::OMPC_if,
     llvm::omp::Clause::OMPC_nowait,
     llvm::omp::Clause::OMPC_order,
+    llvm::omp::Clause::OMPC_ordered,
+    llvm::omp::Clause::OMPC_safelen,
+    llvm::omp::Clause::OMPC_schedule,
+    llvm::omp::Clause::OMPC_simdlen,
   };
 
   static OmpClauseSet allowedExclusiveClauses_OMPD_do_simd {
@@ -546,6 +586,7 @@ namespace omp {
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_end_do {
+    llvm::omp::Clause::OMPC_nowait,
   };
 
   static OmpClauseSet allowedExclusiveClauses_OMPD_end_do {
@@ -560,12 +601,28 @@ namespace omp {
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_end_do_simd {
+    llvm::omp::Clause::OMPC_nowait,
   };
 
   static OmpClauseSet allowedExclusiveClauses_OMPD_end_do_simd {
   };
 
   static OmpClauseSet requiredClauses_OMPD_end_do_simd {
+  };
+
+  // Sets for end scope
+
+  static OmpClauseSet allowedClauses_OMPD_end_scope {
+  };
+
+  static OmpClauseSet allowedOnceClauses_OMPD_end_scope {
+    llvm::omp::Clause::OMPC_nowait,
+  };
+
+  static OmpClauseSet allowedExclusiveClauses_OMPD_end_scope {
+  };
+
+  static OmpClauseSet requiredClauses_OMPD_end_scope {
   };
 
   // Sets for end sections
@@ -602,10 +659,10 @@ namespace omp {
   // Sets for end workshare
 
   static OmpClauseSet allowedClauses_OMPD_end_workshare {
-    llvm::omp::Clause::OMPC_nowait,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_end_workshare {
+    llvm::omp::Clause::OMPC_nowait,
   };
 
   static OmpClauseSet allowedExclusiveClauses_OMPD_end_workshare {
@@ -618,8 +675,8 @@ namespace omp {
 
   static OmpClauseSet allowedClauses_OMPD_error {
     llvm::omp::Clause::OMPC_at,
-    llvm::omp::Clause::OMPC_severity,
     llvm::omp::Clause::OMPC_message,
+    llvm::omp::Clause::OMPC_severity,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_error {
@@ -639,8 +696,9 @@ namespace omp {
   static OmpClauseSet allowedOnceClauses_OMPD_flush {
     llvm::omp::Clause::OMPC_acq_rel,
     llvm::omp::Clause::OMPC_acquire,
-    llvm::omp::Clause::OMPC_release,
     llvm::omp::Clause::OMPC_flush,
+    llvm::omp::Clause::OMPC_release,
+    llvm::omp::Clause::OMPC_seq_cst,
   };
 
   static OmpClauseSet allowedExclusiveClauses_OMPD_flush {
@@ -652,17 +710,17 @@ namespace omp {
   // Sets for for
 
   static OmpClauseSet allowedClauses_OMPD_for {
-    llvm::omp::Clause::OMPC_private,
-    llvm::omp::Clause::OMPC_lastprivate,
-    llvm::omp::Clause::OMPC_firstprivate,
-    llvm::omp::Clause::OMPC_reduction,
-    llvm::omp::Clause::OMPC_collapse,
-    llvm::omp::Clause::OMPC_schedule,
-    llvm::omp::Clause::OMPC_ordered,
-    llvm::omp::Clause::OMPC_nowait,
-    llvm::omp::Clause::OMPC_linear,
     llvm::omp::Clause::OMPC_allocate,
+    llvm::omp::Clause::OMPC_collapse,
+    llvm::omp::Clause::OMPC_firstprivate,
+    llvm::omp::Clause::OMPC_lastprivate,
+    llvm::omp::Clause::OMPC_linear,
+    llvm::omp::Clause::OMPC_nowait,
     llvm::omp::Clause::OMPC_order,
+    llvm::omp::Clause::OMPC_ordered,
+    llvm::omp::Clause::OMPC_private,
+    llvm::omp::Clause::OMPC_reduction,
+    llvm::omp::Clause::OMPC_schedule,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_for {
@@ -677,22 +735,22 @@ namespace omp {
   // Sets for for simd
 
   static OmpClauseSet allowedClauses_OMPD_for_simd {
-    llvm::omp::Clause::OMPC_private,
-    llvm::omp::Clause::OMPC_firstprivate,
-    llvm::omp::Clause::OMPC_lastprivate,
-    llvm::omp::Clause::OMPC_reduction,
-    llvm::omp::Clause::OMPC_schedule,
-    llvm::omp::Clause::OMPC_collapse,
-    llvm::omp::Clause::OMPC_nowait,
-    llvm::omp::Clause::OMPC_safelen,
-    llvm::omp::Clause::OMPC_simdlen,
-    llvm::omp::Clause::OMPC_linear,
     llvm::omp::Clause::OMPC_aligned,
-    llvm::omp::Clause::OMPC_ordered,
     llvm::omp::Clause::OMPC_allocate,
+    llvm::omp::Clause::OMPC_collapse,
+    llvm::omp::Clause::OMPC_firstprivate,
     llvm::omp::Clause::OMPC_if,
+    llvm::omp::Clause::OMPC_lastprivate,
+    llvm::omp::Clause::OMPC_linear,
     llvm::omp::Clause::OMPC_nontemporal,
+    llvm::omp::Clause::OMPC_nowait,
     llvm::omp::Clause::OMPC_order,
+    llvm::omp::Clause::OMPC_ordered,
+    llvm::omp::Clause::OMPC_private,
+    llvm::omp::Clause::OMPC_reduction,
+    llvm::omp::Clause::OMPC_safelen,
+    llvm::omp::Clause::OMPC_schedule,
+    llvm::omp::Clause::OMPC_simdlen,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_for_simd {
@@ -704,27 +762,42 @@ namespace omp {
   static OmpClauseSet requiredClauses_OMPD_for_simd {
   };
 
+  // Sets for interchange
+
+  static OmpClauseSet allowedClauses_OMPD_interchange {
+  };
+
+  static OmpClauseSet allowedOnceClauses_OMPD_interchange {
+    llvm::omp::Clause::OMPC_permutation,
+  };
+
+  static OmpClauseSet allowedExclusiveClauses_OMPD_interchange {
+  };
+
+  static OmpClauseSet requiredClauses_OMPD_interchange {
+  };
+
   // Sets for masked taskloop
 
   static OmpClauseSet allowedClauses_OMPD_masked_taskloop {
-    llvm::omp::Clause::OMPC_if,
-    llvm::omp::Clause::OMPC_shared,
-    llvm::omp::Clause::OMPC_private,
-    llvm::omp::Clause::OMPC_firstprivate,
-    llvm::omp::Clause::OMPC_lastprivate,
-    llvm::omp::Clause::OMPC_default,
+    llvm::omp::Clause::OMPC_allocate,
     llvm::omp::Clause::OMPC_collapse,
+    llvm::omp::Clause::OMPC_default,
+    llvm::omp::Clause::OMPC_filter,
     llvm::omp::Clause::OMPC_final,
-    llvm::omp::Clause::OMPC_untied,
-    llvm::omp::Clause::OMPC_mergeable,
-    llvm::omp::Clause::OMPC_priority,
+    llvm::omp::Clause::OMPC_firstprivate,
     llvm::omp::Clause::OMPC_grainsize,
+    llvm::omp::Clause::OMPC_if,
+    llvm::omp::Clause::OMPC_in_reduction,
+    llvm::omp::Clause::OMPC_lastprivate,
+    llvm::omp::Clause::OMPC_mergeable,
     llvm::omp::Clause::OMPC_nogroup,
     llvm::omp::Clause::OMPC_num_tasks,
+    llvm::omp::Clause::OMPC_priority,
+    llvm::omp::Clause::OMPC_private,
     llvm::omp::Clause::OMPC_reduction,
-    llvm::omp::Clause::OMPC_in_reduction,
-    llvm::omp::Clause::OMPC_allocate,
-    llvm::omp::Clause::OMPC_filter,
+    llvm::omp::Clause::OMPC_shared,
+    llvm::omp::Clause::OMPC_untied,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_masked_taskloop {
@@ -739,30 +812,30 @@ namespace omp {
   // Sets for masked taskloop simd
 
   static OmpClauseSet allowedClauses_OMPD_masked_taskloop_simd {
-    llvm::omp::Clause::OMPC_if,
-    llvm::omp::Clause::OMPC_shared,
-    llvm::omp::Clause::OMPC_private,
-    llvm::omp::Clause::OMPC_firstprivate,
-    llvm::omp::Clause::OMPC_lastprivate,
-    llvm::omp::Clause::OMPC_default,
-    llvm::omp::Clause::OMPC_collapse,
-    llvm::omp::Clause::OMPC_final,
-    llvm::omp::Clause::OMPC_untied,
-    llvm::omp::Clause::OMPC_mergeable,
-    llvm::omp::Clause::OMPC_priority,
-    llvm::omp::Clause::OMPC_linear,
     llvm::omp::Clause::OMPC_aligned,
-    llvm::omp::Clause::OMPC_safelen,
-    llvm::omp::Clause::OMPC_simdlen,
-    llvm::omp::Clause::OMPC_grainsize,
-    llvm::omp::Clause::OMPC_nogroup,
-    llvm::omp::Clause::OMPC_num_tasks,
-    llvm::omp::Clause::OMPC_reduction,
-    llvm::omp::Clause::OMPC_in_reduction,
     llvm::omp::Clause::OMPC_allocate,
-    llvm::omp::Clause::OMPC_nontemporal,
-    llvm::omp::Clause::OMPC_order,
+    llvm::omp::Clause::OMPC_collapse,
+    llvm::omp::Clause::OMPC_default,
     llvm::omp::Clause::OMPC_filter,
+    llvm::omp::Clause::OMPC_final,
+    llvm::omp::Clause::OMPC_firstprivate,
+    llvm::omp::Clause::OMPC_grainsize,
+    llvm::omp::Clause::OMPC_if,
+    llvm::omp::Clause::OMPC_in_reduction,
+    llvm::omp::Clause::OMPC_lastprivate,
+    llvm::omp::Clause::OMPC_linear,
+    llvm::omp::Clause::OMPC_mergeable,
+    llvm::omp::Clause::OMPC_nogroup,
+    llvm::omp::Clause::OMPC_nontemporal,
+    llvm::omp::Clause::OMPC_num_tasks,
+    llvm::omp::Clause::OMPC_order,
+    llvm::omp::Clause::OMPC_priority,
+    llvm::omp::Clause::OMPC_private,
+    llvm::omp::Clause::OMPC_reduction,
+    llvm::omp::Clause::OMPC_safelen,
+    llvm::omp::Clause::OMPC_shared,
+    llvm::omp::Clause::OMPC_simdlen,
+    llvm::omp::Clause::OMPC_untied,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_masked_taskloop_simd {
@@ -791,23 +864,23 @@ namespace omp {
   // Sets for master taskloop
 
   static OmpClauseSet allowedClauses_OMPD_master_taskloop {
-    llvm::omp::Clause::OMPC_if,
-    llvm::omp::Clause::OMPC_shared,
-    llvm::omp::Clause::OMPC_private,
-    llvm::omp::Clause::OMPC_firstprivate,
-    llvm::omp::Clause::OMPC_lastprivate,
-    llvm::omp::Clause::OMPC_default,
+    llvm::omp::Clause::OMPC_allocate,
     llvm::omp::Clause::OMPC_collapse,
+    llvm::omp::Clause::OMPC_default,
     llvm::omp::Clause::OMPC_final,
-    llvm::omp::Clause::OMPC_untied,
-    llvm::omp::Clause::OMPC_mergeable,
-    llvm::omp::Clause::OMPC_priority,
+    llvm::omp::Clause::OMPC_firstprivate,
     llvm::omp::Clause::OMPC_grainsize,
+    llvm::omp::Clause::OMPC_if,
+    llvm::omp::Clause::OMPC_in_reduction,
+    llvm::omp::Clause::OMPC_lastprivate,
+    llvm::omp::Clause::OMPC_mergeable,
     llvm::omp::Clause::OMPC_nogroup,
     llvm::omp::Clause::OMPC_num_tasks,
+    llvm::omp::Clause::OMPC_priority,
+    llvm::omp::Clause::OMPC_private,
     llvm::omp::Clause::OMPC_reduction,
-    llvm::omp::Clause::OMPC_in_reduction,
-    llvm::omp::Clause::OMPC_allocate,
+    llvm::omp::Clause::OMPC_shared,
+    llvm::omp::Clause::OMPC_untied,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_master_taskloop {
@@ -822,29 +895,29 @@ namespace omp {
   // Sets for master taskloop simd
 
   static OmpClauseSet allowedClauses_OMPD_master_taskloop_simd {
-    llvm::omp::Clause::OMPC_if,
-    llvm::omp::Clause::OMPC_shared,
-    llvm::omp::Clause::OMPC_private,
-    llvm::omp::Clause::OMPC_firstprivate,
-    llvm::omp::Clause::OMPC_lastprivate,
-    llvm::omp::Clause::OMPC_default,
-    llvm::omp::Clause::OMPC_collapse,
-    llvm::omp::Clause::OMPC_final,
-    llvm::omp::Clause::OMPC_untied,
-    llvm::omp::Clause::OMPC_mergeable,
-    llvm::omp::Clause::OMPC_priority,
-    llvm::omp::Clause::OMPC_linear,
     llvm::omp::Clause::OMPC_aligned,
-    llvm::omp::Clause::OMPC_safelen,
-    llvm::omp::Clause::OMPC_simdlen,
-    llvm::omp::Clause::OMPC_grainsize,
-    llvm::omp::Clause::OMPC_nogroup,
-    llvm::omp::Clause::OMPC_num_tasks,
-    llvm::omp::Clause::OMPC_reduction,
-    llvm::omp::Clause::OMPC_in_reduction,
     llvm::omp::Clause::OMPC_allocate,
+    llvm::omp::Clause::OMPC_collapse,
+    llvm::omp::Clause::OMPC_default,
+    llvm::omp::Clause::OMPC_final,
+    llvm::omp::Clause::OMPC_firstprivate,
+    llvm::omp::Clause::OMPC_grainsize,
+    llvm::omp::Clause::OMPC_if,
+    llvm::omp::Clause::OMPC_in_reduction,
+    llvm::omp::Clause::OMPC_lastprivate,
+    llvm::omp::Clause::OMPC_linear,
+    llvm::omp::Clause::OMPC_mergeable,
+    llvm::omp::Clause::OMPC_nogroup,
     llvm::omp::Clause::OMPC_nontemporal,
+    llvm::omp::Clause::OMPC_num_tasks,
     llvm::omp::Clause::OMPC_order,
+    llvm::omp::Clause::OMPC_priority,
+    llvm::omp::Clause::OMPC_private,
+    llvm::omp::Clause::OMPC_reduction,
+    llvm::omp::Clause::OMPC_safelen,
+    llvm::omp::Clause::OMPC_shared,
+    llvm::omp::Clause::OMPC_simdlen,
+    llvm::omp::Clause::OMPC_untied,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_master_taskloop_simd {
@@ -894,8 +967,8 @@ namespace omp {
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_ordered {
-    llvm::omp::Clause::OMPC_threads,
     llvm::omp::Clause::OMPC_simd,
+    llvm::omp::Clause::OMPC_threads,
   };
 
   static OmpClauseSet allowedExclusiveClauses_OMPD_ordered {
@@ -907,12 +980,13 @@ namespace omp {
   // Sets for parallel
 
   static OmpClauseSet allowedClauses_OMPD_parallel {
-    llvm::omp::Clause::OMPC_private,
-    llvm::omp::Clause::OMPC_firstprivate,
-    llvm::omp::Clause::OMPC_shared,
-    llvm::omp::Clause::OMPC_reduction,
-    llvm::omp::Clause::OMPC_copyin,
     llvm::omp::Clause::OMPC_allocate,
+    llvm::omp::Clause::OMPC_copyin,
+    llvm::omp::Clause::OMPC_firstprivate,
+    llvm::omp::Clause::OMPC_ompx_attribute,
+    llvm::omp::Clause::OMPC_private,
+    llvm::omp::Clause::OMPC_reduction,
+    llvm::omp::Clause::OMPC_shared,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_parallel {
@@ -931,24 +1005,24 @@ namespace omp {
   // Sets for parallel do
 
   static OmpClauseSet allowedClauses_OMPD_parallel_do {
-    llvm::omp::Clause::OMPC_default,
-    llvm::omp::Clause::OMPC_private,
-    llvm::omp::Clause::OMPC_firstprivate,
-    llvm::omp::Clause::OMPC_shared,
-    llvm::omp::Clause::OMPC_reduction,
     llvm::omp::Clause::OMPC_copyin,
+    llvm::omp::Clause::OMPC_default,
+    llvm::omp::Clause::OMPC_firstprivate,
     llvm::omp::Clause::OMPC_lastprivate,
     llvm::omp::Clause::OMPC_linear,
+    llvm::omp::Clause::OMPC_private,
+    llvm::omp::Clause::OMPC_reduction,
+    llvm::omp::Clause::OMPC_shared,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_parallel_do {
+    llvm::omp::Clause::OMPC_collapse,
     llvm::omp::Clause::OMPC_if,
     llvm::omp::Clause::OMPC_num_threads,
+    llvm::omp::Clause::OMPC_order,
+    llvm::omp::Clause::OMPC_ordered,
     llvm::omp::Clause::OMPC_proc_bind,
     llvm::omp::Clause::OMPC_schedule,
-    llvm::omp::Clause::OMPC_ordered,
-    llvm::omp::Clause::OMPC_collapse,
-    llvm::omp::Clause::OMPC_order,
   };
 
   static OmpClauseSet allowedExclusiveClauses_OMPD_parallel_do {
@@ -960,29 +1034,29 @@ namespace omp {
   // Sets for parallel do simd
 
   static OmpClauseSet allowedClauses_OMPD_parallel_do_simd {
-    llvm::omp::Clause::OMPC_default,
-    llvm::omp::Clause::OMPC_private,
-    llvm::omp::Clause::OMPC_firstprivate,
-    llvm::omp::Clause::OMPC_shared,
-    llvm::omp::Clause::OMPC_reduction,
-    llvm::omp::Clause::OMPC_copyin,
-    llvm::omp::Clause::OMPC_lastprivate,
-    llvm::omp::Clause::OMPC_linear,
     llvm::omp::Clause::OMPC_aligned,
     llvm::omp::Clause::OMPC_allocate,
+    llvm::omp::Clause::OMPC_copyin,
+    llvm::omp::Clause::OMPC_default,
+    llvm::omp::Clause::OMPC_firstprivate,
+    llvm::omp::Clause::OMPC_if,
+    llvm::omp::Clause::OMPC_lastprivate,
+    llvm::omp::Clause::OMPC_linear,
     llvm::omp::Clause::OMPC_nontemporal,
+    llvm::omp::Clause::OMPC_private,
+    llvm::omp::Clause::OMPC_reduction,
+    llvm::omp::Clause::OMPC_shared,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_parallel_do_simd {
-    llvm::omp::Clause::OMPC_if,
-    llvm::omp::Clause::OMPC_num_threads,
-    llvm::omp::Clause::OMPC_proc_bind,
-    llvm::omp::Clause::OMPC_schedule,
-    llvm::omp::Clause::OMPC_ordered,
     llvm::omp::Clause::OMPC_collapse,
-    llvm::omp::Clause::OMPC_safelen,
-    llvm::omp::Clause::OMPC_simdlen,
+    llvm::omp::Clause::OMPC_num_threads,
     llvm::omp::Clause::OMPC_order,
+    llvm::omp::Clause::OMPC_ordered,
+    llvm::omp::Clause::OMPC_proc_bind,
+    llvm::omp::Clause::OMPC_safelen,
+    llvm::omp::Clause::OMPC_schedule,
+    llvm::omp::Clause::OMPC_simdlen,
   };
 
   static OmpClauseSet allowedExclusiveClauses_OMPD_parallel_do_simd {
@@ -994,22 +1068,23 @@ namespace omp {
   // Sets for parallel for
 
   static OmpClauseSet allowedClauses_OMPD_parallel_for {
-    llvm::omp::Clause::OMPC_if,
-    llvm::omp::Clause::OMPC_num_threads,
-    llvm::omp::Clause::OMPC_default,
-    llvm::omp::Clause::OMPC_proc_bind,
-    llvm::omp::Clause::OMPC_private,
-    llvm::omp::Clause::OMPC_firstprivate,
-    llvm::omp::Clause::OMPC_shared,
-    llvm::omp::Clause::OMPC_reduction,
-    llvm::omp::Clause::OMPC_copyin,
-    llvm::omp::Clause::OMPC_lastprivate,
-    llvm::omp::Clause::OMPC_collapse,
-    llvm::omp::Clause::OMPC_schedule,
-    llvm::omp::Clause::OMPC_ordered,
-    llvm::omp::Clause::OMPC_linear,
     llvm::omp::Clause::OMPC_allocate,
+    llvm::omp::Clause::OMPC_collapse,
+    llvm::omp::Clause::OMPC_copyin,
+    llvm::omp::Clause::OMPC_default,
+    llvm::omp::Clause::OMPC_firstprivate,
+    llvm::omp::Clause::OMPC_if,
+    llvm::omp::Clause::OMPC_lastprivate,
+    llvm::omp::Clause::OMPC_linear,
+    llvm::omp::Clause::OMPC_num_threads,
+    llvm::omp::Clause::OMPC_ompx_attribute,
     llvm::omp::Clause::OMPC_order,
+    llvm::omp::Clause::OMPC_ordered,
+    llvm::omp::Clause::OMPC_private,
+    llvm::omp::Clause::OMPC_proc_bind,
+    llvm::omp::Clause::OMPC_reduction,
+    llvm::omp::Clause::OMPC_schedule,
+    llvm::omp::Clause::OMPC_shared,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_parallel_for {
@@ -1024,26 +1099,27 @@ namespace omp {
   // Sets for parallel for simd
 
   static OmpClauseSet allowedClauses_OMPD_parallel_for_simd {
-    llvm::omp::Clause::OMPC_if,
-    llvm::omp::Clause::OMPC_num_threads,
-    llvm::omp::Clause::OMPC_default,
-    llvm::omp::Clause::OMPC_proc_bind,
-    llvm::omp::Clause::OMPC_private,
-    llvm::omp::Clause::OMPC_firstprivate,
-    llvm::omp::Clause::OMPC_shared,
-    llvm::omp::Clause::OMPC_reduction,
-    llvm::omp::Clause::OMPC_copyin,
-    llvm::omp::Clause::OMPC_lastprivate,
-    llvm::omp::Clause::OMPC_collapse,
-    llvm::omp::Clause::OMPC_schedule,
-    llvm::omp::Clause::OMPC_safelen,
-    llvm::omp::Clause::OMPC_simdlen,
-    llvm::omp::Clause::OMPC_linear,
     llvm::omp::Clause::OMPC_aligned,
-    llvm::omp::Clause::OMPC_ordered,
     llvm::omp::Clause::OMPC_allocate,
+    llvm::omp::Clause::OMPC_collapse,
+    llvm::omp::Clause::OMPC_copyin,
+    llvm::omp::Clause::OMPC_default,
+    llvm::omp::Clause::OMPC_firstprivate,
+    llvm::omp::Clause::OMPC_if,
+    llvm::omp::Clause::OMPC_lastprivate,
+    llvm::omp::Clause::OMPC_linear,
     llvm::omp::Clause::OMPC_nontemporal,
+    llvm::omp::Clause::OMPC_num_threads,
+    llvm::omp::Clause::OMPC_ompx_attribute,
     llvm::omp::Clause::OMPC_order,
+    llvm::omp::Clause::OMPC_ordered,
+    llvm::omp::Clause::OMPC_private,
+    llvm::omp::Clause::OMPC_proc_bind,
+    llvm::omp::Clause::OMPC_reduction,
+    llvm::omp::Clause::OMPC_safelen,
+    llvm::omp::Clause::OMPC_schedule,
+    llvm::omp::Clause::OMPC_shared,
+    llvm::omp::Clause::OMPC_simdlen,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_parallel_for_simd {
@@ -1058,17 +1134,18 @@ namespace omp {
   // Sets for parallel masked
 
   static OmpClauseSet allowedClauses_OMPD_parallel_masked {
+    llvm::omp::Clause::OMPC_allocate,
+    llvm::omp::Clause::OMPC_copyin,
+    llvm::omp::Clause::OMPC_default,
+    llvm::omp::Clause::OMPC_filter,
+    llvm::omp::Clause::OMPC_firstprivate,
     llvm::omp::Clause::OMPC_if,
     llvm::omp::Clause::OMPC_num_threads,
-    llvm::omp::Clause::OMPC_default,
+    llvm::omp::Clause::OMPC_ompx_attribute,
     llvm::omp::Clause::OMPC_private,
-    llvm::omp::Clause::OMPC_firstprivate,
-    llvm::omp::Clause::OMPC_shared,
-    llvm::omp::Clause::OMPC_copyin,
-    llvm::omp::Clause::OMPC_reduction,
     llvm::omp::Clause::OMPC_proc_bind,
-    llvm::omp::Clause::OMPC_allocate,
-    llvm::omp::Clause::OMPC_filter,
+    llvm::omp::Clause::OMPC_reduction,
+    llvm::omp::Clause::OMPC_shared,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_parallel_masked {
@@ -1083,26 +1160,27 @@ namespace omp {
   // Sets for parallel masked taskloop
 
   static OmpClauseSet allowedClauses_OMPD_parallel_masked_taskloop {
-    llvm::omp::Clause::OMPC_if,
-    llvm::omp::Clause::OMPC_shared,
-    llvm::omp::Clause::OMPC_private,
-    llvm::omp::Clause::OMPC_firstprivate,
-    llvm::omp::Clause::OMPC_lastprivate,
-    llvm::omp::Clause::OMPC_default,
+    llvm::omp::Clause::OMPC_allocate,
     llvm::omp::Clause::OMPC_collapse,
+    llvm::omp::Clause::OMPC_copyin,
+    llvm::omp::Clause::OMPC_default,
+    llvm::omp::Clause::OMPC_filter,
     llvm::omp::Clause::OMPC_final,
-    llvm::omp::Clause::OMPC_untied,
-    llvm::omp::Clause::OMPC_mergeable,
-    llvm::omp::Clause::OMPC_priority,
+    llvm::omp::Clause::OMPC_firstprivate,
     llvm::omp::Clause::OMPC_grainsize,
+    llvm::omp::Clause::OMPC_if,
+    llvm::omp::Clause::OMPC_lastprivate,
+    llvm::omp::Clause::OMPC_mergeable,
     llvm::omp::Clause::OMPC_nogroup,
     llvm::omp::Clause::OMPC_num_tasks,
-    llvm::omp::Clause::OMPC_reduction,
-    llvm::omp::Clause::OMPC_allocate,
     llvm::omp::Clause::OMPC_num_threads,
+    llvm::omp::Clause::OMPC_ompx_attribute,
+    llvm::omp::Clause::OMPC_priority,
+    llvm::omp::Clause::OMPC_private,
     llvm::omp::Clause::OMPC_proc_bind,
-    llvm::omp::Clause::OMPC_copyin,
-    llvm::omp::Clause::OMPC_filter,
+    llvm::omp::Clause::OMPC_reduction,
+    llvm::omp::Clause::OMPC_shared,
+    llvm::omp::Clause::OMPC_untied,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_parallel_masked_taskloop {
@@ -1117,32 +1195,33 @@ namespace omp {
   // Sets for parallel masked taskloop simd
 
   static OmpClauseSet allowedClauses_OMPD_parallel_masked_taskloop_simd {
-    llvm::omp::Clause::OMPC_if,
-    llvm::omp::Clause::OMPC_shared,
-    llvm::omp::Clause::OMPC_private,
-    llvm::omp::Clause::OMPC_firstprivate,
-    llvm::omp::Clause::OMPC_lastprivate,
-    llvm::omp::Clause::OMPC_default,
-    llvm::omp::Clause::OMPC_collapse,
-    llvm::omp::Clause::OMPC_final,
-    llvm::omp::Clause::OMPC_untied,
-    llvm::omp::Clause::OMPC_mergeable,
-    llvm::omp::Clause::OMPC_priority,
-    llvm::omp::Clause::OMPC_grainsize,
-    llvm::omp::Clause::OMPC_nogroup,
-    llvm::omp::Clause::OMPC_num_tasks,
-    llvm::omp::Clause::OMPC_reduction,
-    llvm::omp::Clause::OMPC_allocate,
-    llvm::omp::Clause::OMPC_num_threads,
-    llvm::omp::Clause::OMPC_proc_bind,
-    llvm::omp::Clause::OMPC_copyin,
-    llvm::omp::Clause::OMPC_linear,
     llvm::omp::Clause::OMPC_aligned,
-    llvm::omp::Clause::OMPC_safelen,
-    llvm::omp::Clause::OMPC_simdlen,
-    llvm::omp::Clause::OMPC_nontemporal,
-    llvm::omp::Clause::OMPC_order,
+    llvm::omp::Clause::OMPC_allocate,
+    llvm::omp::Clause::OMPC_collapse,
+    llvm::omp::Clause::OMPC_copyin,
+    llvm::omp::Clause::OMPC_default,
     llvm::omp::Clause::OMPC_filter,
+    llvm::omp::Clause::OMPC_final,
+    llvm::omp::Clause::OMPC_firstprivate,
+    llvm::omp::Clause::OMPC_grainsize,
+    llvm::omp::Clause::OMPC_if,
+    llvm::omp::Clause::OMPC_lastprivate,
+    llvm::omp::Clause::OMPC_linear,
+    llvm::omp::Clause::OMPC_mergeable,
+    llvm::omp::Clause::OMPC_nogroup,
+    llvm::omp::Clause::OMPC_nontemporal,
+    llvm::omp::Clause::OMPC_num_tasks,
+    llvm::omp::Clause::OMPC_num_threads,
+    llvm::omp::Clause::OMPC_ompx_attribute,
+    llvm::omp::Clause::OMPC_order,
+    llvm::omp::Clause::OMPC_priority,
+    llvm::omp::Clause::OMPC_private,
+    llvm::omp::Clause::OMPC_proc_bind,
+    llvm::omp::Clause::OMPC_reduction,
+    llvm::omp::Clause::OMPC_safelen,
+    llvm::omp::Clause::OMPC_shared,
+    llvm::omp::Clause::OMPC_simdlen,
+    llvm::omp::Clause::OMPC_untied,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_parallel_masked_taskloop_simd {
@@ -1157,16 +1236,17 @@ namespace omp {
   // Sets for parallel master
 
   static OmpClauseSet allowedClauses_OMPD_parallel_master {
+    llvm::omp::Clause::OMPC_allocate,
+    llvm::omp::Clause::OMPC_copyin,
+    llvm::omp::Clause::OMPC_default,
+    llvm::omp::Clause::OMPC_firstprivate,
     llvm::omp::Clause::OMPC_if,
     llvm::omp::Clause::OMPC_num_threads,
-    llvm::omp::Clause::OMPC_default,
+    llvm::omp::Clause::OMPC_ompx_attribute,
     llvm::omp::Clause::OMPC_private,
-    llvm::omp::Clause::OMPC_firstprivate,
-    llvm::omp::Clause::OMPC_shared,
-    llvm::omp::Clause::OMPC_copyin,
-    llvm::omp::Clause::OMPC_reduction,
     llvm::omp::Clause::OMPC_proc_bind,
-    llvm::omp::Clause::OMPC_allocate,
+    llvm::omp::Clause::OMPC_reduction,
+    llvm::omp::Clause::OMPC_shared,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_parallel_master {
@@ -1181,25 +1261,26 @@ namespace omp {
   // Sets for parallel master taskloop
 
   static OmpClauseSet allowedClauses_OMPD_parallel_master_taskloop {
-    llvm::omp::Clause::OMPC_if,
-    llvm::omp::Clause::OMPC_shared,
-    llvm::omp::Clause::OMPC_private,
-    llvm::omp::Clause::OMPC_firstprivate,
-    llvm::omp::Clause::OMPC_lastprivate,
-    llvm::omp::Clause::OMPC_default,
+    llvm::omp::Clause::OMPC_allocate,
     llvm::omp::Clause::OMPC_collapse,
+    llvm::omp::Clause::OMPC_copyin,
+    llvm::omp::Clause::OMPC_default,
     llvm::omp::Clause::OMPC_final,
-    llvm::omp::Clause::OMPC_untied,
-    llvm::omp::Clause::OMPC_mergeable,
-    llvm::omp::Clause::OMPC_priority,
+    llvm::omp::Clause::OMPC_firstprivate,
     llvm::omp::Clause::OMPC_grainsize,
+    llvm::omp::Clause::OMPC_if,
+    llvm::omp::Clause::OMPC_lastprivate,
+    llvm::omp::Clause::OMPC_mergeable,
     llvm::omp::Clause::OMPC_nogroup,
     llvm::omp::Clause::OMPC_num_tasks,
-    llvm::omp::Clause::OMPC_reduction,
-    llvm::omp::Clause::OMPC_allocate,
     llvm::omp::Clause::OMPC_num_threads,
+    llvm::omp::Clause::OMPC_ompx_attribute,
+    llvm::omp::Clause::OMPC_priority,
+    llvm::omp::Clause::OMPC_private,
     llvm::omp::Clause::OMPC_proc_bind,
-    llvm::omp::Clause::OMPC_copyin,
+    llvm::omp::Clause::OMPC_reduction,
+    llvm::omp::Clause::OMPC_shared,
+    llvm::omp::Clause::OMPC_untied,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_parallel_master_taskloop {
@@ -1214,31 +1295,32 @@ namespace omp {
   // Sets for parallel master taskloop simd
 
   static OmpClauseSet allowedClauses_OMPD_parallel_master_taskloop_simd {
-    llvm::omp::Clause::OMPC_if,
-    llvm::omp::Clause::OMPC_shared,
-    llvm::omp::Clause::OMPC_private,
-    llvm::omp::Clause::OMPC_firstprivate,
-    llvm::omp::Clause::OMPC_lastprivate,
-    llvm::omp::Clause::OMPC_default,
-    llvm::omp::Clause::OMPC_collapse,
-    llvm::omp::Clause::OMPC_final,
-    llvm::omp::Clause::OMPC_untied,
-    llvm::omp::Clause::OMPC_mergeable,
-    llvm::omp::Clause::OMPC_priority,
-    llvm::omp::Clause::OMPC_grainsize,
-    llvm::omp::Clause::OMPC_nogroup,
-    llvm::omp::Clause::OMPC_num_tasks,
-    llvm::omp::Clause::OMPC_reduction,
-    llvm::omp::Clause::OMPC_allocate,
-    llvm::omp::Clause::OMPC_num_threads,
-    llvm::omp::Clause::OMPC_proc_bind,
-    llvm::omp::Clause::OMPC_copyin,
-    llvm::omp::Clause::OMPC_linear,
     llvm::omp::Clause::OMPC_aligned,
-    llvm::omp::Clause::OMPC_safelen,
-    llvm::omp::Clause::OMPC_simdlen,
+    llvm::omp::Clause::OMPC_allocate,
+    llvm::omp::Clause::OMPC_collapse,
+    llvm::omp::Clause::OMPC_copyin,
+    llvm::omp::Clause::OMPC_default,
+    llvm::omp::Clause::OMPC_final,
+    llvm::omp::Clause::OMPC_firstprivate,
+    llvm::omp::Clause::OMPC_grainsize,
+    llvm::omp::Clause::OMPC_if,
+    llvm::omp::Clause::OMPC_lastprivate,
+    llvm::omp::Clause::OMPC_linear,
+    llvm::omp::Clause::OMPC_mergeable,
+    llvm::omp::Clause::OMPC_nogroup,
     llvm::omp::Clause::OMPC_nontemporal,
+    llvm::omp::Clause::OMPC_num_tasks,
+    llvm::omp::Clause::OMPC_num_threads,
+    llvm::omp::Clause::OMPC_ompx_attribute,
     llvm::omp::Clause::OMPC_order,
+    llvm::omp::Clause::OMPC_priority,
+    llvm::omp::Clause::OMPC_private,
+    llvm::omp::Clause::OMPC_proc_bind,
+    llvm::omp::Clause::OMPC_reduction,
+    llvm::omp::Clause::OMPC_safelen,
+    llvm::omp::Clause::OMPC_shared,
+    llvm::omp::Clause::OMPC_simdlen,
+    llvm::omp::Clause::OMPC_untied,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_parallel_master_taskloop_simd {
@@ -1253,19 +1335,20 @@ namespace omp {
   // Sets for parallel sections
 
   static OmpClauseSet allowedClauses_OMPD_parallel_sections {
-    llvm::omp::Clause::OMPC_if,
-    llvm::omp::Clause::OMPC_default,
-    llvm::omp::Clause::OMPC_proc_bind,
-    llvm::omp::Clause::OMPC_private,
-    llvm::omp::Clause::OMPC_firstprivate,
-    llvm::omp::Clause::OMPC_shared,
-    llvm::omp::Clause::OMPC_reduction,
-    llvm::omp::Clause::OMPC_copyin,
-    llvm::omp::Clause::OMPC_lastprivate,
     llvm::omp::Clause::OMPC_allocate,
+    llvm::omp::Clause::OMPC_copyin,
+    llvm::omp::Clause::OMPC_default,
+    llvm::omp::Clause::OMPC_firstprivate,
+    llvm::omp::Clause::OMPC_lastprivate,
+    llvm::omp::Clause::OMPC_ompx_attribute,
+    llvm::omp::Clause::OMPC_private,
+    llvm::omp::Clause::OMPC_proc_bind,
+    llvm::omp::Clause::OMPC_reduction,
+    llvm::omp::Clause::OMPC_shared,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_parallel_sections {
+    llvm::omp::Clause::OMPC_if,
     llvm::omp::Clause::OMPC_num_threads,
   };
 
@@ -1307,9 +1390,9 @@ namespace omp {
   static OmpClauseSet allowedOnceClauses_OMPD_requires {
     llvm::omp::Clause::OMPC_unified_address,
     llvm::omp::Clause::OMPC_unified_shared_memory,
-    llvm::omp::Clause::OMPC_reverse_offload,
-    llvm::omp::Clause::OMPC_dynamic_allocators,
     llvm::omp::Clause::OMPC_atomic_default_mem_order,
+    llvm::omp::Clause::OMPC_dynamic_allocators,
+    llvm::omp::Clause::OMPC_reverse_offload,
   };
 
   static OmpClauseSet allowedExclusiveClauses_OMPD_requires {
@@ -1318,11 +1401,25 @@ namespace omp {
   static OmpClauseSet requiredClauses_OMPD_requires {
   };
 
+  // Sets for reverse
+
+  static OmpClauseSet allowedClauses_OMPD_reverse {
+  };
+
+  static OmpClauseSet allowedOnceClauses_OMPD_reverse {
+  };
+
+  static OmpClauseSet allowedExclusiveClauses_OMPD_reverse {
+  };
+
+  static OmpClauseSet requiredClauses_OMPD_reverse {
+  };
+
   // Sets for scan
 
   static OmpClauseSet allowedClauses_OMPD_scan {
-    llvm::omp::Clause::OMPC_inclusive,
     llvm::omp::Clause::OMPC_exclusive,
+    llvm::omp::Clause::OMPC_inclusive,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_scan {
@@ -1332,6 +1429,25 @@ namespace omp {
   };
 
   static OmpClauseSet requiredClauses_OMPD_scan {
+  };
+
+  // Sets for scope
+
+  static OmpClauseSet allowedClauses_OMPD_scope {
+    llvm::omp::Clause::OMPC_private,
+    llvm::omp::Clause::OMPC_reduction,
+    llvm::omp::Clause::OMPC_firstprivate,
+    llvm::omp::Clause::OMPC_allocate,
+  };
+
+  static OmpClauseSet allowedOnceClauses_OMPD_scope {
+    llvm::omp::Clause::OMPC_nowait,
+  };
+
+  static OmpClauseSet allowedExclusiveClauses_OMPD_scope {
+  };
+
+  static OmpClauseSet requiredClauses_OMPD_scope {
   };
 
   // Sets for section
@@ -1351,12 +1467,12 @@ namespace omp {
   // Sets for sections
 
   static OmpClauseSet allowedClauses_OMPD_sections {
-    llvm::omp::Clause::OMPC_private,
-    llvm::omp::Clause::OMPC_lastprivate,
-    llvm::omp::Clause::OMPC_firstprivate,
-    llvm::omp::Clause::OMPC_reduction,
-    llvm::omp::Clause::OMPC_nowait,
     llvm::omp::Clause::OMPC_allocate,
+    llvm::omp::Clause::OMPC_firstprivate,
+    llvm::omp::Clause::OMPC_lastprivate,
+    llvm::omp::Clause::OMPC_nowait,
+    llvm::omp::Clause::OMPC_private,
+    llvm::omp::Clause::OMPC_reduction,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_sections {
@@ -1371,21 +1487,21 @@ namespace omp {
   // Sets for simd
 
   static OmpClauseSet allowedClauses_OMPD_simd {
-    llvm::omp::Clause::OMPC_private,
+    llvm::omp::Clause::OMPC_aligned,
+    llvm::omp::Clause::OMPC_allocate,
     llvm::omp::Clause::OMPC_lastprivate,
     llvm::omp::Clause::OMPC_linear,
-    llvm::omp::Clause::OMPC_aligned,
-    llvm::omp::Clause::OMPC_reduction,
-    llvm::omp::Clause::OMPC_allocate,
     llvm::omp::Clause::OMPC_nontemporal,
+    llvm::omp::Clause::OMPC_private,
+    llvm::omp::Clause::OMPC_reduction,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_simd {
     llvm::omp::Clause::OMPC_collapse,
-    llvm::omp::Clause::OMPC_safelen,
-    llvm::omp::Clause::OMPC_simdlen,
     llvm::omp::Clause::OMPC_if,
     llvm::omp::Clause::OMPC_order,
+    llvm::omp::Clause::OMPC_safelen,
+    llvm::omp::Clause::OMPC_simdlen,
   };
 
   static OmpClauseSet allowedExclusiveClauses_OMPD_simd {
@@ -1397,11 +1513,11 @@ namespace omp {
   // Sets for single
 
   static OmpClauseSet allowedClauses_OMPD_single {
-    llvm::omp::Clause::OMPC_private,
-    llvm::omp::Clause::OMPC_firstprivate,
-    llvm::omp::Clause::OMPC_copyprivate,
-    llvm::omp::Clause::OMPC_nowait,
     llvm::omp::Clause::OMPC_allocate,
+    llvm::omp::Clause::OMPC_copyprivate,
+    llvm::omp::Clause::OMPC_firstprivate,
+    llvm::omp::Clause::OMPC_nowait,
+    llvm::omp::Clause::OMPC_private,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_single {
@@ -1416,25 +1532,26 @@ namespace omp {
   // Sets for target
 
   static OmpClauseSet allowedClauses_OMPD_target {
-    llvm::omp::Clause::OMPC_if,
-    llvm::omp::Clause::OMPC_map,
-    llvm::omp::Clause::OMPC_private,
+    llvm::omp::Clause::OMPC_allocate,
     llvm::omp::Clause::OMPC_depend,
     llvm::omp::Clause::OMPC_firstprivate,
-    llvm::omp::Clause::OMPC_is_device_ptr,
     llvm::omp::Clause::OMPC_has_device_addr,
-    llvm::omp::Clause::OMPC_reduction,
     llvm::omp::Clause::OMPC_in_reduction,
-    llvm::omp::Clause::OMPC_allocate,
+    llvm::omp::Clause::OMPC_is_device_ptr,
+    llvm::omp::Clause::OMPC_map,
+    llvm::omp::Clause::OMPC_ompx_attribute,
+    llvm::omp::Clause::OMPC_private,
     llvm::omp::Clause::OMPC_uses_allocators,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_target {
-    llvm::omp::Clause::OMPC_device,
-    llvm::omp::Clause::OMPC_thread_limit,
     llvm::omp::Clause::OMPC_defaultmap,
+    llvm::omp::Clause::OMPC_device,
+    llvm::omp::Clause::OMPC_if,
     llvm::omp::Clause::OMPC_nowait,
+    llvm::omp::Clause::OMPC_ompx_bare,
     llvm::omp::Clause::OMPC_ompx_dyn_cgroup_mem,
+    llvm::omp::Clause::OMPC_thread_limit,
   };
 
   static OmpClauseSet allowedExclusiveClauses_OMPD_target {
@@ -1446,8 +1563,6 @@ namespace omp {
   // Sets for target data
 
   static OmpClauseSet allowedClauses_OMPD_target_data {
-    llvm::omp::Clause::OMPC_use_device_ptr,
-    llvm::omp::Clause::OMPC_use_device_addr,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_target_data {
@@ -1460,6 +1575,8 @@ namespace omp {
 
   static OmpClauseSet requiredClauses_OMPD_target_data {
     llvm::omp::Clause::OMPC_map,
+    llvm::omp::Clause::OMPC_use_device_addr,
+    llvm::omp::Clause::OMPC_use_device_ptr,
   };
 
   // Sets for target enter data
@@ -1469,8 +1586,8 @@ namespace omp {
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_target_enter_data {
-    llvm::omp::Clause::OMPC_if,
     llvm::omp::Clause::OMPC_device,
+    llvm::omp::Clause::OMPC_if,
     llvm::omp::Clause::OMPC_nowait,
   };
 
@@ -1503,27 +1620,29 @@ namespace omp {
   // Sets for target parallel
 
   static OmpClauseSet allowedClauses_OMPD_target_parallel {
+    llvm::omp::Clause::OMPC_allocate,
+    llvm::omp::Clause::OMPC_default,
+    llvm::omp::Clause::OMPC_depend,
+    llvm::omp::Clause::OMPC_firstprivate,
+    llvm::omp::Clause::OMPC_has_device_addr,
+    llvm::omp::Clause::OMPC_if,
+    llvm::omp::Clause::OMPC_is_device_ptr,
     llvm::omp::Clause::OMPC_map,
     llvm::omp::Clause::OMPC_nowait,
-    llvm::omp::Clause::OMPC_depend,
+    llvm::omp::Clause::OMPC_ompx_attribute,
     llvm::omp::Clause::OMPC_private,
-    llvm::omp::Clause::OMPC_firstprivate,
-    llvm::omp::Clause::OMPC_default,
-    llvm::omp::Clause::OMPC_shared,
     llvm::omp::Clause::OMPC_reduction,
-    llvm::omp::Clause::OMPC_is_device_ptr,
-    llvm::omp::Clause::OMPC_has_device_addr,
-    llvm::omp::Clause::OMPC_allocate,
+    llvm::omp::Clause::OMPC_shared,
     llvm::omp::Clause::OMPC_uses_allocators,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_target_parallel {
     llvm::omp::Clause::OMPC_defaultmap,
     llvm::omp::Clause::OMPC_device,
-    llvm::omp::Clause::OMPC_if,
     llvm::omp::Clause::OMPC_num_threads,
-    llvm::omp::Clause::OMPC_proc_bind,
     llvm::omp::Clause::OMPC_ompx_dyn_cgroup_mem,
+    llvm::omp::Clause::OMPC_proc_bind,
+    llvm::omp::Clause::OMPC_thread_limit,
   };
 
   static OmpClauseSet allowedExclusiveClauses_OMPD_target_parallel {
@@ -1535,33 +1654,32 @@ namespace omp {
   // Sets for target parallel do
 
   static OmpClauseSet allowedClauses_OMPD_target_parallel_do {
+    llvm::omp::Clause::OMPC_allocator,
+    llvm::omp::Clause::OMPC_default,
+    llvm::omp::Clause::OMPC_depend,
+    llvm::omp::Clause::OMPC_firstprivate,
+    llvm::omp::Clause::OMPC_has_device_addr,
+    llvm::omp::Clause::OMPC_if,
+    llvm::omp::Clause::OMPC_is_device_ptr,
+    llvm::omp::Clause::OMPC_lastprivate,
+    llvm::omp::Clause::OMPC_linear,
     llvm::omp::Clause::OMPC_map,
     llvm::omp::Clause::OMPC_private,
-    llvm::omp::Clause::OMPC_firstprivate,
-    llvm::omp::Clause::OMPC_lastprivate,
-    llvm::omp::Clause::OMPC_depend,
-    llvm::omp::Clause::OMPC_shared,
     llvm::omp::Clause::OMPC_reduction,
-    llvm::omp::Clause::OMPC_linear,
-    llvm::omp::Clause::OMPC_is_device_ptr,
-    llvm::omp::Clause::OMPC_has_device_addr,
-    llvm::omp::Clause::OMPC_allocator,
+    llvm::omp::Clause::OMPC_shared,
     llvm::omp::Clause::OMPC_uses_allocators,
-    llvm::omp::Clause::OMPC_default,
-    llvm::omp::Clause::OMPC_copyin,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_target_parallel_do {
-    llvm::omp::Clause::OMPC_if,
-    llvm::omp::Clause::OMPC_num_threads,
-    llvm::omp::Clause::OMPC_proc_bind,
-    llvm::omp::Clause::OMPC_device,
-    llvm::omp::Clause::OMPC_defaultmap,
-    llvm::omp::Clause::OMPC_schedule,
     llvm::omp::Clause::OMPC_collapse,
-    llvm::omp::Clause::OMPC_ordered,
+    llvm::omp::Clause::OMPC_defaultmap,
+    llvm::omp::Clause::OMPC_device,
     llvm::omp::Clause::OMPC_nowait,
+    llvm::omp::Clause::OMPC_num_threads,
     llvm::omp::Clause::OMPC_order,
+    llvm::omp::Clause::OMPC_ordered,
+    llvm::omp::Clause::OMPC_proc_bind,
+    llvm::omp::Clause::OMPC_schedule,
   };
 
   static OmpClauseSet allowedExclusiveClauses_OMPD_target_parallel_do {
@@ -1573,32 +1691,32 @@ namespace omp {
   // Sets for target parallel do simd
 
   static OmpClauseSet allowedClauses_OMPD_target_parallel_do_simd {
-    llvm::omp::Clause::OMPC_if,
-    llvm::omp::Clause::OMPC_device,
-    llvm::omp::Clause::OMPC_map,
-    llvm::omp::Clause::OMPC_private,
-    llvm::omp::Clause::OMPC_firstprivate,
-    llvm::omp::Clause::OMPC_lastprivate,
-    llvm::omp::Clause::OMPC_nowait,
-    llvm::omp::Clause::OMPC_depend,
-    llvm::omp::Clause::OMPC_defaultmap,
-    llvm::omp::Clause::OMPC_num_threads,
-    llvm::omp::Clause::OMPC_default,
-    llvm::omp::Clause::OMPC_proc_bind,
-    llvm::omp::Clause::OMPC_shared,
-    llvm::omp::Clause::OMPC_reduction,
-    llvm::omp::Clause::OMPC_collapse,
-    llvm::omp::Clause::OMPC_schedule,
-    llvm::omp::Clause::OMPC_ordered,
-    llvm::omp::Clause::OMPC_linear,
-    llvm::omp::Clause::OMPC_safelen,
-    llvm::omp::Clause::OMPC_simdlen,
     llvm::omp::Clause::OMPC_aligned,
-    llvm::omp::Clause::OMPC_is_device_ptr,
-    llvm::omp::Clause::OMPC_has_device_addr,
     llvm::omp::Clause::OMPC_allocate,
+    llvm::omp::Clause::OMPC_collapse,
+    llvm::omp::Clause::OMPC_default,
+    llvm::omp::Clause::OMPC_defaultmap,
+    llvm::omp::Clause::OMPC_depend,
+    llvm::omp::Clause::OMPC_device,
+    llvm::omp::Clause::OMPC_firstprivate,
+    llvm::omp::Clause::OMPC_has_device_addr,
+    llvm::omp::Clause::OMPC_if,
+    llvm::omp::Clause::OMPC_is_device_ptr,
+    llvm::omp::Clause::OMPC_lastprivate,
+    llvm::omp::Clause::OMPC_linear,
+    llvm::omp::Clause::OMPC_map,
     llvm::omp::Clause::OMPC_nontemporal,
+    llvm::omp::Clause::OMPC_nowait,
+    llvm::omp::Clause::OMPC_num_threads,
     llvm::omp::Clause::OMPC_order,
+    llvm::omp::Clause::OMPC_ordered,
+    llvm::omp::Clause::OMPC_private,
+    llvm::omp::Clause::OMPC_proc_bind,
+    llvm::omp::Clause::OMPC_reduction,
+    llvm::omp::Clause::OMPC_safelen,
+    llvm::omp::Clause::OMPC_schedule,
+    llvm::omp::Clause::OMPC_shared,
+    llvm::omp::Clause::OMPC_simdlen,
     llvm::omp::Clause::OMPC_uses_allocators,
   };
 
@@ -1614,33 +1732,35 @@ namespace omp {
   // Sets for target parallel for
 
   static OmpClauseSet allowedClauses_OMPD_target_parallel_for {
-    llvm::omp::Clause::OMPC_if,
-    llvm::omp::Clause::OMPC_device,
-    llvm::omp::Clause::OMPC_map,
-    llvm::omp::Clause::OMPC_private,
-    llvm::omp::Clause::OMPC_firstprivate,
-    llvm::omp::Clause::OMPC_lastprivate,
-    llvm::omp::Clause::OMPC_nowait,
-    llvm::omp::Clause::OMPC_depend,
-    llvm::omp::Clause::OMPC_defaultmap,
-    llvm::omp::Clause::OMPC_num_threads,
-    llvm::omp::Clause::OMPC_default,
-    llvm::omp::Clause::OMPC_proc_bind,
-    llvm::omp::Clause::OMPC_shared,
-    llvm::omp::Clause::OMPC_reduction,
-    llvm::omp::Clause::OMPC_collapse,
-    llvm::omp::Clause::OMPC_schedule,
-    llvm::omp::Clause::OMPC_ordered,
-    llvm::omp::Clause::OMPC_linear,
-    llvm::omp::Clause::OMPC_is_device_ptr,
-    llvm::omp::Clause::OMPC_has_device_addr,
     llvm::omp::Clause::OMPC_allocate,
+    llvm::omp::Clause::OMPC_collapse,
+    llvm::omp::Clause::OMPC_default,
+    llvm::omp::Clause::OMPC_defaultmap,
+    llvm::omp::Clause::OMPC_depend,
+    llvm::omp::Clause::OMPC_device,
+    llvm::omp::Clause::OMPC_firstprivate,
+    llvm::omp::Clause::OMPC_has_device_addr,
+    llvm::omp::Clause::OMPC_if,
+    llvm::omp::Clause::OMPC_is_device_ptr,
+    llvm::omp::Clause::OMPC_lastprivate,
+    llvm::omp::Clause::OMPC_linear,
+    llvm::omp::Clause::OMPC_map,
+    llvm::omp::Clause::OMPC_nowait,
+    llvm::omp::Clause::OMPC_num_threads,
+    llvm::omp::Clause::OMPC_ompx_attribute,
     llvm::omp::Clause::OMPC_order,
+    llvm::omp::Clause::OMPC_ordered,
+    llvm::omp::Clause::OMPC_private,
+    llvm::omp::Clause::OMPC_proc_bind,
+    llvm::omp::Clause::OMPC_reduction,
+    llvm::omp::Clause::OMPC_schedule,
+    llvm::omp::Clause::OMPC_shared,
     llvm::omp::Clause::OMPC_uses_allocators,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_target_parallel_for {
     llvm::omp::Clause::OMPC_ompx_dyn_cgroup_mem,
+    llvm::omp::Clause::OMPC_thread_limit,
   };
 
   static OmpClauseSet allowedExclusiveClauses_OMPD_target_parallel_for {
@@ -1652,37 +1772,39 @@ namespace omp {
   // Sets for target parallel for simd
 
   static OmpClauseSet allowedClauses_OMPD_target_parallel_for_simd {
-    llvm::omp::Clause::OMPC_if,
-    llvm::omp::Clause::OMPC_device,
-    llvm::omp::Clause::OMPC_map,
-    llvm::omp::Clause::OMPC_private,
-    llvm::omp::Clause::OMPC_firstprivate,
-    llvm::omp::Clause::OMPC_lastprivate,
-    llvm::omp::Clause::OMPC_nowait,
-    llvm::omp::Clause::OMPC_depend,
-    llvm::omp::Clause::OMPC_defaultmap,
-    llvm::omp::Clause::OMPC_num_threads,
-    llvm::omp::Clause::OMPC_default,
-    llvm::omp::Clause::OMPC_proc_bind,
-    llvm::omp::Clause::OMPC_shared,
-    llvm::omp::Clause::OMPC_reduction,
-    llvm::omp::Clause::OMPC_collapse,
-    llvm::omp::Clause::OMPC_schedule,
-    llvm::omp::Clause::OMPC_ordered,
-    llvm::omp::Clause::OMPC_linear,
-    llvm::omp::Clause::OMPC_safelen,
-    llvm::omp::Clause::OMPC_simdlen,
     llvm::omp::Clause::OMPC_aligned,
-    llvm::omp::Clause::OMPC_is_device_ptr,
-    llvm::omp::Clause::OMPC_has_device_addr,
     llvm::omp::Clause::OMPC_allocate,
+    llvm::omp::Clause::OMPC_collapse,
+    llvm::omp::Clause::OMPC_default,
+    llvm::omp::Clause::OMPC_defaultmap,
+    llvm::omp::Clause::OMPC_depend,
+    llvm::omp::Clause::OMPC_device,
+    llvm::omp::Clause::OMPC_firstprivate,
+    llvm::omp::Clause::OMPC_has_device_addr,
+    llvm::omp::Clause::OMPC_if,
+    llvm::omp::Clause::OMPC_is_device_ptr,
+    llvm::omp::Clause::OMPC_lastprivate,
+    llvm::omp::Clause::OMPC_linear,
+    llvm::omp::Clause::OMPC_map,
     llvm::omp::Clause::OMPC_nontemporal,
+    llvm::omp::Clause::OMPC_nowait,
+    llvm::omp::Clause::OMPC_num_threads,
+    llvm::omp::Clause::OMPC_ompx_attribute,
     llvm::omp::Clause::OMPC_order,
+    llvm::omp::Clause::OMPC_ordered,
+    llvm::omp::Clause::OMPC_private,
+    llvm::omp::Clause::OMPC_proc_bind,
+    llvm::omp::Clause::OMPC_reduction,
+    llvm::omp::Clause::OMPC_safelen,
+    llvm::omp::Clause::OMPC_schedule,
+    llvm::omp::Clause::OMPC_shared,
+    llvm::omp::Clause::OMPC_simdlen,
     llvm::omp::Clause::OMPC_uses_allocators,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_target_parallel_for_simd {
     llvm::omp::Clause::OMPC_ompx_dyn_cgroup_mem,
+    llvm::omp::Clause::OMPC_thread_limit,
   };
 
   static OmpClauseSet allowedExclusiveClauses_OMPD_target_parallel_for_simd {
@@ -1698,13 +1820,15 @@ namespace omp {
     llvm::omp::Clause::OMPC_allocate,
     llvm::omp::Clause::OMPC_depend,
     llvm::omp::Clause::OMPC_firstprivate,
-    llvm::omp::Clause::OMPC_is_device_ptr,
     llvm::omp::Clause::OMPC_has_device_addr,
+    llvm::omp::Clause::OMPC_if,
+    llvm::omp::Clause::OMPC_is_device_ptr,
     llvm::omp::Clause::OMPC_lastprivate,
     llvm::omp::Clause::OMPC_linear,
     llvm::omp::Clause::OMPC_map,
     llvm::omp::Clause::OMPC_nontemporal,
     llvm::omp::Clause::OMPC_nowait,
+    llvm::omp::Clause::OMPC_ompx_attribute,
     llvm::omp::Clause::OMPC_private,
     llvm::omp::Clause::OMPC_reduction,
     llvm::omp::Clause::OMPC_shared,
@@ -1713,16 +1837,16 @@ namespace omp {
 
   static OmpClauseSet allowedOnceClauses_OMPD_target_simd {
     llvm::omp::Clause::OMPC_collapse,
-    llvm::omp::Clause::OMPC_safelen,
-    llvm::omp::Clause::OMPC_simdlen,
-    llvm::omp::Clause::OMPC_if,
-    llvm::omp::Clause::OMPC_num_threads,
-    llvm::omp::Clause::OMPC_proc_bind,
-    llvm::omp::Clause::OMPC_device,
     llvm::omp::Clause::OMPC_defaultmap,
-    llvm::omp::Clause::OMPC_schedule,
+    llvm::omp::Clause::OMPC_device,
+    llvm::omp::Clause::OMPC_num_threads,
     llvm::omp::Clause::OMPC_ompx_dyn_cgroup_mem,
     llvm::omp::Clause::OMPC_order,
+    llvm::omp::Clause::OMPC_proc_bind,
+    llvm::omp::Clause::OMPC_safelen,
+    llvm::omp::Clause::OMPC_schedule,
+    llvm::omp::Clause::OMPC_simdlen,
+    llvm::omp::Clause::OMPC_thread_limit,
   };
 
   static OmpClauseSet allowedExclusiveClauses_OMPD_target_simd {
@@ -1734,27 +1858,29 @@ namespace omp {
   // Sets for target teams
 
   static OmpClauseSet allowedClauses_OMPD_target_teams {
-    llvm::omp::Clause::OMPC_if,
-    llvm::omp::Clause::OMPC_map,
-    llvm::omp::Clause::OMPC_private,
+    llvm::omp::Clause::OMPC_allocate,
     llvm::omp::Clause::OMPC_depend,
     llvm::omp::Clause::OMPC_firstprivate,
-    llvm::omp::Clause::OMPC_is_device_ptr,
     llvm::omp::Clause::OMPC_has_device_addr,
+    llvm::omp::Clause::OMPC_if,
+    llvm::omp::Clause::OMPC_is_device_ptr,
+    llvm::omp::Clause::OMPC_map,
+    llvm::omp::Clause::OMPC_ompx_attribute,
+    llvm::omp::Clause::OMPC_private,
     llvm::omp::Clause::OMPC_reduction,
-    llvm::omp::Clause::OMPC_allocate,
-    llvm::omp::Clause::OMPC_uses_allocators,
     llvm::omp::Clause::OMPC_shared,
+    llvm::omp::Clause::OMPC_uses_allocators,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_target_teams {
+    llvm::omp::Clause::OMPC_default,
+    llvm::omp::Clause::OMPC_defaultmap,
     llvm::omp::Clause::OMPC_device,
     llvm::omp::Clause::OMPC_nowait,
-    llvm::omp::Clause::OMPC_defaultmap,
-    llvm::omp::Clause::OMPC_default,
     llvm::omp::Clause::OMPC_num_teams,
-    llvm::omp::Clause::OMPC_thread_limit,
     llvm::omp::Clause::OMPC_ompx_dyn_cgroup_mem,
+    llvm::omp::Clause::OMPC_ompx_bare,
+    llvm::omp::Clause::OMPC_thread_limit,
   };
 
   static OmpClauseSet allowedExclusiveClauses_OMPD_target_teams {
@@ -1766,30 +1892,32 @@ namespace omp {
   // Sets for target teams distribute
 
   static OmpClauseSet allowedClauses_OMPD_target_teams_distribute {
-    llvm::omp::Clause::OMPC_if,
-    llvm::omp::Clause::OMPC_map,
-    llvm::omp::Clause::OMPC_private,
+    llvm::omp::Clause::OMPC_allocate,
     llvm::omp::Clause::OMPC_depend,
     llvm::omp::Clause::OMPC_firstprivate,
-    llvm::omp::Clause::OMPC_is_device_ptr,
     llvm::omp::Clause::OMPC_has_device_addr,
-    llvm::omp::Clause::OMPC_reduction,
-    llvm::omp::Clause::OMPC_allocate,
-    llvm::omp::Clause::OMPC_uses_allocators,
-    llvm::omp::Clause::OMPC_shared,
+    llvm::omp::Clause::OMPC_if,
+    llvm::omp::Clause::OMPC_is_device_ptr,
     llvm::omp::Clause::OMPC_lastprivate,
+    llvm::omp::Clause::OMPC_map,
+    llvm::omp::Clause::OMPC_ompx_attribute,
+    llvm::omp::Clause::OMPC_private,
+    llvm::omp::Clause::OMPC_reduction,
+    llvm::omp::Clause::OMPC_shared,
+    llvm::omp::Clause::OMPC_uses_allocators,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_target_teams_distribute {
-    llvm::omp::Clause::OMPC_device,
-    llvm::omp::Clause::OMPC_nowait,
-    llvm::omp::Clause::OMPC_defaultmap,
-    llvm::omp::Clause::OMPC_default,
-    llvm::omp::Clause::OMPC_num_teams,
-    llvm::omp::Clause::OMPC_thread_limit,
     llvm::omp::Clause::OMPC_collapse,
+    llvm::omp::Clause::OMPC_default,
+    llvm::omp::Clause::OMPC_defaultmap,
+    llvm::omp::Clause::OMPC_device,
     llvm::omp::Clause::OMPC_dist_schedule,
+    llvm::omp::Clause::OMPC_nowait,
+    llvm::omp::Clause::OMPC_num_teams,
     llvm::omp::Clause::OMPC_ompx_dyn_cgroup_mem,
+    llvm::omp::Clause::OMPC_order,
+    llvm::omp::Clause::OMPC_thread_limit,
   };
 
   static OmpClauseSet allowedExclusiveClauses_OMPD_target_teams_distribute {
@@ -1801,36 +1929,34 @@ namespace omp {
   // Sets for target teams distribute parallel do
 
   static OmpClauseSet allowedClauses_OMPD_target_teams_distribute_parallel_do {
-    llvm::omp::Clause::OMPC_if,
-    llvm::omp::Clause::OMPC_map,
-    llvm::omp::Clause::OMPC_private,
+    llvm::omp::Clause::OMPC_allocate,
     llvm::omp::Clause::OMPC_depend,
     llvm::omp::Clause::OMPC_firstprivate,
-    llvm::omp::Clause::OMPC_is_device_ptr,
     llvm::omp::Clause::OMPC_has_device_addr,
-    llvm::omp::Clause::OMPC_reduction,
-    llvm::omp::Clause::OMPC_allocate,
-    llvm::omp::Clause::OMPC_uses_allocators,
-    llvm::omp::Clause::OMPC_shared,
+    llvm::omp::Clause::OMPC_if,
+    llvm::omp::Clause::OMPC_is_device_ptr,
     llvm::omp::Clause::OMPC_lastprivate,
-    llvm::omp::Clause::OMPC_copyin,
     llvm::omp::Clause::OMPC_linear,
-    llvm::omp::Clause::OMPC_ordered,
+    llvm::omp::Clause::OMPC_map,
+    llvm::omp::Clause::OMPC_private,
+    llvm::omp::Clause::OMPC_reduction,
+    llvm::omp::Clause::OMPC_shared,
+    llvm::omp::Clause::OMPC_uses_allocators,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_target_teams_distribute_parallel_do {
-    llvm::omp::Clause::OMPC_device,
-    llvm::omp::Clause::OMPC_defaultmap,
-    llvm::omp::Clause::OMPC_nowait,
-    llvm::omp::Clause::OMPC_default,
-    llvm::omp::Clause::OMPC_num_teams,
-    llvm::omp::Clause::OMPC_thread_limit,
     llvm::omp::Clause::OMPC_collapse,
+    llvm::omp::Clause::OMPC_default,
+    llvm::omp::Clause::OMPC_defaultmap,
+    llvm::omp::Clause::OMPC_device,
     llvm::omp::Clause::OMPC_dist_schedule,
+    llvm::omp::Clause::OMPC_nowait,
+    llvm::omp::Clause::OMPC_num_teams,
     llvm::omp::Clause::OMPC_num_threads,
+    llvm::omp::Clause::OMPC_order,
     llvm::omp::Clause::OMPC_proc_bind,
     llvm::omp::Clause::OMPC_schedule,
-    llvm::omp::Clause::OMPC_order,
+    llvm::omp::Clause::OMPC_thread_limit,
   };
 
   static OmpClauseSet allowedExclusiveClauses_OMPD_target_teams_distribute_parallel_do {
@@ -1842,40 +1968,38 @@ namespace omp {
   // Sets for target teams distribute parallel do simd
 
   static OmpClauseSet allowedClauses_OMPD_target_teams_distribute_parallel_do_simd {
-    llvm::omp::Clause::OMPC_map,
-    llvm::omp::Clause::OMPC_private,
+    llvm::omp::Clause::OMPC_aligned,
+    llvm::omp::Clause::OMPC_allocate,
     llvm::omp::Clause::OMPC_depend,
     llvm::omp::Clause::OMPC_firstprivate,
-    llvm::omp::Clause::OMPC_is_device_ptr,
     llvm::omp::Clause::OMPC_has_device_addr,
-    llvm::omp::Clause::OMPC_reduction,
-    llvm::omp::Clause::OMPC_allocate,
-    llvm::omp::Clause::OMPC_uses_allocators,
-    llvm::omp::Clause::OMPC_shared,
+    llvm::omp::Clause::OMPC_if,
+    llvm::omp::Clause::OMPC_is_device_ptr,
     llvm::omp::Clause::OMPC_lastprivate,
-    llvm::omp::Clause::OMPC_copyin,
     llvm::omp::Clause::OMPC_linear,
-    llvm::omp::Clause::OMPC_ordered,
-    llvm::omp::Clause::OMPC_aligned,
+    llvm::omp::Clause::OMPC_map,
     llvm::omp::Clause::OMPC_nontemporal,
+    llvm::omp::Clause::OMPC_private,
+    llvm::omp::Clause::OMPC_reduction,
+    llvm::omp::Clause::OMPC_shared,
+    llvm::omp::Clause::OMPC_uses_allocators,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_target_teams_distribute_parallel_do_simd {
-    llvm::omp::Clause::OMPC_if,
-    llvm::omp::Clause::OMPC_device,
-    llvm::omp::Clause::OMPC_nowait,
-    llvm::omp::Clause::OMPC_defaultmap,
-    llvm::omp::Clause::OMPC_default,
-    llvm::omp::Clause::OMPC_num_teams,
-    llvm::omp::Clause::OMPC_thread_limit,
     llvm::omp::Clause::OMPC_collapse,
+    llvm::omp::Clause::OMPC_default,
+    llvm::omp::Clause::OMPC_defaultmap,
+    llvm::omp::Clause::OMPC_device,
     llvm::omp::Clause::OMPC_dist_schedule,
+    llvm::omp::Clause::OMPC_nowait,
+    llvm::omp::Clause::OMPC_num_teams,
     llvm::omp::Clause::OMPC_num_threads,
-    llvm::omp::Clause::OMPC_proc_bind,
-    llvm::omp::Clause::OMPC_schedule,
-    llvm::omp::Clause::OMPC_safelen,
-    llvm::omp::Clause::OMPC_simdlen,
     llvm::omp::Clause::OMPC_order,
+    llvm::omp::Clause::OMPC_proc_bind,
+    llvm::omp::Clause::OMPC_safelen,
+    llvm::omp::Clause::OMPC_schedule,
+    llvm::omp::Clause::OMPC_simdlen,
+    llvm::omp::Clause::OMPC_thread_limit,
   };
 
   static OmpClauseSet allowedExclusiveClauses_OMPD_target_teams_distribute_parallel_do_simd {
@@ -1887,29 +2011,30 @@ namespace omp {
   // Sets for target teams distribute parallel for
 
   static OmpClauseSet allowedClauses_OMPD_target_teams_distribute_parallel_for {
-    llvm::omp::Clause::OMPC_if,
-    llvm::omp::Clause::OMPC_device,
-    llvm::omp::Clause::OMPC_map,
-    llvm::omp::Clause::OMPC_private,
-    llvm::omp::Clause::OMPC_nowait,
-    llvm::omp::Clause::OMPC_depend,
-    llvm::omp::Clause::OMPC_defaultmap,
-    llvm::omp::Clause::OMPC_firstprivate,
-    llvm::omp::Clause::OMPC_is_device_ptr,
-    llvm::omp::Clause::OMPC_has_device_addr,
-    llvm::omp::Clause::OMPC_default,
-    llvm::omp::Clause::OMPC_shared,
-    llvm::omp::Clause::OMPC_reduction,
-    llvm::omp::Clause::OMPC_num_teams,
-    llvm::omp::Clause::OMPC_thread_limit,
-    llvm::omp::Clause::OMPC_lastprivate,
-    llvm::omp::Clause::OMPC_collapse,
-    llvm::omp::Clause::OMPC_dist_schedule,
-    llvm::omp::Clause::OMPC_num_threads,
-    llvm::omp::Clause::OMPC_proc_bind,
-    llvm::omp::Clause::OMPC_schedule,
     llvm::omp::Clause::OMPC_allocate,
+    llvm::omp::Clause::OMPC_collapse,
+    llvm::omp::Clause::OMPC_default,
+    llvm::omp::Clause::OMPC_defaultmap,
+    llvm::omp::Clause::OMPC_depend,
+    llvm::omp::Clause::OMPC_device,
+    llvm::omp::Clause::OMPC_dist_schedule,
+    llvm::omp::Clause::OMPC_firstprivate,
+    llvm::omp::Clause::OMPC_has_device_addr,
+    llvm::omp::Clause::OMPC_if,
+    llvm::omp::Clause::OMPC_is_device_ptr,
+    llvm::omp::Clause::OMPC_lastprivate,
+    llvm::omp::Clause::OMPC_map,
+    llvm::omp::Clause::OMPC_nowait,
+    llvm::omp::Clause::OMPC_num_teams,
+    llvm::omp::Clause::OMPC_num_threads,
+    llvm::omp::Clause::OMPC_ompx_attribute,
     llvm::omp::Clause::OMPC_order,
+    llvm::omp::Clause::OMPC_private,
+    llvm::omp::Clause::OMPC_proc_bind,
+    llvm::omp::Clause::OMPC_reduction,
+    llvm::omp::Clause::OMPC_schedule,
+    llvm::omp::Clause::OMPC_shared,
+    llvm::omp::Clause::OMPC_thread_limit,
     llvm::omp::Clause::OMPC_uses_allocators,
   };
 
@@ -1926,34 +2051,35 @@ namespace omp {
   // Sets for target teams distribute parallel for simd
 
   static OmpClauseSet allowedClauses_OMPD_target_teams_distribute_parallel_for_simd {
-    llvm::omp::Clause::OMPC_if,
-    llvm::omp::Clause::OMPC_device,
-    llvm::omp::Clause::OMPC_map,
-    llvm::omp::Clause::OMPC_private,
-    llvm::omp::Clause::OMPC_nowait,
-    llvm::omp::Clause::OMPC_depend,
-    llvm::omp::Clause::OMPC_defaultmap,
-    llvm::omp::Clause::OMPC_firstprivate,
-    llvm::omp::Clause::OMPC_is_device_ptr,
-    llvm::omp::Clause::OMPC_has_device_addr,
-    llvm::omp::Clause::OMPC_default,
-    llvm::omp::Clause::OMPC_shared,
-    llvm::omp::Clause::OMPC_reduction,
-    llvm::omp::Clause::OMPC_num_teams,
-    llvm::omp::Clause::OMPC_thread_limit,
-    llvm::omp::Clause::OMPC_lastprivate,
-    llvm::omp::Clause::OMPC_collapse,
-    llvm::omp::Clause::OMPC_dist_schedule,
-    llvm::omp::Clause::OMPC_num_threads,
-    llvm::omp::Clause::OMPC_proc_bind,
-    llvm::omp::Clause::OMPC_schedule,
-    llvm::omp::Clause::OMPC_linear,
     llvm::omp::Clause::OMPC_aligned,
-    llvm::omp::Clause::OMPC_safelen,
-    llvm::omp::Clause::OMPC_simdlen,
     llvm::omp::Clause::OMPC_allocate,
+    llvm::omp::Clause::OMPC_collapse,
+    llvm::omp::Clause::OMPC_default,
+    llvm::omp::Clause::OMPC_defaultmap,
+    llvm::omp::Clause::OMPC_depend,
+    llvm::omp::Clause::OMPC_device,
+    llvm::omp::Clause::OMPC_dist_schedule,
+    llvm::omp::Clause::OMPC_firstprivate,
+    llvm::omp::Clause::OMPC_has_device_addr,
+    llvm::omp::Clause::OMPC_if,
+    llvm::omp::Clause::OMPC_is_device_ptr,
+    llvm::omp::Clause::OMPC_lastprivate,
+    llvm::omp::Clause::OMPC_linear,
+    llvm::omp::Clause::OMPC_map,
     llvm::omp::Clause::OMPC_nontemporal,
+    llvm::omp::Clause::OMPC_nowait,
+    llvm::omp::Clause::OMPC_num_teams,
+    llvm::omp::Clause::OMPC_num_threads,
+    llvm::omp::Clause::OMPC_ompx_attribute,
     llvm::omp::Clause::OMPC_order,
+    llvm::omp::Clause::OMPC_private,
+    llvm::omp::Clause::OMPC_proc_bind,
+    llvm::omp::Clause::OMPC_reduction,
+    llvm::omp::Clause::OMPC_safelen,
+    llvm::omp::Clause::OMPC_schedule,
+    llvm::omp::Clause::OMPC_shared,
+    llvm::omp::Clause::OMPC_simdlen,
+    llvm::omp::Clause::OMPC_thread_limit,
     llvm::omp::Clause::OMPC_uses_allocators,
   };
 
@@ -1974,13 +2100,14 @@ namespace omp {
     llvm::omp::Clause::OMPC_allocate,
     llvm::omp::Clause::OMPC_depend,
     llvm::omp::Clause::OMPC_firstprivate,
+    llvm::omp::Clause::OMPC_has_device_addr,
     llvm::omp::Clause::OMPC_if,
     llvm::omp::Clause::OMPC_is_device_ptr,
-    llvm::omp::Clause::OMPC_has_device_addr,
     llvm::omp::Clause::OMPC_lastprivate,
     llvm::omp::Clause::OMPC_linear,
     llvm::omp::Clause::OMPC_map,
     llvm::omp::Clause::OMPC_nontemporal,
+    llvm::omp::Clause::OMPC_ompx_attribute,
     llvm::omp::Clause::OMPC_private,
     llvm::omp::Clause::OMPC_reduction,
     llvm::omp::Clause::OMPC_shared,
@@ -1988,17 +2115,17 @@ namespace omp {
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_target_teams_distribute_simd {
-    llvm::omp::Clause::OMPC_device,
+    llvm::omp::Clause::OMPC_collapse,
     llvm::omp::Clause::OMPC_defaultmap,
+    llvm::omp::Clause::OMPC_device,
+    llvm::omp::Clause::OMPC_dist_schedule,
     llvm::omp::Clause::OMPC_nowait,
     llvm::omp::Clause::OMPC_num_teams,
-    llvm::omp::Clause::OMPC_thread_limit,
-    llvm::omp::Clause::OMPC_collapse,
-    llvm::omp::Clause::OMPC_dist_schedule,
-    llvm::omp::Clause::OMPC_safelen,
-    llvm::omp::Clause::OMPC_simdlen,
     llvm::omp::Clause::OMPC_ompx_dyn_cgroup_mem,
     llvm::omp::Clause::OMPC_order,
+    llvm::omp::Clause::OMPC_safelen,
+    llvm::omp::Clause::OMPC_simdlen,
+    llvm::omp::Clause::OMPC_thread_limit,
   };
 
   static OmpClauseSet allowedExclusiveClauses_OMPD_target_teams_distribute_simd {
@@ -2010,9 +2137,9 @@ namespace omp {
   // Sets for target update
 
   static OmpClauseSet allowedClauses_OMPD_target_update {
-    llvm::omp::Clause::OMPC_to,
-    llvm::omp::Clause::OMPC_from,
     llvm::omp::Clause::OMPC_depend,
+    llvm::omp::Clause::OMPC_from,
+    llvm::omp::Clause::OMPC_to,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_target_update {
@@ -2030,22 +2157,22 @@ namespace omp {
   // Sets for task
 
   static OmpClauseSet allowedClauses_OMPD_task {
-    llvm::omp::Clause::OMPC_private,
+    llvm::omp::Clause::OMPC_affinity,
+    llvm::omp::Clause::OMPC_allocate,
+    llvm::omp::Clause::OMPC_depend,
+    llvm::omp::Clause::OMPC_detach,
     llvm::omp::Clause::OMPC_firstprivate,
+    llvm::omp::Clause::OMPC_in_reduction,
+    llvm::omp::Clause::OMPC_mergeable,
+    llvm::omp::Clause::OMPC_private,
     llvm::omp::Clause::OMPC_shared,
     llvm::omp::Clause::OMPC_untied,
-    llvm::omp::Clause::OMPC_mergeable,
-    llvm::omp::Clause::OMPC_depend,
-    llvm::omp::Clause::OMPC_in_reduction,
-    llvm::omp::Clause::OMPC_allocate,
-    llvm::omp::Clause::OMPC_detach,
-    llvm::omp::Clause::OMPC_affinity,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_task {
     llvm::omp::Clause::OMPC_default,
-    llvm::omp::Clause::OMPC_if,
     llvm::omp::Clause::OMPC_final,
+    llvm::omp::Clause::OMPC_if,
     llvm::omp::Clause::OMPC_priority,
   };
 
@@ -2058,8 +2185,8 @@ namespace omp {
   // Sets for taskgroup
 
   static OmpClauseSet allowedClauses_OMPD_taskgroup {
-    llvm::omp::Clause::OMPC_task_reduction,
     llvm::omp::Clause::OMPC_allocate,
+    llvm::omp::Clause::OMPC_task_reduction,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_taskgroup {
@@ -2074,23 +2201,23 @@ namespace omp {
   // Sets for taskloop
 
   static OmpClauseSet allowedClauses_OMPD_taskloop {
-    llvm::omp::Clause::OMPC_shared,
-    llvm::omp::Clause::OMPC_private,
+    llvm::omp::Clause::OMPC_allocate,
     llvm::omp::Clause::OMPC_firstprivate,
+    llvm::omp::Clause::OMPC_in_reduction,
     llvm::omp::Clause::OMPC_lastprivate,
-    llvm::omp::Clause::OMPC_untied,
     llvm::omp::Clause::OMPC_mergeable,
     llvm::omp::Clause::OMPC_nogroup,
+    llvm::omp::Clause::OMPC_private,
     llvm::omp::Clause::OMPC_reduction,
-    llvm::omp::Clause::OMPC_in_reduction,
-    llvm::omp::Clause::OMPC_allocate,
+    llvm::omp::Clause::OMPC_shared,
+    llvm::omp::Clause::OMPC_untied,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_taskloop {
-    llvm::omp::Clause::OMPC_default,
-    llvm::omp::Clause::OMPC_if,
     llvm::omp::Clause::OMPC_collapse,
+    llvm::omp::Clause::OMPC_default,
     llvm::omp::Clause::OMPC_final,
+    llvm::omp::Clause::OMPC_if,
     llvm::omp::Clause::OMPC_priority,
   };
 
@@ -2109,6 +2236,7 @@ namespace omp {
     llvm::omp::Clause::OMPC_allocate,
     llvm::omp::Clause::OMPC_default,
     llvm::omp::Clause::OMPC_firstprivate,
+    llvm::omp::Clause::OMPC_if,
     llvm::omp::Clause::OMPC_in_reduction,
     llvm::omp::Clause::OMPC_lastprivate,
     llvm::omp::Clause::OMPC_linear,
@@ -2122,13 +2250,12 @@ namespace omp {
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_taskloop_simd {
-    llvm::omp::Clause::OMPC_if,
     llvm::omp::Clause::OMPC_collapse,
+    llvm::omp::Clause::OMPC_final,
+    llvm::omp::Clause::OMPC_order,
+    llvm::omp::Clause::OMPC_priority,
     llvm::omp::Clause::OMPC_safelen,
     llvm::omp::Clause::OMPC_simdlen,
-    llvm::omp::Clause::OMPC_final,
-    llvm::omp::Clause::OMPC_priority,
-    llvm::omp::Clause::OMPC_order,
   };
 
   static OmpClauseSet allowedExclusiveClauses_OMPD_taskloop_simd {
@@ -2172,15 +2299,17 @@ namespace omp {
   // Sets for teams
 
   static OmpClauseSet allowedClauses_OMPD_teams {
-    llvm::omp::Clause::OMPC_private,
-    llvm::omp::Clause::OMPC_firstprivate,
-    llvm::omp::Clause::OMPC_shared,
-    llvm::omp::Clause::OMPC_reduction,
     llvm::omp::Clause::OMPC_allocate,
+    llvm::omp::Clause::OMPC_firstprivate,
+    llvm::omp::Clause::OMPC_ompx_attribute,
+    llvm::omp::Clause::OMPC_private,
+    llvm::omp::Clause::OMPC_reduction,
+    llvm::omp::Clause::OMPC_shared,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_teams {
     llvm::omp::Clause::OMPC_default,
+    llvm::omp::Clause::OMPC_if,
     llvm::omp::Clause::OMPC_num_teams,
     llvm::omp::Clause::OMPC_thread_limit,
   };
@@ -2194,20 +2323,23 @@ namespace omp {
   // Sets for teams distribute
 
   static OmpClauseSet allowedClauses_OMPD_teams_distribute {
-    llvm::omp::Clause::OMPC_default,
-    llvm::omp::Clause::OMPC_private,
-    llvm::omp::Clause::OMPC_firstprivate,
-    llvm::omp::Clause::OMPC_shared,
-    llvm::omp::Clause::OMPC_reduction,
-    llvm::omp::Clause::OMPC_num_teams,
-    llvm::omp::Clause::OMPC_thread_limit,
-    llvm::omp::Clause::OMPC_lastprivate,
-    llvm::omp::Clause::OMPC_collapse,
-    llvm::omp::Clause::OMPC_dist_schedule,
     llvm::omp::Clause::OMPC_allocate,
+    llvm::omp::Clause::OMPC_collapse,
+    llvm::omp::Clause::OMPC_default,
+    llvm::omp::Clause::OMPC_dist_schedule,
+    llvm::omp::Clause::OMPC_firstprivate,
+    llvm::omp::Clause::OMPC_lastprivate,
+    llvm::omp::Clause::OMPC_num_teams,
+    llvm::omp::Clause::OMPC_ompx_attribute,
+    llvm::omp::Clause::OMPC_private,
+    llvm::omp::Clause::OMPC_reduction,
+    llvm::omp::Clause::OMPC_shared,
+    llvm::omp::Clause::OMPC_thread_limit,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_teams_distribute {
+    llvm::omp::Clause::OMPC_if,
+    llvm::omp::Clause::OMPC_order,
   };
 
   static OmpClauseSet allowedExclusiveClauses_OMPD_teams_distribute {
@@ -2219,28 +2351,27 @@ namespace omp {
   // Sets for teams distribute parallel do
 
   static OmpClauseSet allowedClauses_OMPD_teams_distribute_parallel_do {
-    llvm::omp::Clause::OMPC_private,
-    llvm::omp::Clause::OMPC_firstprivate,
-    llvm::omp::Clause::OMPC_lastprivate,
-    llvm::omp::Clause::OMPC_shared,
-    llvm::omp::Clause::OMPC_reduction,
     llvm::omp::Clause::OMPC_allocate,
     llvm::omp::Clause::OMPC_copyin,
+    llvm::omp::Clause::OMPC_firstprivate,
+    llvm::omp::Clause::OMPC_if,
+    llvm::omp::Clause::OMPC_lastprivate,
     llvm::omp::Clause::OMPC_linear,
+    llvm::omp::Clause::OMPC_private,
+    llvm::omp::Clause::OMPC_reduction,
+    llvm::omp::Clause::OMPC_shared,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_teams_distribute_parallel_do {
-    llvm::omp::Clause::OMPC_num_teams,
-    llvm::omp::Clause::OMPC_thread_limit,
-    llvm::omp::Clause::OMPC_default,
     llvm::omp::Clause::OMPC_collapse,
+    llvm::omp::Clause::OMPC_default,
     llvm::omp::Clause::OMPC_dist_schedule,
-    llvm::omp::Clause::OMPC_ordered,
-    llvm::omp::Clause::OMPC_if,
+    llvm::omp::Clause::OMPC_num_teams,
     llvm::omp::Clause::OMPC_num_threads,
+    llvm::omp::Clause::OMPC_order,
     llvm::omp::Clause::OMPC_proc_bind,
     llvm::omp::Clause::OMPC_schedule,
-    llvm::omp::Clause::OMPC_order,
+    llvm::omp::Clause::OMPC_thread_limit,
   };
 
   static OmpClauseSet allowedExclusiveClauses_OMPD_teams_distribute_parallel_do {
@@ -2252,30 +2383,30 @@ namespace omp {
   // Sets for teams distribute parallel do simd
 
   static OmpClauseSet allowedClauses_OMPD_teams_distribute_parallel_do_simd {
-    llvm::omp::Clause::OMPC_private,
-    llvm::omp::Clause::OMPC_firstprivate,
-    llvm::omp::Clause::OMPC_lastprivate,
-    llvm::omp::Clause::OMPC_allocate,
-    llvm::omp::Clause::OMPC_shared,
-    llvm::omp::Clause::OMPC_reduction,
-    llvm::omp::Clause::OMPC_linear,
     llvm::omp::Clause::OMPC_aligned,
+    llvm::omp::Clause::OMPC_allocate,
+    llvm::omp::Clause::OMPC_firstprivate,
+    llvm::omp::Clause::OMPC_if,
+    llvm::omp::Clause::OMPC_lastprivate,
+    llvm::omp::Clause::OMPC_linear,
     llvm::omp::Clause::OMPC_nontemporal,
+    llvm::omp::Clause::OMPC_private,
+    llvm::omp::Clause::OMPC_reduction,
+    llvm::omp::Clause::OMPC_shared,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_teams_distribute_parallel_do_simd {
-    llvm::omp::Clause::OMPC_default,
-    llvm::omp::Clause::OMPC_num_teams,
-    llvm::omp::Clause::OMPC_thread_limit,
     llvm::omp::Clause::OMPC_collapse,
+    llvm::omp::Clause::OMPC_default,
     llvm::omp::Clause::OMPC_dist_schedule,
+    llvm::omp::Clause::OMPC_num_teams,
     llvm::omp::Clause::OMPC_num_threads,
-    llvm::omp::Clause::OMPC_proc_bind,
-    llvm::omp::Clause::OMPC_schedule,
-    llvm::omp::Clause::OMPC_safelen,
-    llvm::omp::Clause::OMPC_simdlen,
-    llvm::omp::Clause::OMPC_if,
     llvm::omp::Clause::OMPC_order,
+    llvm::omp::Clause::OMPC_proc_bind,
+    llvm::omp::Clause::OMPC_safelen,
+    llvm::omp::Clause::OMPC_schedule,
+    llvm::omp::Clause::OMPC_simdlen,
+    llvm::omp::Clause::OMPC_thread_limit,
   };
 
   static OmpClauseSet allowedExclusiveClauses_OMPD_teams_distribute_parallel_do_simd {
@@ -2287,23 +2418,24 @@ namespace omp {
   // Sets for teams distribute parallel for
 
   static OmpClauseSet allowedClauses_OMPD_teams_distribute_parallel_for {
-    llvm::omp::Clause::OMPC_firstprivate,
-    llvm::omp::Clause::OMPC_lastprivate,
+    llvm::omp::Clause::OMPC_allocate,
     llvm::omp::Clause::OMPC_collapse,
-    llvm::omp::Clause::OMPC_dist_schedule,
-    llvm::omp::Clause::OMPC_if,
-    llvm::omp::Clause::OMPC_num_threads,
+    llvm::omp::Clause::OMPC_copyin,
     llvm::omp::Clause::OMPC_default,
-    llvm::omp::Clause::OMPC_proc_bind,
+    llvm::omp::Clause::OMPC_dist_schedule,
+    llvm::omp::Clause::OMPC_firstprivate,
+    llvm::omp::Clause::OMPC_if,
+    llvm::omp::Clause::OMPC_lastprivate,
+    llvm::omp::Clause::OMPC_num_teams,
+    llvm::omp::Clause::OMPC_num_threads,
+    llvm::omp::Clause::OMPC_ompx_attribute,
+    llvm::omp::Clause::OMPC_order,
     llvm::omp::Clause::OMPC_private,
-    llvm::omp::Clause::OMPC_shared,
+    llvm::omp::Clause::OMPC_proc_bind,
     llvm::omp::Clause::OMPC_reduction,
     llvm::omp::Clause::OMPC_schedule,
-    llvm::omp::Clause::OMPC_num_teams,
+    llvm::omp::Clause::OMPC_shared,
     llvm::omp::Clause::OMPC_thread_limit,
-    llvm::omp::Clause::OMPC_copyin,
-    llvm::omp::Clause::OMPC_allocate,
-    llvm::omp::Clause::OMPC_order,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_teams_distribute_parallel_for {
@@ -2318,27 +2450,28 @@ namespace omp {
   // Sets for teams distribute parallel for simd
 
   static OmpClauseSet allowedClauses_OMPD_teams_distribute_parallel_for_simd {
-    llvm::omp::Clause::OMPC_firstprivate,
-    llvm::omp::Clause::OMPC_lastprivate,
-    llvm::omp::Clause::OMPC_collapse,
-    llvm::omp::Clause::OMPC_dist_schedule,
-    llvm::omp::Clause::OMPC_if,
-    llvm::omp::Clause::OMPC_num_threads,
-    llvm::omp::Clause::OMPC_default,
-    llvm::omp::Clause::OMPC_proc_bind,
-    llvm::omp::Clause::OMPC_private,
-    llvm::omp::Clause::OMPC_shared,
-    llvm::omp::Clause::OMPC_reduction,
-    llvm::omp::Clause::OMPC_schedule,
-    llvm::omp::Clause::OMPC_linear,
     llvm::omp::Clause::OMPC_aligned,
-    llvm::omp::Clause::OMPC_safelen,
-    llvm::omp::Clause::OMPC_simdlen,
-    llvm::omp::Clause::OMPC_num_teams,
-    llvm::omp::Clause::OMPC_thread_limit,
     llvm::omp::Clause::OMPC_allocate,
+    llvm::omp::Clause::OMPC_collapse,
+    llvm::omp::Clause::OMPC_default,
+    llvm::omp::Clause::OMPC_dist_schedule,
+    llvm::omp::Clause::OMPC_firstprivate,
+    llvm::omp::Clause::OMPC_if,
+    llvm::omp::Clause::OMPC_lastprivate,
+    llvm::omp::Clause::OMPC_linear,
     llvm::omp::Clause::OMPC_nontemporal,
+    llvm::omp::Clause::OMPC_num_teams,
+    llvm::omp::Clause::OMPC_num_threads,
+    llvm::omp::Clause::OMPC_ompx_attribute,
     llvm::omp::Clause::OMPC_order,
+    llvm::omp::Clause::OMPC_private,
+    llvm::omp::Clause::OMPC_proc_bind,
+    llvm::omp::Clause::OMPC_reduction,
+    llvm::omp::Clause::OMPC_safelen,
+    llvm::omp::Clause::OMPC_schedule,
+    llvm::omp::Clause::OMPC_shared,
+    llvm::omp::Clause::OMPC_simdlen,
+    llvm::omp::Clause::OMPC_thread_limit,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_teams_distribute_parallel_for_simd {
@@ -2356,9 +2489,11 @@ namespace omp {
     llvm::omp::Clause::OMPC_aligned,
     llvm::omp::Clause::OMPC_allocate,
     llvm::omp::Clause::OMPC_firstprivate,
+    llvm::omp::Clause::OMPC_if,
     llvm::omp::Clause::OMPC_lastprivate,
     llvm::omp::Clause::OMPC_linear,
     llvm::omp::Clause::OMPC_nontemporal,
+    llvm::omp::Clause::OMPC_ompx_attribute,
     llvm::omp::Clause::OMPC_private,
     llvm::omp::Clause::OMPC_reduction,
     llvm::omp::Clause::OMPC_shared,
@@ -2368,12 +2503,11 @@ namespace omp {
     llvm::omp::Clause::OMPC_collapse,
     llvm::omp::Clause::OMPC_default,
     llvm::omp::Clause::OMPC_dist_schedule,
-    llvm::omp::Clause::OMPC_if,
     llvm::omp::Clause::OMPC_num_teams,
+    llvm::omp::Clause::OMPC_order,
     llvm::omp::Clause::OMPC_safelen,
     llvm::omp::Clause::OMPC_simdlen,
     llvm::omp::Clause::OMPC_thread_limit,
-    llvm::omp::Clause::OMPC_order,
   };
 
   static OmpClauseSet allowedExclusiveClauses_OMPD_teams_distribute_simd {
@@ -2447,6 +2581,7 @@ namespace omp {
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_workshare {
+    llvm::omp::Clause::OMPC_nowait,
   };
 
   static OmpClauseSet allowedExclusiveClauses_OMPD_workshare {
@@ -2458,13 +2593,13 @@ namespace omp {
   // Sets for dispatch
 
   static OmpClauseSet allowedClauses_OMPD_dispatch {
-    llvm::omp::Clause::OMPC_device,
-    llvm::omp::Clause::OMPC_is_device_ptr,
-    llvm::omp::Clause::OMPC_has_device_addr,
-    llvm::omp::Clause::OMPC_nowait,
     llvm::omp::Clause::OMPC_depend,
-    llvm::omp::Clause::OMPC_novariants,
+    llvm::omp::Clause::OMPC_device,
+    llvm::omp::Clause::OMPC_has_device_addr,
+    llvm::omp::Clause::OMPC_is_device_ptr,
     llvm::omp::Clause::OMPC_nocontext,
+    llvm::omp::Clause::OMPC_novariants,
+    llvm::omp::Clause::OMPC_nowait,
   };
 
   static OmpClauseSet allowedOnceClauses_OMPD_dispatch {
@@ -2479,9 +2614,9 @@ namespace omp {
   // Sets for interop
 
   static OmpClauseSet allowedClauses_OMPD_interop {
-    llvm::omp::Clause::OMPC_device,
     llvm::omp::Clause::OMPC_depend,
     llvm::omp::Clause::OMPC_destroy,
+    llvm::omp::Clause::OMPC_device,
     llvm::omp::Clause::OMPC_init,
     llvm::omp::Clause::OMPC_nowait,
     llvm::omp::Clause::OMPC_use,
@@ -2538,6 +2673,7 @@ namespace omp {
     llvm::omp::Clause::OMPC_copyin,
     llvm::omp::Clause::OMPC_firstprivate,
     llvm::omp::Clause::OMPC_lastprivate,
+    llvm::omp::Clause::OMPC_ompx_attribute,
     llvm::omp::Clause::OMPC_private,
     llvm::omp::Clause::OMPC_reduction,
     llvm::omp::Clause::OMPC_shared,
@@ -2559,18 +2695,54 @@ namespace omp {
   static OmpClauseSet requiredClauses_OMPD_parallel_loop {
   };
 
-  // Sets for target parallel loop
+  // Sets for target loop
 
-  static OmpClauseSet allowedClauses_OMPD_target_parallel_loop {
+  static OmpClauseSet allowedClauses_OMPD_target_loop {
     llvm::omp::Clause::OMPC_allocate,
-    llvm::omp::Clause::OMPC_copyin,
     llvm::omp::Clause::OMPC_depend,
-    llvm::omp::Clause::OMPC_device,
     llvm::omp::Clause::OMPC_firstprivate,
     llvm::omp::Clause::OMPC_is_device_ptr,
     llvm::omp::Clause::OMPC_has_device_addr,
     llvm::omp::Clause::OMPC_lastprivate,
     llvm::omp::Clause::OMPC_map,
+    llvm::omp::Clause::OMPC_private,
+    llvm::omp::Clause::OMPC_reduction,
+    llvm::omp::Clause::OMPC_uses_allocators,
+    llvm::omp::Clause::OMPC_ompx_attribute,
+    llvm::omp::Clause::OMPC_in_reduction,
+  };
+
+  static OmpClauseSet allowedOnceClauses_OMPD_target_loop {
+    llvm::omp::Clause::OMPC_bind,
+    llvm::omp::Clause::OMPC_collapse,
+    llvm::omp::Clause::OMPC_order,
+    llvm::omp::Clause::OMPC_thread_limit,
+    llvm::omp::Clause::OMPC_ompx_dyn_cgroup_mem,
+    llvm::omp::Clause::OMPC_if,
+    llvm::omp::Clause::OMPC_device,
+    llvm::omp::Clause::OMPC_defaultmap,
+    llvm::omp::Clause::OMPC_nowait,
+  };
+
+  static OmpClauseSet allowedExclusiveClauses_OMPD_target_loop {
+  };
+
+  static OmpClauseSet requiredClauses_OMPD_target_loop {
+  };
+
+  // Sets for target parallel loop
+
+  static OmpClauseSet allowedClauses_OMPD_target_parallel_loop {
+    llvm::omp::Clause::OMPC_allocate,
+    llvm::omp::Clause::OMPC_depend,
+    llvm::omp::Clause::OMPC_device,
+    llvm::omp::Clause::OMPC_firstprivate,
+    llvm::omp::Clause::OMPC_has_device_addr,
+    llvm::omp::Clause::OMPC_if,
+    llvm::omp::Clause::OMPC_is_device_ptr,
+    llvm::omp::Clause::OMPC_lastprivate,
+    llvm::omp::Clause::OMPC_map,
+    llvm::omp::Clause::OMPC_ompx_attribute,
     llvm::omp::Clause::OMPC_private,
     llvm::omp::Clause::OMPC_reduction,
     llvm::omp::Clause::OMPC_shared,
@@ -2582,12 +2754,12 @@ namespace omp {
     llvm::omp::Clause::OMPC_collapse,
     llvm::omp::Clause::OMPC_default,
     llvm::omp::Clause::OMPC_defaultmap,
-    llvm::omp::Clause::OMPC_if,
     llvm::omp::Clause::OMPC_nowait,
     llvm::omp::Clause::OMPC_num_threads,
+    llvm::omp::Clause::OMPC_ompx_dyn_cgroup_mem,
     llvm::omp::Clause::OMPC_order,
     llvm::omp::Clause::OMPC_proc_bind,
-    llvm::omp::Clause::OMPC_ompx_dyn_cgroup_mem,
+    llvm::omp::Clause::OMPC_thread_limit,
   };
 
   static OmpClauseSet allowedExclusiveClauses_OMPD_target_parallel_loop {
@@ -2600,14 +2772,16 @@ namespace omp {
 
   static OmpClauseSet allowedClauses_OMPD_target_teams_loop {
     llvm::omp::Clause::OMPC_allocate,
-    llvm::omp::Clause::OMPC_depend,
     llvm::omp::Clause::OMPC_defaultmap,
+    llvm::omp::Clause::OMPC_depend,
     llvm::omp::Clause::OMPC_device,
     llvm::omp::Clause::OMPC_firstprivate,
-    llvm::omp::Clause::OMPC_is_device_ptr,
     llvm::omp::Clause::OMPC_has_device_addr,
+    llvm::omp::Clause::OMPC_if,
+    llvm::omp::Clause::OMPC_is_device_ptr,
     llvm::omp::Clause::OMPC_lastprivate,
     llvm::omp::Clause::OMPC_map,
+    llvm::omp::Clause::OMPC_ompx_attribute,
     llvm::omp::Clause::OMPC_private,
     llvm::omp::Clause::OMPC_reduction,
     llvm::omp::Clause::OMPC_shared,
@@ -2618,12 +2792,11 @@ namespace omp {
     llvm::omp::Clause::OMPC_bind,
     llvm::omp::Clause::OMPC_collapse,
     llvm::omp::Clause::OMPC_default,
-    llvm::omp::Clause::OMPC_if,
     llvm::omp::Clause::OMPC_nowait,
     llvm::omp::Clause::OMPC_num_teams,
+    llvm::omp::Clause::OMPC_ompx_dyn_cgroup_mem,
     llvm::omp::Clause::OMPC_order,
     llvm::omp::Clause::OMPC_thread_limit,
-    llvm::omp::Clause::OMPC_ompx_dyn_cgroup_mem,
   };
 
   static OmpClauseSet allowedExclusiveClauses_OMPD_target_teams_loop {
@@ -2638,6 +2811,7 @@ namespace omp {
     llvm::omp::Clause::OMPC_allocate,
     llvm::omp::Clause::OMPC_firstprivate,
     llvm::omp::Clause::OMPC_lastprivate,
+    llvm::omp::Clause::OMPC_ompx_attribute,
     llvm::omp::Clause::OMPC_private,
     llvm::omp::Clause::OMPC_reduction,
     llvm::omp::Clause::OMPC_shared,
@@ -2672,6 +2846,22 @@ namespace omp {
       llvm::omp::allowedOnceClauses_OMPD_allocate,
       llvm::omp::allowedExclusiveClauses_OMPD_allocate,
       llvm::omp::requiredClauses_OMPD_allocate,
+    }
+  },
+  {llvm::omp::Directive::OMPD_allocators,
+    {
+      llvm::omp::allowedClauses_OMPD_allocators,
+      llvm::omp::allowedOnceClauses_OMPD_allocators,
+      llvm::omp::allowedExclusiveClauses_OMPD_allocators,
+      llvm::omp::requiredClauses_OMPD_allocators,
+    }
+  },
+  {llvm::omp::Directive::OMPD_assume,
+    {
+      llvm::omp::allowedClauses_OMPD_assume,
+      llvm::omp::allowedOnceClauses_OMPD_assume,
+      llvm::omp::allowedExclusiveClauses_OMPD_assume,
+      llvm::omp::requiredClauses_OMPD_assume,
     }
   },
   {llvm::omp::Directive::OMPD_assumes,
@@ -2898,6 +3088,14 @@ namespace omp {
       llvm::omp::requiredClauses_OMPD_end_do_simd,
     }
   },
+  {llvm::omp::Directive::OMPD_end_scope,
+    {
+      llvm::omp::allowedClauses_OMPD_end_scope,
+      llvm::omp::allowedOnceClauses_OMPD_end_scope,
+      llvm::omp::allowedExclusiveClauses_OMPD_end_scope,
+      llvm::omp::requiredClauses_OMPD_end_scope,
+    }
+  },
   {llvm::omp::Directive::OMPD_end_sections,
     {
       llvm::omp::allowedClauses_OMPD_end_sections,
@@ -2952,6 +3150,14 @@ namespace omp {
       llvm::omp::allowedOnceClauses_OMPD_for_simd,
       llvm::omp::allowedExclusiveClauses_OMPD_for_simd,
       llvm::omp::requiredClauses_OMPD_for_simd,
+    }
+  },
+  {llvm::omp::Directive::OMPD_interchange,
+    {
+      llvm::omp::allowedClauses_OMPD_interchange,
+      llvm::omp::allowedOnceClauses_OMPD_interchange,
+      llvm::omp::allowedExclusiveClauses_OMPD_interchange,
+      llvm::omp::requiredClauses_OMPD_interchange,
     }
   },
   {llvm::omp::Directive::OMPD_masked_taskloop,
@@ -3130,12 +3336,28 @@ namespace omp {
       llvm::omp::requiredClauses_OMPD_requires,
     }
   },
+  {llvm::omp::Directive::OMPD_reverse,
+    {
+      llvm::omp::allowedClauses_OMPD_reverse,
+      llvm::omp::allowedOnceClauses_OMPD_reverse,
+      llvm::omp::allowedExclusiveClauses_OMPD_reverse,
+      llvm::omp::requiredClauses_OMPD_reverse,
+    }
+  },
   {llvm::omp::Directive::OMPD_scan,
     {
       llvm::omp::allowedClauses_OMPD_scan,
       llvm::omp::allowedOnceClauses_OMPD_scan,
       llvm::omp::allowedExclusiveClauses_OMPD_scan,
       llvm::omp::requiredClauses_OMPD_scan,
+    }
+  },
+  {llvm::omp::Directive::OMPD_scope,
+    {
+      llvm::omp::allowedClauses_OMPD_scope,
+      llvm::omp::allowedOnceClauses_OMPD_scope,
+      llvm::omp::allowedExclusiveClauses_OMPD_scope,
+      llvm::omp::requiredClauses_OMPD_scope,
     }
   },
   {llvm::omp::Directive::OMPD_section,
@@ -3498,6 +3720,14 @@ namespace omp {
       llvm::omp::requiredClauses_OMPD_parallel_loop,
     }
   },
+  {llvm::omp::Directive::OMPD_target_loop,
+    {
+      llvm::omp::allowedClauses_OMPD_target_loop,
+      llvm::omp::allowedOnceClauses_OMPD_target_loop,
+      llvm::omp::allowedExclusiveClauses_OMPD_target_loop,
+      llvm::omp::requiredClauses_OMPD_target_loop,
+    }
+  },
   {llvm::omp::Directive::OMPD_target_parallel_loop,
     {
       llvm::omp::allowedClauses_OMPD_target_parallel_loop,
@@ -3529,73 +3759,84 @@ namespace omp {
 #ifdef GEN_FLANG_CLAUSE_PARSER_CLASSES
 #undef GEN_FLANG_CLAUSE_PARSER_CLASSES
 
+EMPTY_CLASS(Absent);
 EMPTY_CLASS(AcqRel);
 EMPTY_CLASS(Acquire);
 EMPTY_CLASS(AdjustArgs);
-EMPTY_CLASS(Affinity);
-EMPTY_CLASS(Align);
+WRAPPER_CLASS(Affinity, OmpAffinityClause);
+WRAPPER_CLASS(Align, OmpAlignClause);
 WRAPPER_CLASS(Aligned, OmpAlignedClause);
 WRAPPER_CLASS(Allocate, OmpAllocateClause);
 WRAPPER_CLASS(Allocator, ScalarIntExpr);
 EMPTY_CLASS(AppendArgs);
-EMPTY_CLASS(At);
+WRAPPER_CLASS(At, OmpAtClause);
 WRAPPER_CLASS(AtomicDefaultMemOrder, OmpAtomicDefaultMemOrderClause);
-EMPTY_CLASS(Bind);
+WRAPPER_CLASS(Bind, OmpBindClause);
 EMPTY_CLASS(CancellationConstructType);
 EMPTY_CLASS(Capture);
 WRAPPER_CLASS(Collapse, ScalarIntConstantExpr);
 EMPTY_CLASS(Compare);
+EMPTY_CLASS(Contains);
 WRAPPER_CLASS(Copyprivate, OmpObjectList);
 WRAPPER_CLASS(Copyin, OmpObjectList);
 WRAPPER_CLASS(Default, OmpDefaultClause);
 WRAPPER_CLASS(Defaultmap, OmpDefaultmapClause);
 WRAPPER_CLASS(Depend, OmpDependClause);
 EMPTY_CLASS(Depobj);
-EMPTY_CLASS(Destroy);
-EMPTY_CLASS(Detach);
+WRAPPER_CLASS(Destroy, std::optional<OmpDestroyClause>);
+WRAPPER_CLASS(Detach, OmpDetachClause);
 WRAPPER_CLASS(Device, OmpDeviceClause);
 WRAPPER_CLASS(DeviceType, OmpDeviceTypeClause);
 WRAPPER_CLASS(DistSchedule, std::optional<ScalarIntExpr>);
-EMPTY_CLASS(Doacross);
+WRAPPER_CLASS(Doacross, OmpDoacrossClause);
 EMPTY_CLASS(DynamicAllocators);
-EMPTY_CLASS(Exclusive);
+WRAPPER_CLASS(Enter, OmpObjectList);
+WRAPPER_CLASS(Exclusive, OmpObjectList);
+WRAPPER_CLASS(Fail, OmpFailClause);
 WRAPPER_CLASS(Filter, ScalarIntExpr);
 WRAPPER_CLASS(Final, ScalarLogicalExpr);
 WRAPPER_CLASS(Firstprivate, OmpObjectList);
 EMPTY_CLASS(Flush);
-WRAPPER_CLASS(From, OmpObjectList);
+WRAPPER_CLASS(From, OmpFromClause);
 EMPTY_CLASS(Full);
-WRAPPER_CLASS(Grainsize, ScalarIntExpr);
-WRAPPER_CLASS(HasDeviceAddr, std::list<Name>);
+WRAPPER_CLASS(Grainsize, OmpGrainsizeClause);
+WRAPPER_CLASS(HasDeviceAddr, OmpObjectList);
 WRAPPER_CLASS(Hint, ConstantExpr);
+EMPTY_CLASS(Holds);
 WRAPPER_CLASS(If, OmpIfClause);
 WRAPPER_CLASS(InReduction, OmpInReductionClause);
 EMPTY_CLASS(Inbranch);
-EMPTY_CLASS(Inclusive);
+WRAPPER_CLASS(Inclusive, OmpObjectList);
 EMPTY_CLASS(Indirect);
 EMPTY_CLASS(Init);
-WRAPPER_CLASS(IsDevicePtr, std::list<Name>);
-WRAPPER_CLASS(Lastprivate, OmpObjectList);
+WRAPPER_CLASS(IsDevicePtr, OmpObjectList);
+WRAPPER_CLASS(Lastprivate, OmpLastprivateClause);
 WRAPPER_CLASS(Linear, OmpLinearClause);
 WRAPPER_CLASS(Link, OmpObjectList);
 WRAPPER_CLASS(Map, OmpMapClause);
 EMPTY_CLASS(Match);
 EMPTY_CLASS(MemoryOrder);
 EMPTY_CLASS(Mergeable);
-EMPTY_CLASS(Message);
+WRAPPER_CLASS(Message, OmpMessageClause);
 EMPTY_CLASS(Nogroup);
+EMPTY_CLASS(NoOpenmp);
+EMPTY_CLASS(NoOpenmpRoutines);
+EMPTY_CLASS(NoParallelism);
 EMPTY_CLASS(Nowait);
 WRAPPER_CLASS(Nocontext, ScalarLogicalExpr);
 WRAPPER_CLASS(Nontemporal, std::list<Name>);
 EMPTY_CLASS(Notinbranch);
 WRAPPER_CLASS(Novariants, ScalarLogicalExpr);
-WRAPPER_CLASS(NumTasks, ScalarIntExpr);
+WRAPPER_CLASS(NumTasks, OmpNumTasksClause);
 WRAPPER_CLASS(NumTeams, ScalarIntExpr);
 WRAPPER_CLASS(NumThreads, ScalarIntExpr);
+EMPTY_CLASS(OmpxAttribute);
+EMPTY_CLASS(OmpxBare);
 WRAPPER_CLASS(OmpxDynCgroupMem, ScalarIntExpr);
 WRAPPER_CLASS(Order, OmpOrderClause);
 WRAPPER_CLASS(Ordered, std::optional<ScalarIntConstantExpr>);
 WRAPPER_CLASS(Partial, std::optional<ScalarIntConstantExpr>);
+WRAPPER_CLASS(Permutation, std::list<ScalarIntExpr>);
 WRAPPER_CLASS(Priority, ScalarIntExpr);
 WRAPPER_CLASS(Private, OmpObjectList);
 WRAPPER_CLASS(ProcBind, OmpProcBindClause);
@@ -3607,26 +3848,27 @@ EMPTY_CLASS(ReverseOffload);
 WRAPPER_CLASS(Safelen, ScalarIntConstantExpr);
 WRAPPER_CLASS(Schedule, OmpScheduleClause);
 EMPTY_CLASS(SeqCst);
-EMPTY_CLASS(Severity);
+WRAPPER_CLASS(Severity, OmpSeverityClause);
 WRAPPER_CLASS(Shared, OmpObjectList);
 EMPTY_CLASS(Simd);
 WRAPPER_CLASS(Simdlen, ScalarIntConstantExpr);
 WRAPPER_CLASS(Sizes, std::list<ScalarIntExpr>);
-WRAPPER_CLASS(TaskReduction, OmpReductionClause);
+WRAPPER_CLASS(TaskReduction, OmpTaskReductionClause);
 WRAPPER_CLASS(ThreadLimit, ScalarIntExpr);
 EMPTY_CLASS(Threadprivate);
 EMPTY_CLASS(Threads);
-WRAPPER_CLASS(To, OmpObjectList);
+WRAPPER_CLASS(To, OmpToClause);
 EMPTY_CLASS(UnifiedAddress);
 EMPTY_CLASS(UnifiedSharedMemory);
 WRAPPER_CLASS(Uniform, std::list<Name>);
 EMPTY_CLASS(Unknown);
 EMPTY_CLASS(Untied);
-EMPTY_CLASS(Update);
+WRAPPER_CLASS(Update, OmpUpdateClause);
 EMPTY_CLASS(Use);
 WRAPPER_CLASS(UseDeviceAddr, OmpObjectList);
 WRAPPER_CLASS(UseDevicePtr, OmpObjectList);
 EMPTY_CLASS(UsesAllocators);
+EMPTY_CLASS(Weak);
 EMPTY_CLASS(When);
 EMPTY_CLASS(Write);
 
@@ -3635,7 +3877,8 @@ EMPTY_CLASS(Write);
 #ifdef GEN_FLANG_CLAUSE_PARSER_CLASSES_LIST
 #undef GEN_FLANG_CLAUSE_PARSER_CLASSES_LIST
 
-AcqRel
+Absent
+, AcqRel
 , Acquire
 , AdjustArgs
 , Affinity
@@ -3651,6 +3894,7 @@ AcqRel
 , Capture
 , Collapse
 , Compare
+, Contains
 , Copyprivate
 , Copyin
 , Default
@@ -3664,7 +3908,9 @@ AcqRel
 , DistSchedule
 , Doacross
 , DynamicAllocators
+, Enter
 , Exclusive
+, Fail
 , Filter
 , Final
 , Firstprivate
@@ -3674,6 +3920,7 @@ AcqRel
 , Grainsize
 , HasDeviceAddr
 , Hint
+, Holds
 , If
 , InReduction
 , Inbranch
@@ -3690,6 +3937,9 @@ AcqRel
 , Mergeable
 , Message
 , Nogroup
+, NoOpenmp
+, NoOpenmpRoutines
+, NoParallelism
 , Nowait
 , Nocontext
 , Nontemporal
@@ -3698,10 +3948,13 @@ AcqRel
 , NumTasks
 , NumTeams
 , NumThreads
+, OmpxAttribute
+, OmpxBare
 , OmpxDynCgroupMem
 , Order
 , Ordered
 , Partial
+, Permutation
 , Priority
 , Private
 , ProcBind
@@ -3733,6 +3986,7 @@ AcqRel
 , UseDeviceAddr
 , UseDevicePtr
 , UsesAllocators
+, Weak
 , When
 , Write
 
@@ -3741,6 +3995,7 @@ AcqRel
 #ifdef GEN_FLANG_DUMP_PARSE_TREE_CLAUSES
 #undef GEN_FLANG_DUMP_PARSE_TREE_CLAUSES
 
+NODE(OmpClause, Absent)
 NODE(OmpClause, AcqRel)
 NODE(OmpClause, Acquire)
 NODE(OmpClause, AdjustArgs)
@@ -3757,6 +4012,7 @@ NODE(OmpClause, CancellationConstructType)
 NODE(OmpClause, Capture)
 NODE(OmpClause, Collapse)
 NODE(OmpClause, Compare)
+NODE(OmpClause, Contains)
 NODE(OmpClause, Copyprivate)
 NODE(OmpClause, Copyin)
 NODE(OmpClause, Default)
@@ -3770,7 +4026,9 @@ NODE(OmpClause, DeviceType)
 NODE(OmpClause, DistSchedule)
 NODE(OmpClause, Doacross)
 NODE(OmpClause, DynamicAllocators)
+NODE(OmpClause, Enter)
 NODE(OmpClause, Exclusive)
+NODE(OmpClause, Fail)
 NODE(OmpClause, Filter)
 NODE(OmpClause, Final)
 NODE(OmpClause, Firstprivate)
@@ -3780,6 +4038,7 @@ NODE(OmpClause, Full)
 NODE(OmpClause, Grainsize)
 NODE(OmpClause, HasDeviceAddr)
 NODE(OmpClause, Hint)
+NODE(OmpClause, Holds)
 NODE(OmpClause, If)
 NODE(OmpClause, InReduction)
 NODE(OmpClause, Inbranch)
@@ -3796,6 +4055,9 @@ NODE(OmpClause, MemoryOrder)
 NODE(OmpClause, Mergeable)
 NODE(OmpClause, Message)
 NODE(OmpClause, Nogroup)
+NODE(OmpClause, NoOpenmp)
+NODE(OmpClause, NoOpenmpRoutines)
+NODE(OmpClause, NoParallelism)
 NODE(OmpClause, Nowait)
 NODE(OmpClause, Nocontext)
 NODE(OmpClause, Nontemporal)
@@ -3804,10 +4066,13 @@ NODE(OmpClause, Novariants)
 NODE(OmpClause, NumTasks)
 NODE(OmpClause, NumTeams)
 NODE(OmpClause, NumThreads)
+NODE(OmpClause, OmpxAttribute)
+NODE(OmpClause, OmpxBare)
 NODE(OmpClause, OmpxDynCgroupMem)
 NODE(OmpClause, Order)
 NODE(OmpClause, Ordered)
 NODE(OmpClause, Partial)
+NODE(OmpClause, Permutation)
 NODE(OmpClause, Priority)
 NODE(OmpClause, Private)
 NODE(OmpClause, ProcBind)
@@ -3839,6 +4104,7 @@ NODE(OmpClause, Use)
 NODE(OmpClause, UseDeviceAddr)
 NODE(OmpClause, UseDevicePtr)
 NODE(OmpClause, UsesAllocators)
+NODE(OmpClause, Weak)
 NODE(OmpClause, When)
 NODE(OmpClause, Write)
 
@@ -3847,11 +4113,22 @@ NODE(OmpClause, Write)
 #ifdef GEN_FLANG_CLAUSE_UNPARSE
 #undef GEN_FLANG_CLAUSE_UNPARSE
 
+void Before(const OmpClause::Absent &) { Word("ABSENT"); }
 void Before(const OmpClause::AcqRel &) { Word("ACQ_REL"); }
 void Before(const OmpClause::Acquire &) { Word("ACQUIRE"); }
 void Before(const OmpClause::AdjustArgs &) { Word("ADJUST_ARGS"); }
-void Before(const OmpClause::Affinity &) { Word("AFFINITY"); }
-void Before(const OmpClause::Align &) { Word("ALIGN"); }
+void Unparse(const OmpClause::Affinity &x) {
+  Word("AFFINITY");
+  Put("(");
+  Walk(x.v);
+  Put(")");
+}
+void Unparse(const OmpClause::Align &x) {
+  Word("ALIGN");
+  Put("(");
+  Walk(x.v);
+  Put(")");
+}
 void Unparse(const OmpClause::Aligned &x) {
   Word("ALIGNED");
   Put("(");
@@ -3871,14 +4148,24 @@ void Unparse(const OmpClause::Allocator &x) {
   Put(")");
 }
 void Before(const OmpClause::AppendArgs &) { Word("APPEND_ARGS"); }
-void Before(const OmpClause::At &) { Word("AT"); }
+void Unparse(const OmpClause::At &x) {
+  Word("AT");
+  Put("(");
+  Walk(x.v);
+  Put(")");
+}
 void Unparse(const OmpClause::AtomicDefaultMemOrder &x) {
   Word("ATOMIC_DEFAULT_MEM_ORDER");
   Put("(");
   Walk(x.v);
   Put(")");
 }
-void Before(const OmpClause::Bind &) { Word("BIND"); }
+void Unparse(const OmpClause::Bind &x) {
+  Word("BIND");
+  Put("(");
+  Walk(x.v);
+  Put(")");
+}
 void Before(const OmpClause::CancellationConstructType &) { Word("CANCELLATION_CONSTRUCT_TYPE"); }
 void Before(const OmpClause::Capture &) { Word("CAPTURE"); }
 void Unparse(const OmpClause::Collapse &x) {
@@ -3888,6 +4175,7 @@ void Unparse(const OmpClause::Collapse &x) {
   Put(")");
 }
 void Before(const OmpClause::Compare &) { Word("COMPARE"); }
+void Before(const OmpClause::Contains &) { Word("CONTAINS"); }
 void Unparse(const OmpClause::Copyprivate &x) {
   Word("COPYPRIVATE");
   Put("(");
@@ -3919,8 +4207,16 @@ void Unparse(const OmpClause::Depend &x) {
   Put(")");
 }
 void Before(const OmpClause::Depobj &) { Word("DEPOBJ"); }
-void Before(const OmpClause::Destroy &) { Word("DESTROY"); }
-void Before(const OmpClause::Detach &) { Word("DETACH"); }
+void Unparse(const OmpClause::Destroy &x) {
+  Word("DESTROY");
+  Walk("(", x.v, ")");
+}
+void Unparse(const OmpClause::Detach &x) {
+  Word("DETACH");
+  Put("(");
+  Walk(x.v);
+  Put(")");
+}
 void Unparse(const OmpClause::Device &x) {
   Word("DEVICE");
   Put("(");
@@ -3937,9 +4233,31 @@ void Unparse(const OmpClause::DistSchedule &x) {
   Word("DIST_SCHEDULE");
   Walk("(", x.v, ")");
 }
-void Before(const OmpClause::Doacross &) { Word("DOACROSS"); }
+void Unparse(const OmpClause::Doacross &x) {
+  Word("DOACROSS");
+  Put("(");
+  Walk(x.v);
+  Put(")");
+}
 void Before(const OmpClause::DynamicAllocators &) { Word("DYNAMIC_ALLOCATORS"); }
-void Before(const OmpClause::Exclusive &) { Word("EXCLUSIVE"); }
+void Unparse(const OmpClause::Enter &x) {
+  Word("ENTER");
+  Put("(");
+  Walk(x.v);
+  Put(")");
+}
+void Unparse(const OmpClause::Exclusive &x) {
+  Word("EXCLUSIVE");
+  Put("(");
+  Walk(x.v);
+  Put(")");
+}
+void Unparse(const OmpClause::Fail &x) {
+  Word("FAIL");
+  Put("(");
+  Walk(x.v);
+  Put(")");
+}
 void Unparse(const OmpClause::Filter &x) {
   Word("FILTER");
   Put("(");
@@ -3975,7 +4293,7 @@ void Unparse(const OmpClause::Grainsize &x) {
 void Unparse(const OmpClause::HasDeviceAddr &x) {
   Word("HAS_DEVICE_ADDR");
   Put("(");
-  Walk(x.v, ",");
+  Walk(x.v);
   Put(")");
 }
 void Unparse(const OmpClause::Hint &x) {
@@ -3984,6 +4302,7 @@ void Unparse(const OmpClause::Hint &x) {
   Walk(x.v);
   Put(")");
 }
+void Before(const OmpClause::Holds &) { Word("HOLDS"); }
 void Unparse(const OmpClause::If &x) {
   Word("IF");
   Put("(");
@@ -3997,13 +4316,18 @@ void Unparse(const OmpClause::InReduction &x) {
   Put(")");
 }
 void Before(const OmpClause::Inbranch &) { Word("INBRANCH"); }
-void Before(const OmpClause::Inclusive &) { Word("INCLUSIVE"); }
+void Unparse(const OmpClause::Inclusive &x) {
+  Word("INCLUSIVE");
+  Put("(");
+  Walk(x.v);
+  Put(")");
+}
 void Before(const OmpClause::Indirect &) { Word("INDIRECT"); }
 void Before(const OmpClause::Init &) { Word("INIT"); }
 void Unparse(const OmpClause::IsDevicePtr &x) {
   Word("IS_DEVICE_PTR");
   Put("(");
-  Walk(x.v, ",");
+  Walk(x.v);
   Put(")");
 }
 void Unparse(const OmpClause::Lastprivate &x) {
@@ -4033,8 +4357,16 @@ void Unparse(const OmpClause::Map &x) {
 void Before(const OmpClause::Match &) { Word("MATCH"); }
 void Before(const OmpClause::MemoryOrder &) { Word("MEMORY_ORDER"); }
 void Before(const OmpClause::Mergeable &) { Word("MERGEABLE"); }
-void Before(const OmpClause::Message &) { Word("MESSAGE"); }
+void Unparse(const OmpClause::Message &x) {
+  Word("MESSAGE");
+  Put("(");
+  Walk(x.v);
+  Put(")");
+}
 void Before(const OmpClause::Nogroup &) { Word("NOGROUP"); }
+void Before(const OmpClause::NoOpenmp &) { Word("NO_OPENMP"); }
+void Before(const OmpClause::NoOpenmpRoutines &) { Word("NO_OPENMP_ROUTINES"); }
+void Before(const OmpClause::NoParallelism &) { Word("NO_PARALLELISM"); }
 void Before(const OmpClause::Nowait &) { Word("NOWAIT"); }
 void Unparse(const OmpClause::Nocontext &x) {
   Word("NOCONTEXT");
@@ -4073,6 +4405,8 @@ void Unparse(const OmpClause::NumThreads &x) {
   Walk(x.v);
   Put(")");
 }
+void Before(const OmpClause::OmpxAttribute &) { Word("OMPX_ATTRIBUTE"); }
+void Before(const OmpClause::OmpxBare &) { Word("OMPX_BARE"); }
 void Unparse(const OmpClause::OmpxDynCgroupMem &x) {
   Word("OMPX_DYN_CGROUP_MEM");
   Put("(");
@@ -4092,6 +4426,12 @@ void Unparse(const OmpClause::Ordered &x) {
 void Unparse(const OmpClause::Partial &x) {
   Word("PARTIAL");
   Walk("(", x.v, ")");
+}
+void Unparse(const OmpClause::Permutation &x) {
+  Word("PERMUTATION");
+  Put("(");
+  Walk(x.v, ",");
+  Put(")");
 }
 void Unparse(const OmpClause::Priority &x) {
   Word("PRIORITY");
@@ -4134,7 +4474,12 @@ void Unparse(const OmpClause::Schedule &x) {
   Put(")");
 }
 void Before(const OmpClause::SeqCst &) { Word("SEQ_CST"); }
-void Before(const OmpClause::Severity &) { Word("SEVERITY"); }
+void Unparse(const OmpClause::Severity &x) {
+  Word("SEVERITY");
+  Put("(");
+  Walk(x.v);
+  Put(")");
+}
 void Unparse(const OmpClause::Shared &x) {
   Word("SHARED");
   Put("(");
@@ -4184,7 +4529,12 @@ void Unparse(const OmpClause::Uniform &x) {
 }
 void Before(const OmpClause::Unknown &) { Word("UNKNOWN"); }
 void Before(const OmpClause::Untied &) { Word("UNTIED"); }
-void Before(const OmpClause::Update &) { Word("UPDATE"); }
+void Unparse(const OmpClause::Update &x) {
+  Word("UPDATE");
+  Put("(");
+  Walk(x.v);
+  Put(")");
+}
 void Before(const OmpClause::Use &) { Word("USE"); }
 void Unparse(const OmpClause::UseDeviceAddr &x) {
   Word("USE_DEVICE_ADDR");
@@ -4199,6 +4549,7 @@ void Unparse(const OmpClause::UseDevicePtr &x) {
   Put(")");
 }
 void Before(const OmpClause::UsesAllocators &) { Word("USES_ALLOCATORS"); }
+void Before(const OmpClause::Weak &) { Word("WEAK"); }
 void Before(const OmpClause::When &) { Word("WHEN"); }
 void Before(const OmpClause::Write &) { Word("WRITE"); }
 
@@ -4207,6 +4558,7 @@ void Before(const OmpClause::Write &) { Word("WRITE"); }
 #ifdef GEN_FLANG_CLAUSE_CHECK_ENTER
 #undef GEN_FLANG_CLAUSE_CHECK_ENTER
 
+void Enter(const parser::OmpClause::Absent &);
 void Enter(const parser::OmpClause::AcqRel &);
 void Enter(const parser::OmpClause::Acquire &);
 void Enter(const parser::OmpClause::AdjustArgs &);
@@ -4223,6 +4575,7 @@ void Enter(const parser::OmpClause::CancellationConstructType &);
 void Enter(const parser::OmpClause::Capture &);
 void Enter(const parser::OmpClause::Collapse &);
 void Enter(const parser::OmpClause::Compare &);
+void Enter(const parser::OmpClause::Contains &);
 void Enter(const parser::OmpClause::Copyprivate &);
 void Enter(const parser::OmpClause::Copyin &);
 void Enter(const parser::OmpClause::Default &);
@@ -4236,7 +4589,9 @@ void Enter(const parser::OmpClause::DeviceType &);
 void Enter(const parser::OmpClause::DistSchedule &);
 void Enter(const parser::OmpClause::Doacross &);
 void Enter(const parser::OmpClause::DynamicAllocators &);
+void Enter(const parser::OmpClause::Enter &);
 void Enter(const parser::OmpClause::Exclusive &);
+void Enter(const parser::OmpClause::Fail &);
 void Enter(const parser::OmpClause::Filter &);
 void Enter(const parser::OmpClause::Final &);
 void Enter(const parser::OmpClause::Firstprivate &);
@@ -4246,6 +4601,7 @@ void Enter(const parser::OmpClause::Full &);
 void Enter(const parser::OmpClause::Grainsize &);
 void Enter(const parser::OmpClause::HasDeviceAddr &);
 void Enter(const parser::OmpClause::Hint &);
+void Enter(const parser::OmpClause::Holds &);
 void Enter(const parser::OmpClause::If &);
 void Enter(const parser::OmpClause::InReduction &);
 void Enter(const parser::OmpClause::Inbranch &);
@@ -4262,6 +4618,9 @@ void Enter(const parser::OmpClause::MemoryOrder &);
 void Enter(const parser::OmpClause::Mergeable &);
 void Enter(const parser::OmpClause::Message &);
 void Enter(const parser::OmpClause::Nogroup &);
+void Enter(const parser::OmpClause::NoOpenmp &);
+void Enter(const parser::OmpClause::NoOpenmpRoutines &);
+void Enter(const parser::OmpClause::NoParallelism &);
 void Enter(const parser::OmpClause::Nowait &);
 void Enter(const parser::OmpClause::Nocontext &);
 void Enter(const parser::OmpClause::Nontemporal &);
@@ -4270,10 +4629,13 @@ void Enter(const parser::OmpClause::Novariants &);
 void Enter(const parser::OmpClause::NumTasks &);
 void Enter(const parser::OmpClause::NumTeams &);
 void Enter(const parser::OmpClause::NumThreads &);
+void Enter(const parser::OmpClause::OmpxAttribute &);
+void Enter(const parser::OmpClause::OmpxBare &);
 void Enter(const parser::OmpClause::OmpxDynCgroupMem &);
 void Enter(const parser::OmpClause::Order &);
 void Enter(const parser::OmpClause::Ordered &);
 void Enter(const parser::OmpClause::Partial &);
+void Enter(const parser::OmpClause::Permutation &);
 void Enter(const parser::OmpClause::Priority &);
 void Enter(const parser::OmpClause::Private &);
 void Enter(const parser::OmpClause::ProcBind &);
@@ -4305,6 +4667,7 @@ void Enter(const parser::OmpClause::Use &);
 void Enter(const parser::OmpClause::UseDeviceAddr &);
 void Enter(const parser::OmpClause::UseDevicePtr &);
 void Enter(const parser::OmpClause::UsesAllocators &);
+void Enter(const parser::OmpClause::Weak &);
 void Enter(const parser::OmpClause::When &);
 void Enter(const parser::OmpClause::Write &);
 
@@ -4313,6 +4676,8 @@ void Enter(const parser::OmpClause::Write &);
 #ifdef GEN_FLANG_CLAUSE_PARSER_KIND_MAP
 #undef GEN_FLANG_CLAUSE_PARSER_KIND_MAP
 
+if constexpr (std::is_same_v<A, parser::OmpClause::Absent>)
+  return llvm::omp::Clause::OMPC_absent;
 if constexpr (std::is_same_v<A, parser::OmpClause::AcqRel>)
   return llvm::omp::Clause::OMPC_acq_rel;
 if constexpr (std::is_same_v<A, parser::OmpClause::Acquire>)
@@ -4345,6 +4710,8 @@ if constexpr (std::is_same_v<A, parser::OmpClause::Collapse>)
   return llvm::omp::Clause::OMPC_collapse;
 if constexpr (std::is_same_v<A, parser::OmpClause::Compare>)
   return llvm::omp::Clause::OMPC_compare;
+if constexpr (std::is_same_v<A, parser::OmpClause::Contains>)
+  return llvm::omp::Clause::OMPC_contains;
 if constexpr (std::is_same_v<A, parser::OmpClause::Copyprivate>)
   return llvm::omp::Clause::OMPC_copyprivate;
 if constexpr (std::is_same_v<A, parser::OmpClause::Copyin>)
@@ -4371,8 +4738,12 @@ if constexpr (std::is_same_v<A, parser::OmpClause::Doacross>)
   return llvm::omp::Clause::OMPC_doacross;
 if constexpr (std::is_same_v<A, parser::OmpClause::DynamicAllocators>)
   return llvm::omp::Clause::OMPC_dynamic_allocators;
+if constexpr (std::is_same_v<A, parser::OmpClause::Enter>)
+  return llvm::omp::Clause::OMPC_enter;
 if constexpr (std::is_same_v<A, parser::OmpClause::Exclusive>)
   return llvm::omp::Clause::OMPC_exclusive;
+if constexpr (std::is_same_v<A, parser::OmpClause::Fail>)
+  return llvm::omp::Clause::OMPC_fail;
 if constexpr (std::is_same_v<A, parser::OmpClause::Filter>)
   return llvm::omp::Clause::OMPC_filter;
 if constexpr (std::is_same_v<A, parser::OmpClause::Final>)
@@ -4391,6 +4762,8 @@ if constexpr (std::is_same_v<A, parser::OmpClause::HasDeviceAddr>)
   return llvm::omp::Clause::OMPC_has_device_addr;
 if constexpr (std::is_same_v<A, parser::OmpClause::Hint>)
   return llvm::omp::Clause::OMPC_hint;
+if constexpr (std::is_same_v<A, parser::OmpClause::Holds>)
+  return llvm::omp::Clause::OMPC_holds;
 if constexpr (std::is_same_v<A, parser::OmpClause::If>)
   return llvm::omp::Clause::OMPC_if;
 if constexpr (std::is_same_v<A, parser::OmpClause::InReduction>)
@@ -4423,6 +4796,12 @@ if constexpr (std::is_same_v<A, parser::OmpClause::Message>)
   return llvm::omp::Clause::OMPC_message;
 if constexpr (std::is_same_v<A, parser::OmpClause::Nogroup>)
   return llvm::omp::Clause::OMPC_nogroup;
+if constexpr (std::is_same_v<A, parser::OmpClause::NoOpenmp>)
+  return llvm::omp::Clause::OMPC_no_openmp;
+if constexpr (std::is_same_v<A, parser::OmpClause::NoOpenmpRoutines>)
+  return llvm::omp::Clause::OMPC_no_openmp_routines;
+if constexpr (std::is_same_v<A, parser::OmpClause::NoParallelism>)
+  return llvm::omp::Clause::OMPC_no_parallelism;
 if constexpr (std::is_same_v<A, parser::OmpClause::Nowait>)
   return llvm::omp::Clause::OMPC_nowait;
 if constexpr (std::is_same_v<A, parser::OmpClause::Nocontext>)
@@ -4439,6 +4818,10 @@ if constexpr (std::is_same_v<A, parser::OmpClause::NumTeams>)
   return llvm::omp::Clause::OMPC_num_teams;
 if constexpr (std::is_same_v<A, parser::OmpClause::NumThreads>)
   return llvm::omp::Clause::OMPC_num_threads;
+if constexpr (std::is_same_v<A, parser::OmpClause::OmpxAttribute>)
+  return llvm::omp::Clause::OMPC_ompx_attribute;
+if constexpr (std::is_same_v<A, parser::OmpClause::OmpxBare>)
+  return llvm::omp::Clause::OMPC_ompx_bare;
 if constexpr (std::is_same_v<A, parser::OmpClause::OmpxDynCgroupMem>)
   return llvm::omp::Clause::OMPC_ompx_dyn_cgroup_mem;
 if constexpr (std::is_same_v<A, parser::OmpClause::Order>)
@@ -4447,6 +4830,8 @@ if constexpr (std::is_same_v<A, parser::OmpClause::Ordered>)
   return llvm::omp::Clause::OMPC_ordered;
 if constexpr (std::is_same_v<A, parser::OmpClause::Partial>)
   return llvm::omp::Clause::OMPC_partial;
+if constexpr (std::is_same_v<A, parser::OmpClause::Permutation>)
+  return llvm::omp::Clause::OMPC_permutation;
 if constexpr (std::is_same_v<A, parser::OmpClause::Priority>)
   return llvm::omp::Clause::OMPC_priority;
 if constexpr (std::is_same_v<A, parser::OmpClause::Private>)
@@ -4509,6 +4894,8 @@ if constexpr (std::is_same_v<A, parser::OmpClause::UseDevicePtr>)
   return llvm::omp::Clause::OMPC_use_device_ptr;
 if constexpr (std::is_same_v<A, parser::OmpClause::UsesAllocators>)
   return llvm::omp::Clause::OMPC_uses_allocators;
+if constexpr (std::is_same_v<A, parser::OmpClause::Weak>)
+  return llvm::omp::Clause::OMPC_weak;
 if constexpr (std::is_same_v<A, parser::OmpClause::When>)
   return llvm::omp::Clause::OMPC_when;
 if constexpr (std::is_same_v<A, parser::OmpClause::Write>)
@@ -4523,26 +4910,27 @@ llvm_unreachable("Invalid OpenMP Parser clause");
 TYPE_PARSER(
   "write" >> construct<OmpClause>(construct<OmpClause::Write>()) ||
   "when" >> construct<OmpClause>(construct<OmpClause::When>()) ||
+  "weak" >> construct<OmpClause>(construct<OmpClause::Weak>()) ||
   "uses_allocators" >> construct<OmpClause>(construct<OmpClause::UsesAllocators>()) ||
   "use_device_ptr" >> construct<OmpClause>(construct<OmpClause::UseDevicePtr>(parenthesized(Parser<OmpObjectList>{}))) ||
   "use_device_addr" >> construct<OmpClause>(construct<OmpClause::UseDeviceAddr>(parenthesized(Parser<OmpObjectList>{}))) ||
   "use" >> construct<OmpClause>(construct<OmpClause::Use>()) ||
-  "update" >> construct<OmpClause>(construct<OmpClause::Update>()) ||
+  "update" >> construct<OmpClause>(construct<OmpClause::Update>(parenthesized(Parser<OmpUpdateClause>{}))) ||
   "untied" >> construct<OmpClause>(construct<OmpClause::Untied>()) ||
   "unknown" >> construct<OmpClause>(construct<OmpClause::Unknown>()) ||
   "uniform" >> construct<OmpClause>(construct<OmpClause::Uniform>(parenthesized(nonemptyList(name)))) ||
   "unified_shared_memory" >> construct<OmpClause>(construct<OmpClause::UnifiedSharedMemory>()) ||
   "unified_address" >> construct<OmpClause>(construct<OmpClause::UnifiedAddress>()) ||
-  "to" >> construct<OmpClause>(construct<OmpClause::To>(parenthesized(Parser<OmpObjectList>{}))) ||
+  "to" >> construct<OmpClause>(construct<OmpClause::To>(parenthesized(Parser<OmpToClause>{}))) ||
   "threads" >> construct<OmpClause>(construct<OmpClause::Threads>()) ||
   "threadprivate" >> construct<OmpClause>(construct<OmpClause::Threadprivate>()) ||
   "thread_limit" >> construct<OmpClause>(construct<OmpClause::ThreadLimit>(parenthesized(scalarIntExpr))) ||
-  "task_reduction" >> construct<OmpClause>(construct<OmpClause::TaskReduction>(parenthesized(Parser<OmpReductionClause>{}))) ||
+  "task_reduction" >> construct<OmpClause>(construct<OmpClause::TaskReduction>(parenthesized(Parser<OmpTaskReductionClause>{}))) ||
   "sizes" >> construct<OmpClause>(construct<OmpClause::Sizes>(parenthesized(nonemptyList(scalarIntExpr)))) ||
   "simdlen" >> construct<OmpClause>(construct<OmpClause::Simdlen>(parenthesized(scalarIntConstantExpr))) ||
   "simd" >> construct<OmpClause>(construct<OmpClause::Simd>()) ||
   "shared" >> construct<OmpClause>(construct<OmpClause::Shared>(parenthesized(Parser<OmpObjectList>{}))) ||
-  "severity" >> construct<OmpClause>(construct<OmpClause::Severity>()) ||
+  "severity" >> construct<OmpClause>(construct<OmpClause::Severity>(parenthesized(Parser<OmpSeverityClause>{}))) ||
   "seq_cst" >> construct<OmpClause>(construct<OmpClause::SeqCst>()) ||
   "schedule" >> construct<OmpClause>(construct<OmpClause::Schedule>(parenthesized(Parser<OmpScheduleClause>{}))) ||
   "safelen" >> construct<OmpClause>(construct<OmpClause::Safelen>(parenthesized(scalarIntConstantExpr))) ||
@@ -4554,73 +4942,84 @@ TYPE_PARSER(
   "proc_bind" >> construct<OmpClause>(construct<OmpClause::ProcBind>(parenthesized(Parser<OmpProcBindClause>{}))) ||
   "private" >> construct<OmpClause>(construct<OmpClause::Private>(parenthesized(Parser<OmpObjectList>{}))) ||
   "priority" >> construct<OmpClause>(construct<OmpClause::Priority>(parenthesized(scalarIntExpr))) ||
+  "permutation" >> construct<OmpClause>(construct<OmpClause::Permutation>(parenthesized(nonemptyList(scalarIntExpr)))) ||
   "partial" >> construct<OmpClause>(construct<OmpClause::Partial>(maybe(parenthesized(scalarIntConstantExpr)))) ||
   "ordered" >> construct<OmpClause>(construct<OmpClause::Ordered>(maybe(parenthesized(scalarIntConstantExpr)))) ||
   "order" >> construct<OmpClause>(construct<OmpClause::Order>(parenthesized(Parser<OmpOrderClause>{}))) ||
   "ompx_dyn_cgroup_mem" >> construct<OmpClause>(construct<OmpClause::OmpxDynCgroupMem>(parenthesized(scalarIntExpr))) ||
+  "ompx_bare" >> construct<OmpClause>(construct<OmpClause::OmpxBare>()) ||
+  "ompx_attribute" >> construct<OmpClause>(construct<OmpClause::OmpxAttribute>()) ||
   "num_threads" >> construct<OmpClause>(construct<OmpClause::NumThreads>(parenthesized(scalarIntExpr))) ||
   "num_teams" >> construct<OmpClause>(construct<OmpClause::NumTeams>(parenthesized(scalarIntExpr))) ||
-  "num_tasks" >> construct<OmpClause>(construct<OmpClause::NumTasks>(parenthesized(scalarIntExpr))) ||
+  "num_tasks" >> construct<OmpClause>(construct<OmpClause::NumTasks>(parenthesized(Parser<OmpNumTasksClause>{}))) ||
   "nowait" >> construct<OmpClause>(construct<OmpClause::Nowait>()) ||
   "novariants" >> construct<OmpClause>(construct<OmpClause::Novariants>(parenthesized(scalarLogicalExpr))) ||
   "notinbranch" >> construct<OmpClause>(construct<OmpClause::Notinbranch>()) ||
   "nontemporal" >> construct<OmpClause>(construct<OmpClause::Nontemporal>(parenthesized(nonemptyList(name)))) ||
   "nogroup" >> construct<OmpClause>(construct<OmpClause::Nogroup>()) ||
   "nocontext" >> construct<OmpClause>(construct<OmpClause::Nocontext>(parenthesized(scalarLogicalExpr))) ||
-  "message" >> construct<OmpClause>(construct<OmpClause::Message>()) ||
+  "no_parallelism" >> construct<OmpClause>(construct<OmpClause::NoParallelism>()) ||
+  "no_openmp_routines" >> construct<OmpClause>(construct<OmpClause::NoOpenmpRoutines>()) ||
+  "no_openmp" >> construct<OmpClause>(construct<OmpClause::NoOpenmp>()) ||
+  "message" >> construct<OmpClause>(construct<OmpClause::Message>(parenthesized(Parser<OmpMessageClause>{}))) ||
   "mergeable" >> construct<OmpClause>(construct<OmpClause::Mergeable>()) ||
   "memory_order" >> construct<OmpClause>(construct<OmpClause::MemoryOrder>()) ||
   "match" >> construct<OmpClause>(construct<OmpClause::Match>()) ||
   "map" >> construct<OmpClause>(construct<OmpClause::Map>(parenthesized(Parser<OmpMapClause>{}))) ||
   "link" >> construct<OmpClause>(construct<OmpClause::Link>(parenthesized(Parser<OmpObjectList>{}))) ||
   "linear" >> construct<OmpClause>(construct<OmpClause::Linear>(parenthesized(Parser<OmpLinearClause>{}))) ||
-  "lastprivate" >> construct<OmpClause>(construct<OmpClause::Lastprivate>(parenthesized(Parser<OmpObjectList>{}))) ||
-  "is_device_ptr" >> construct<OmpClause>(construct<OmpClause::IsDevicePtr>(parenthesized(nonemptyList(name)))) ||
+  "lastprivate" >> construct<OmpClause>(construct<OmpClause::Lastprivate>(parenthesized(Parser<OmpLastprivateClause>{}))) ||
+  "is_device_ptr" >> construct<OmpClause>(construct<OmpClause::IsDevicePtr>(parenthesized(Parser<OmpObjectList>{}))) ||
   "init" >> construct<OmpClause>(construct<OmpClause::Init>()) ||
   "indirect" >> construct<OmpClause>(construct<OmpClause::Indirect>()) ||
-  "inclusive" >> construct<OmpClause>(construct<OmpClause::Inclusive>()) ||
+  "inclusive" >> construct<OmpClause>(construct<OmpClause::Inclusive>(parenthesized(Parser<OmpObjectList>{}))) ||
   "inbranch" >> construct<OmpClause>(construct<OmpClause::Inbranch>()) ||
   "in_reduction" >> construct<OmpClause>(construct<OmpClause::InReduction>(parenthesized(Parser<OmpInReductionClause>{}))) ||
   "if" >> construct<OmpClause>(construct<OmpClause::If>(parenthesized(Parser<OmpIfClause>{}))) ||
+  "holds" >> construct<OmpClause>(construct<OmpClause::Holds>()) ||
   "hint" >> construct<OmpClause>(construct<OmpClause::Hint>(parenthesized(Parser<ConstantExpr>{}))) ||
-  "has_device_addr" >> construct<OmpClause>(construct<OmpClause::HasDeviceAddr>(parenthesized(nonemptyList(name)))) ||
-  "grainsize" >> construct<OmpClause>(construct<OmpClause::Grainsize>(parenthesized(scalarIntExpr))) ||
+  "has_device_addr" >> construct<OmpClause>(construct<OmpClause::HasDeviceAddr>(parenthesized(Parser<OmpObjectList>{}))) ||
+  "grainsize" >> construct<OmpClause>(construct<OmpClause::Grainsize>(parenthesized(Parser<OmpGrainsizeClause>{}))) ||
   "full" >> construct<OmpClause>(construct<OmpClause::Full>()) ||
-  "from" >> construct<OmpClause>(construct<OmpClause::From>(parenthesized(Parser<OmpObjectList>{}))) ||
+  "from" >> construct<OmpClause>(construct<OmpClause::From>(parenthesized(Parser<OmpFromClause>{}))) ||
   "flush" >> construct<OmpClause>(construct<OmpClause::Flush>()) ||
   "firstprivate" >> construct<OmpClause>(construct<OmpClause::Firstprivate>(parenthesized(Parser<OmpObjectList>{}))) ||
   "final" >> construct<OmpClause>(construct<OmpClause::Final>(parenthesized(scalarLogicalExpr))) ||
   "filter" >> construct<OmpClause>(construct<OmpClause::Filter>(parenthesized(scalarIntExpr))) ||
-  "exclusive" >> construct<OmpClause>(construct<OmpClause::Exclusive>()) ||
+  "fail" >> construct<OmpClause>(construct<OmpClause::Fail>(parenthesized(Parser<OmpFailClause>{}))) ||
+  "exclusive" >> construct<OmpClause>(construct<OmpClause::Exclusive>(parenthesized(Parser<OmpObjectList>{}))) ||
+  "enter" >> construct<OmpClause>(construct<OmpClause::Enter>(parenthesized(Parser<OmpObjectList>{}))) ||
   "dynamic_allocators" >> construct<OmpClause>(construct<OmpClause::DynamicAllocators>()) ||
-  "doacross" >> construct<OmpClause>(construct<OmpClause::Doacross>()) ||
+  "doacross" >> construct<OmpClause>(construct<OmpClause::Doacross>(parenthesized(Parser<OmpDoacrossClause>{}))) ||
   "dist_schedule" >> construct<OmpClause>(construct<OmpClause::DistSchedule>(maybe(parenthesized(scalarIntExpr)))) ||
   "device_type" >> construct<OmpClause>(construct<OmpClause::DeviceType>(parenthesized(Parser<OmpDeviceTypeClause>{}))) ||
   "device" >> construct<OmpClause>(construct<OmpClause::Device>(parenthesized(Parser<OmpDeviceClause>{}))) ||
-  "detach" >> construct<OmpClause>(construct<OmpClause::Detach>()) ||
-  "destroy" >> construct<OmpClause>(construct<OmpClause::Destroy>()) ||
+  "detach" >> construct<OmpClause>(construct<OmpClause::Detach>(parenthesized(Parser<OmpDetachClause>{}))) ||
+  "destroy" >> construct<OmpClause>(construct<OmpClause::Destroy>(maybe(parenthesized(Parser<OmpDestroyClause>{})))) ||
   "depobj" >> construct<OmpClause>(construct<OmpClause::Depobj>()) ||
   "depend" >> construct<OmpClause>(construct<OmpClause::Depend>(parenthesized(Parser<OmpDependClause>{}))) ||
   "defaultmap" >> construct<OmpClause>(construct<OmpClause::Defaultmap>(parenthesized(Parser<OmpDefaultmapClause>{}))) ||
   "default" >> construct<OmpClause>(construct<OmpClause::Default>(parenthesized(Parser<OmpDefaultClause>{}))) ||
   "copyprivate" >> construct<OmpClause>(construct<OmpClause::Copyprivate>(parenthesized(Parser<OmpObjectList>{}))) ||
   "copyin" >> construct<OmpClause>(construct<OmpClause::Copyin>(parenthesized(Parser<OmpObjectList>{}))) ||
+  "contains" >> construct<OmpClause>(construct<OmpClause::Contains>()) ||
   "compare" >> construct<OmpClause>(construct<OmpClause::Compare>()) ||
   "collapse" >> construct<OmpClause>(construct<OmpClause::Collapse>(parenthesized(scalarIntConstantExpr))) ||
   "capture" >> construct<OmpClause>(construct<OmpClause::Capture>()) ||
   "cancellation_construct_type" >> construct<OmpClause>(construct<OmpClause::CancellationConstructType>()) ||
-  "bind" >> construct<OmpClause>(construct<OmpClause::Bind>()) ||
+  "bind" >> construct<OmpClause>(construct<OmpClause::Bind>(parenthesized(Parser<OmpBindClause>{}))) ||
   "atomic_default_mem_order" >> construct<OmpClause>(construct<OmpClause::AtomicDefaultMemOrder>(parenthesized(Parser<OmpAtomicDefaultMemOrderClause>{}))) ||
-  "at" >> construct<OmpClause>(construct<OmpClause::At>()) ||
+  "at" >> construct<OmpClause>(construct<OmpClause::At>(parenthesized(Parser<OmpAtClause>{}))) ||
   "append_args" >> construct<OmpClause>(construct<OmpClause::AppendArgs>()) ||
   "allocator" >> construct<OmpClause>(construct<OmpClause::Allocator>(parenthesized(scalarIntExpr))) ||
   "allocate" >> construct<OmpClause>(construct<OmpClause::Allocate>(parenthesized(Parser<OmpAllocateClause>{}))) ||
   "aligned" >> construct<OmpClause>(construct<OmpClause::Aligned>(parenthesized(Parser<OmpAlignedClause>{}))) ||
-  "align" >> construct<OmpClause>(construct<OmpClause::Align>()) ||
-  "affinity" >> construct<OmpClause>(construct<OmpClause::Affinity>()) ||
+  "align" >> construct<OmpClause>(construct<OmpClause::Align>(parenthesized(Parser<OmpAlignClause>{}))) ||
+  "affinity" >> construct<OmpClause>(construct<OmpClause::Affinity>(parenthesized(Parser<OmpAffinityClause>{}))) ||
   "adjust_args" >> construct<OmpClause>(construct<OmpClause::AdjustArgs>()) ||
   "acquire" >> construct<OmpClause>(construct<OmpClause::Acquire>()) ||
-  "acq_rel" >> construct<OmpClause>(construct<OmpClause::AcqRel>())
+  "acq_rel" >> construct<OmpClause>(construct<OmpClause::AcqRel>()) ||
+  "absent" >> construct<OmpClause>(construct<OmpClause::Absent>())
 )
 
 #endif // GEN_FLANG_CLAUSES_PARSER
@@ -4651,6 +5050,7 @@ TYPE_PARSER(
   CLAUSE(OMPC_##Name, Str, /* Implicit */ true)    \
   CLAUSE_NO_CLASS(OMPC_##Name, Str)
 
+__CLAUSE(absent, OMPAbsentClause)
 __CLAUSE(acq_rel, OMPAcqRelClause)
 __CLAUSE(acquire, OMPAcquireClause)
 __CLAUSE_NO_CLASS(adjust_args)
@@ -4667,6 +5067,7 @@ __CLAUSE_NO_CLASS(cancellation_construct_type)
 __CLAUSE(capture, OMPCaptureClause)
 __CLAUSE(collapse, OMPCollapseClause)
 __CLAUSE(compare, OMPCompareClause)
+__CLAUSE(contains, OMPContainsClause)
 __CLAUSE(copyprivate, OMPCopyprivateClause)
 __CLAUSE(copyin, OMPCopyinClause)
 __CLAUSE(default, OMPDefaultClause)
@@ -4680,7 +5081,9 @@ __CLAUSE_NO_CLASS(device_type)
 __CLAUSE(dist_schedule, OMPDistScheduleClause)
 __CLAUSE(doacross, OMPDoacrossClause)
 __CLAUSE(dynamic_allocators, OMPDynamicAllocatorsClause)
+__CLAUSE_NO_CLASS(enter)
 __CLAUSE(exclusive, OMPExclusiveClause)
+__CLAUSE(fail, OMPFailClause)
 __CLAUSE(filter, OMPFilterClause)
 __CLAUSE(final, OMPFinalClause)
 __CLAUSE(firstprivate, OMPFirstprivateClause)
@@ -4690,6 +5093,7 @@ __CLAUSE(full, OMPFullClause)
 __CLAUSE(grainsize, OMPGrainsizeClause)
 __CLAUSE(has_device_addr, OMPHasDeviceAddrClause)
 __CLAUSE(hint, OMPHintClause)
+__CLAUSE(holds, OMPHoldsClause)
 __CLAUSE(if, OMPIfClause)
 __CLAUSE(in_reduction, OMPInReductionClause)
 __CLAUSE_NO_CLASS(inbranch)
@@ -4706,6 +5110,9 @@ __CLAUSE_NO_CLASS(memory_order)
 __CLAUSE(mergeable, OMPMergeableClause)
 __CLAUSE(message, OMPMessageClause)
 __CLAUSE(nogroup, OMPNogroupClause)
+__CLAUSE(no_openmp, OMPNoOpenMPClause)
+__CLAUSE(no_openmp_routines, OMPNoOpenMPRoutinesClause)
+__CLAUSE(no_parallelism, OMPNoParallelismClause)
 __CLAUSE(nowait, OMPNowaitClause)
 __CLAUSE(nocontext, OMPNocontextClause)
 __CLAUSE(nontemporal, OMPNontemporalClause)
@@ -4714,10 +5121,13 @@ __CLAUSE(novariants, OMPNovariantsClause)
 __CLAUSE(num_tasks, OMPNumTasksClause)
 __CLAUSE(num_teams, OMPNumTeamsClause)
 __CLAUSE(num_threads, OMPNumThreadsClause)
+__CLAUSE(ompx_attribute, OMPXAttributeClause)
+__CLAUSE(ompx_bare, OMPXBareClause)
 __CLAUSE(ompx_dyn_cgroup_mem, OMPXDynCGroupMemClause)
 __CLAUSE(order, OMPOrderClause)
 __CLAUSE(ordered, OMPOrderedClause)
 __CLAUSE(partial, OMPPartialClause)
+__CLAUSE(permutation, OMPPermutationClause)
 __CLAUSE(priority, OMPPriorityClause)
 __CLAUSE(private, OMPPrivateClause)
 __CLAUSE(proc_bind, OMPProcBindClause)
@@ -4749,11 +5159,13 @@ __CLAUSE(use, OMPUseClause)
 __CLAUSE(use_device_addr, OMPUseDeviceAddrClause)
 __CLAUSE(use_device_ptr, OMPUseDevicePtrClause)
 __CLAUSE(uses_allocators, OMPUsesAllocatorsClause)
+__CLAUSE(weak, OMPWeakClause)
 __CLAUSE_NO_CLASS(when)
 __CLAUSE(write, OMPWriteClause)
 
 #undef __IMPLICIT_CLAUSE_NO_CLASS
 #undef __IMPLICIT_CLAUSE_CLASS
+#undef __CLAUSE_NO_CLASS
 #undef __CLAUSE
 #undef CLAUSE_NO_CLASS
 #undef CLAUSE_CLASS
@@ -4764,9 +5176,13 @@ __CLAUSE(write, OMPWriteClause)
 #ifdef GEN_DIRECTIVES_IMPL
 #undef GEN_DIRECTIVES_IMPL
 
+#include "llvm/Support/ErrorHandling.h"
+
 Directive llvm::omp::getOpenMPDirectiveKind(llvm::StringRef Str) {
   return llvm::StringSwitch<Directive>(Str)
     .Case("allocate",OMPD_allocate)
+    .Case("allocators",OMPD_allocators)
+    .Case("assume",OMPD_assume)
     .Case("assumes",OMPD_assumes)
     .Case("atomic",OMPD_atomic)
     .Case("barrier",OMPD_barrier)
@@ -4795,6 +5211,7 @@ Directive llvm::omp::getOpenMPDirectiveKind(llvm::StringRef Str) {
     .Case("end declare variant",OMPD_end_declare_variant)
     .Case("end do",OMPD_end_do)
     .Case("end do simd",OMPD_end_do_simd)
+    .Case("end scope",OMPD_end_scope)
     .Case("end sections",OMPD_end_sections)
     .Case("end single",OMPD_end_single)
     .Case("end workshare",OMPD_end_workshare)
@@ -4802,6 +5219,7 @@ Directive llvm::omp::getOpenMPDirectiveKind(llvm::StringRef Str) {
     .Case("flush",OMPD_flush)
     .Case("for",OMPD_for)
     .Case("for simd",OMPD_for_simd)
+    .Case("interchange",OMPD_interchange)
     .Case("masked taskloop",OMPD_masked_taskloop)
     .Case("masked taskloop simd",OMPD_masked_taskloop_simd)
     .Case("master",OMPD_master)
@@ -4824,7 +5242,9 @@ Directive llvm::omp::getOpenMPDirectiveKind(llvm::StringRef Str) {
     .Case("parallel sections",OMPD_parallel_sections)
     .Case("parallel workshare",OMPD_parallel_workshare)
     .Case("requires",OMPD_requires)
+    .Case("reverse",OMPD_reverse)
     .Case("scan",OMPD_scan)
+    .Case("scope",OMPD_scope)
     .Case("section",OMPD_section)
     .Case("sections",OMPD_sections)
     .Case("simd",OMPD_simd)
@@ -4870,6 +5290,7 @@ Directive llvm::omp::getOpenMPDirectiveKind(llvm::StringRef Str) {
     .Case("loop",OMPD_loop)
     .Case("masked",OMPD_masked)
     .Case("parallel loop",OMPD_parallel_loop)
+    .Case("target loop",OMPD_target_loop)
     .Case("target parallel loop",OMPD_target_parallel_loop)
     .Case("target teams loop",OMPD_target_teams_loop)
     .Case("teams loop",OMPD_teams_loop)
@@ -4880,6 +5301,10 @@ llvm::StringRef llvm::omp::getOpenMPDirectiveName(Directive Kind) {
   switch (Kind) {
     case OMPD_allocate:
       return "allocate";
+    case OMPD_allocators:
+      return "allocators";
+    case OMPD_assume:
+      return "assume";
     case OMPD_assumes:
       return "assumes";
     case OMPD_atomic:
@@ -4936,6 +5361,8 @@ llvm::StringRef llvm::omp::getOpenMPDirectiveName(Directive Kind) {
       return "end do";
     case OMPD_end_do_simd:
       return "end do simd";
+    case OMPD_end_scope:
+      return "end scope";
     case OMPD_end_sections:
       return "end sections";
     case OMPD_end_single:
@@ -4950,6 +5377,8 @@ llvm::StringRef llvm::omp::getOpenMPDirectiveName(Directive Kind) {
       return "for";
     case OMPD_for_simd:
       return "for simd";
+    case OMPD_interchange:
+      return "interchange";
     case OMPD_masked_taskloop:
       return "masked taskloop";
     case OMPD_masked_taskloop_simd:
@@ -4994,8 +5423,12 @@ llvm::StringRef llvm::omp::getOpenMPDirectiveName(Directive Kind) {
       return "parallel workshare";
     case OMPD_requires:
       return "requires";
+    case OMPD_reverse:
+      return "reverse";
     case OMPD_scan:
       return "scan";
+    case OMPD_scope:
+      return "scope";
     case OMPD_section:
       return "section";
     case OMPD_sections:
@@ -5086,6 +5519,8 @@ llvm::StringRef llvm::omp::getOpenMPDirectiveName(Directive Kind) {
       return "masked";
     case OMPD_parallel_loop:
       return "parallel loop";
+    case OMPD_target_loop:
+      return "target loop";
     case OMPD_target_parallel_loop:
       return "target parallel loop";
     case OMPD_target_teams_loop:
@@ -5098,6 +5533,7 @@ llvm::StringRef llvm::omp::getOpenMPDirectiveName(Directive Kind) {
 
 Clause llvm::omp::getOpenMPClauseKind(llvm::StringRef Str) {
   return llvm::StringSwitch<Clause>(Str)
+    .Case("absent",OMPC_absent)
     .Case("acq_rel",OMPC_acq_rel)
     .Case("acquire",OMPC_acquire)
     .Case("adjust_args",OMPC_adjust_args)
@@ -5114,6 +5550,7 @@ Clause llvm::omp::getOpenMPClauseKind(llvm::StringRef Str) {
     .Case("capture",OMPC_capture)
     .Case("collapse",OMPC_collapse)
     .Case("compare",OMPC_compare)
+    .Case("contains",OMPC_contains)
     .Case("copyprivate",OMPC_copyprivate)
     .Case("copyin",OMPC_copyin)
     .Case("default",OMPC_default)
@@ -5127,7 +5564,9 @@ Clause llvm::omp::getOpenMPClauseKind(llvm::StringRef Str) {
     .Case("dist_schedule",OMPC_dist_schedule)
     .Case("doacross",OMPC_doacross)
     .Case("dynamic_allocators",OMPC_dynamic_allocators)
+    .Case("enter",OMPC_enter)
     .Case("exclusive",OMPC_exclusive)
+    .Case("fail",OMPC_fail)
     .Case("filter",OMPC_filter)
     .Case("final",OMPC_final)
     .Case("firstprivate",OMPC_firstprivate)
@@ -5137,6 +5576,7 @@ Clause llvm::omp::getOpenMPClauseKind(llvm::StringRef Str) {
     .Case("grainsize",OMPC_grainsize)
     .Case("has_device_addr",OMPC_has_device_addr)
     .Case("hint",OMPC_hint)
+    .Case("holds",OMPC_holds)
     .Case("if",OMPC_if)
     .Case("in_reduction",OMPC_in_reduction)
     .Case("inbranch",OMPC_inbranch)
@@ -5153,6 +5593,9 @@ Clause llvm::omp::getOpenMPClauseKind(llvm::StringRef Str) {
     .Case("mergeable",OMPC_mergeable)
     .Case("message",OMPC_message)
     .Case("nogroup",OMPC_nogroup)
+    .Case("no_openmp",OMPC_no_openmp)
+    .Case("no_openmp_routines",OMPC_no_openmp_routines)
+    .Case("no_parallelism",OMPC_no_parallelism)
     .Case("nowait",OMPC_nowait)
     .Case("nocontext",OMPC_nocontext)
     .Case("nontemporal",OMPC_nontemporal)
@@ -5161,10 +5604,13 @@ Clause llvm::omp::getOpenMPClauseKind(llvm::StringRef Str) {
     .Case("num_tasks",OMPC_num_tasks)
     .Case("num_teams",OMPC_num_teams)
     .Case("num_threads",OMPC_num_threads)
+    .Case("ompx_attribute",OMPC_ompx_attribute)
+    .Case("ompx_bare",OMPC_ompx_bare)
     .Case("ompx_dyn_cgroup_mem",OMPC_ompx_dyn_cgroup_mem)
     .Case("order",OMPC_order)
     .Case("ordered",OMPC_ordered)
     .Case("partial",OMPC_partial)
+    .Case("permutation",OMPC_permutation)
     .Case("priority",OMPC_priority)
     .Case("private",OMPC_private)
     .Case("proc_bind",OMPC_proc_bind)
@@ -5196,6 +5642,7 @@ Clause llvm::omp::getOpenMPClauseKind(llvm::StringRef Str) {
     .Case("use_device_addr",OMPC_use_device_addr)
     .Case("use_device_ptr",OMPC_use_device_ptr)
     .Case("uses_allocators",OMPC_uses_allocators)
+    .Case("weak",OMPC_weak)
     .Case("when",OMPC_when)
     .Case("write",OMPC_write)
     .Default(OMPC_unknown);
@@ -5203,6 +5650,8 @@ Clause llvm::omp::getOpenMPClauseKind(llvm::StringRef Str) {
 
 llvm::StringRef llvm::omp::getOpenMPClauseName(Clause Kind) {
   switch (Kind) {
+    case OMPC_absent:
+      return "absent";
     case OMPC_acq_rel:
       return "acq_rel";
     case OMPC_acquire:
@@ -5235,6 +5684,8 @@ llvm::StringRef llvm::omp::getOpenMPClauseName(Clause Kind) {
       return "collapse";
     case OMPC_compare:
       return "compare";
+    case OMPC_contains:
+      return "contains";
     case OMPC_copyprivate:
       return "copyprivate";
     case OMPC_copyin:
@@ -5261,8 +5712,12 @@ llvm::StringRef llvm::omp::getOpenMPClauseName(Clause Kind) {
       return "doacross";
     case OMPC_dynamic_allocators:
       return "dynamic_allocators";
+    case OMPC_enter:
+      return "enter";
     case OMPC_exclusive:
       return "exclusive";
+    case OMPC_fail:
+      return "fail";
     case OMPC_filter:
       return "filter";
     case OMPC_final:
@@ -5281,6 +5736,8 @@ llvm::StringRef llvm::omp::getOpenMPClauseName(Clause Kind) {
       return "has_device_addr";
     case OMPC_hint:
       return "hint";
+    case OMPC_holds:
+      return "holds";
     case OMPC_if:
       return "if";
     case OMPC_in_reduction:
@@ -5313,6 +5770,12 @@ llvm::StringRef llvm::omp::getOpenMPClauseName(Clause Kind) {
       return "message";
     case OMPC_nogroup:
       return "nogroup";
+    case OMPC_no_openmp:
+      return "no_openmp";
+    case OMPC_no_openmp_routines:
+      return "no_openmp_routines";
+    case OMPC_no_parallelism:
+      return "no_parallelism";
     case OMPC_nowait:
       return "nowait";
     case OMPC_nocontext:
@@ -5329,6 +5792,10 @@ llvm::StringRef llvm::omp::getOpenMPClauseName(Clause Kind) {
       return "num_teams";
     case OMPC_num_threads:
       return "num_threads";
+    case OMPC_ompx_attribute:
+      return "ompx_attribute";
+    case OMPC_ompx_bare:
+      return "ompx_bare";
     case OMPC_ompx_dyn_cgroup_mem:
       return "ompx_dyn_cgroup_mem";
     case OMPC_order:
@@ -5337,6 +5804,8 @@ llvm::StringRef llvm::omp::getOpenMPClauseName(Clause Kind) {
       return "ordered";
     case OMPC_partial:
       return "partial";
+    case OMPC_permutation:
+      return "permutation";
     case OMPC_priority:
       return "priority";
     case OMPC_private:
@@ -5399,12 +5868,34 @@ llvm::StringRef llvm::omp::getOpenMPClauseName(Clause Kind) {
       return "use_device_ptr";
     case OMPC_uses_allocators:
       return "uses_allocators";
+    case OMPC_weak:
+      return "weak";
     case OMPC_when:
       return "when";
     case OMPC_write:
       return "write";
   }
   llvm_unreachable("Invalid OpenMP Clause kind");
+}
+
+BindKind llvm::omp::getBindKind(llvm::StringRef Str) {
+  return llvm::StringSwitch<BindKind>(Str)
+    .Case("parallel",OMP_BIND_parallel)
+    .Case("teams",OMP_BIND_teams)
+    .Case("thread",OMP_BIND_thread)
+    .Default(OMP_BIND_thread);
+}
+
+llvm::StringRef llvm::omp::getOpenMPBindKindName(llvm::omp::BindKind x) {
+  switch (x) {
+    case OMP_BIND_parallel:
+      return "parallel";
+    case OMP_BIND_teams:
+      return "teams";
+    case OMP_BIND_thread:
+      return "thread";
+  }
+  llvm_unreachable("Invalid OpenMP BindKind kind");
 }
 
 CancellationConstructType llvm::omp::getCancellationConstructType(llvm::StringRef Str) {
@@ -5436,7 +5927,7 @@ llvm::StringRef llvm::omp::getOpenMPCancellationConstructTypeName(llvm::omp::Can
 GrainsizeType llvm::omp::getGrainsizeType(llvm::StringRef Str) {
   return llvm::StringSwitch<GrainsizeType>(Str)
     .Case("strict",OMP_GRAINSIZE_Strict)
-    .Case("unkonwn",OMP_GRAINSIZE_Unknown)
+    .Case("unknown",OMP_GRAINSIZE_Unknown)
     .Default(OMP_GRAINSIZE_Unknown);
 }
 
@@ -5445,7 +5936,7 @@ llvm::StringRef llvm::omp::getOpenMPGrainsizeTypeName(llvm::omp::GrainsizeType x
     case OMP_GRAINSIZE_Strict:
       return "strict";
     case OMP_GRAINSIZE_Unknown:
-      return "unkonwn";
+      return "unknown";
   }
   llvm_unreachable("Invalid OpenMP GrainsizeType kind");
 }
@@ -5482,7 +5973,7 @@ llvm::StringRef llvm::omp::getOpenMPMemoryOrderKindName(llvm::omp::MemoryOrderKi
 NumTasksType llvm::omp::getNumTasksType(llvm::StringRef Str) {
   return llvm::StringSwitch<NumTasksType>(Str)
     .Case("strict",OMP_NUMTASKS_Strict)
-    .Case("unkonwn",OMP_NUMTASKS_Unknown)
+    .Case("unknown",OMP_NUMTASKS_Unknown)
     .Default(OMP_NUMTASKS_Unknown);
 }
 
@@ -5491,7 +5982,7 @@ llvm::StringRef llvm::omp::getOpenMPNumTasksTypeName(llvm::omp::NumTasksType x) 
     case OMP_NUMTASKS_Strict:
       return "strict";
     case OMP_NUMTASKS_Unknown:
-      return "unkonwn";
+      return "unknown";
   }
   llvm_unreachable("Invalid OpenMP NumTasksType kind");
 }
@@ -5577,9 +6068,35 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
   switch (D) {
     case OMPD_allocate:
       switch (C) {
+        case OMPC_align:
+          return 51 <= Version && 2147483647 >= Version;
         case OMPC_allocator:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_align:
+        default:
+          return false;
+      }
+      break;
+    case OMPD_allocators:
+      switch (C) {
+        case OMPC_allocate:
+          return 1 <= Version && 2147483647 >= Version;
+        default:
+          return false;
+      }
+      break;
+    case OMPD_assume:
+      switch (C) {
+        case OMPC_absent:
+          return 51 <= Version && 2147483647 >= Version;
+        case OMPC_contains:
+          return 51 <= Version && 2147483647 >= Version;
+        case OMPC_holds:
+          return 51 <= Version && 2147483647 >= Version;
+        case OMPC_no_openmp:
+          return 51 <= Version && 2147483647 >= Version;
+        case OMPC_no_openmp_routines:
+          return 51 <= Version && 2147483647 >= Version;
+        case OMPC_no_parallelism:
           return 51 <= Version && 2147483647 >= Version;
         default:
           return false;
@@ -5590,28 +6107,32 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
       break;
     case OMPD_atomic:
       switch (C) {
-        case OMPC_read:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_write:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_update:
-          return 1 <= Version && 2147483647 >= Version;
         case OMPC_capture:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_compare:
           return 51 <= Version && 2147483647 >= Version;
-        case OMPC_seq_cst:
+        case OMPC_read:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_update:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_write:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_acq_rel:
           return 50 <= Version && 2147483647 >= Version;
         case OMPC_acquire:
           return 50 <= Version && 2147483647 >= Version;
-        case OMPC_release:
+        case OMPC_fail:
+          return 51 <= Version && 2147483647 >= Version;
+        case OMPC_hint:
           return 50 <= Version && 2147483647 >= Version;
         case OMPC_relaxed:
           return 50 <= Version && 2147483647 >= Version;
-        case OMPC_hint:
+        case OMPC_release:
           return 50 <= Version && 2147483647 >= Version;
+        case OMPC_seq_cst:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_weak:
+          return 51 <= Version && 2147483647 >= Version;
         default:
           return false;
       }
@@ -5624,13 +6145,13 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
       break;
     case OMPD_begin_declare_target:
       switch (C) {
-        case OMPC_to:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_link:
-          return 1 <= Version && 2147483647 >= Version;
         case OMPC_device_type:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_indirect:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_link:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_to:
           return 1 <= Version && 2147483647 >= Version;
         default:
           return false;
@@ -5661,7 +6182,7 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
     case OMPD_declare_mapper:
       switch (C) {
         case OMPC_map:
-          return 1 <= Version && 2147483647 >= Version;
+          return 45 <= Version && 2147483647 >= Version;
         default:
           return false;
       }
@@ -5671,9 +6192,9 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
       break;
     case OMPD_declare_simd:
       switch (C) {
-        case OMPC_linear:
-          return 1 <= Version && 2147483647 >= Version;
         case OMPC_aligned:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_linear:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_uniform:
           return 1 <= Version && 2147483647 >= Version;
@@ -5689,11 +6210,13 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
       break;
     case OMPD_declare_target:
       switch (C) {
-        case OMPC_to:
+        case OMPC_enter:
+          return 52 <= Version && 2147483647 >= Version;
+        case OMPC_indirect:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_link:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_indirect:
+        case OMPC_to:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_device_type:
           return 50 <= Version && 2147483647 >= Version;
@@ -5717,11 +6240,11 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
       switch (C) {
         case OMPC_depend:
           return 50 <= Version && 2147483647 >= Version;
+        case OMPC_depobj:
+          return 50 <= Version && 2147483647 >= Version;
         case OMPC_destroy:
           return 50 <= Version && 2147483647 >= Version;
         case OMPC_update:
-          return 50 <= Version && 2147483647 >= Version;
-        case OMPC_depobj:
           return 50 <= Version && 2147483647 >= Version;
         default:
           return false;
@@ -5729,41 +6252,43 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
       break;
     case OMPD_distribute:
       switch (C) {
-        case OMPC_private:
+        case OMPC_allocate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_firstprivate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_lastprivate:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_allocate:
+        case OMPC_private:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_collapse:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_dist_schedule:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_order:
+          return 50 <= Version && 2147483647 >= Version;
         default:
           return false;
       }
       break;
     case OMPD_distribute_parallel_do:
       switch (C) {
-        case OMPC_private:
+        case OMPC_allocate:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_copyin:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_default:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_firstprivate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_lastprivate:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_allocate:
+        case OMPC_linear:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_default:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_shared:
+        case OMPC_private:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_reduction:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_copyin:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_linear:
+        case OMPC_shared:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_collapse:
           return 1 <= Version && 2147483647 >= Version;
@@ -5773,142 +6298,144 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_num_threads:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_order:
+          return 50 <= Version && 2147483647 >= Version;
         case OMPC_proc_bind:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_schedule:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_ordered:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_order:
-          return 50 <= Version && 2147483647 >= Version;
         default:
           return false;
       }
       break;
     case OMPD_distribute_parallel_do_simd:
       switch (C) {
-        case OMPC_firstprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_lastprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_collapse:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_dist_schedule:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_if:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_num_threads:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_default:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_proc_bind:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_private:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_shared:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_reduction:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_copyin:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_schedule:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_linear:
-          return 1 <= Version && 2147483647 >= Version;
         case OMPC_aligned:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_safelen:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_simdlen:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_allocate:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_collapse:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_copyin:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_default:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_dist_schedule:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_firstprivate:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_if:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_lastprivate:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_linear:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_nontemporal:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_num_threads:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_order:
           return 50 <= Version && 2147483647 >= Version;
+        case OMPC_private:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_proc_bind:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_reduction:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_safelen:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_schedule:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_shared:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_simdlen:
+          return 1 <= Version && 2147483647 >= Version;
         default:
           return false;
       }
       break;
     case OMPD_distribute_parallel_for:
       switch (C) {
-        case OMPC_firstprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_lastprivate:
+        case OMPC_allocate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_collapse:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_dist_schedule:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_if:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_num_threads:
+        case OMPC_copyin:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_default:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_proc_bind:
+        case OMPC_dist_schedule:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_private:
+        case OMPC_firstprivate:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_shared:
+        case OMPC_if:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_reduction:
+        case OMPC_lastprivate:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_copyin:
+        case OMPC_num_threads:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_schedule:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_allocate:
+        case OMPC_ompx_attribute:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_order:
           return 50 <= Version && 2147483647 >= Version;
+        case OMPC_private:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_proc_bind:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_reduction:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_schedule:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_shared:
+          return 1 <= Version && 2147483647 >= Version;
         default:
           return false;
       }
       break;
     case OMPD_distribute_parallel_for_simd:
       switch (C) {
-        case OMPC_firstprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_lastprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_collapse:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_dist_schedule:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_if:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_num_threads:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_default:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_proc_bind:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_private:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_shared:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_reduction:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_copyin:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_schedule:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_linear:
-          return 1 <= Version && 2147483647 >= Version;
         case OMPC_aligned:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_safelen:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_simdlen:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_allocate:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_collapse:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_copyin:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_default:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_dist_schedule:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_firstprivate:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_if:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_lastprivate:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_linear:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_nontemporal:
           return 50 <= Version && 2147483647 >= Version;
+        case OMPC_num_threads:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_ompx_attribute:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_order:
           return 50 <= Version && 2147483647 >= Version;
+        case OMPC_private:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_proc_bind:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_reduction:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_safelen:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_schedule:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_shared:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_simdlen:
+          return 1 <= Version && 2147483647 >= Version;
         default:
           return false;
       }
@@ -5923,11 +6450,11 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_default:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_linear:
-          return 1 <= Version && 2147483647 >= Version;
         case OMPC_firstprivate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_lastprivate:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_linear:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_nontemporal:
           return 50 <= Version && 2147483647 >= Version;
@@ -5943,44 +6470,42 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
           return 50 <= Version && 2147483647 >= Version;
         case OMPC_num_threads:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_ordered:
-          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_order:
+          return 50 <= Version && 2147483647 >= Version;
         case OMPC_proc_bind:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_schedule:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_safelen:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_schedule:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_simdlen:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_order:
-          return 50 <= Version && 2147483647 >= Version;
         default:
           return false;
       }
       break;
     case OMPD_do:
       switch (C) {
-        case OMPC_private:
-          return 1 <= Version && 2147483647 >= Version;
         case OMPC_firstprivate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_lastprivate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_linear:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_private:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_reduction:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_schedule:
-          return 1 <= Version && 2147483647 >= Version;
         case OMPC_collapse:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_ordered:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_nowait:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_order:
           return 50 <= Version && 2147483647 >= Version;
+        case OMPC_ordered:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_schedule:
+          return 1 <= Version && 2147483647 >= Version;
         default:
           return false;
       }
@@ -5989,30 +6514,32 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
       switch (C) {
         case OMPC_aligned:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_private:
-          return 1 <= Version && 2147483647 >= Version;
         case OMPC_firstprivate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_lastprivate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_linear:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_reduction:
+        case OMPC_private:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_schedule:
+        case OMPC_reduction:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_collapse:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_ordered:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_safelen:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_simdlen:
+        case OMPC_if:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_nowait:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_order:
           return 50 <= Version && 2147483647 >= Version;
+        case OMPC_ordered:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_safelen:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_schedule:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_simdlen:
+          return 1 <= Version && 2147483647 >= Version;
         default:
           return false;
       }
@@ -6027,10 +6554,28 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
       return false;
       break;
     case OMPD_end_do:
-      return false;
+      switch (C) {
+        case OMPC_nowait:
+          return 1 <= Version && 2147483647 >= Version;
+        default:
+          return false;
+      }
       break;
     case OMPD_end_do_simd:
-      return false;
+      switch (C) {
+        case OMPC_nowait:
+          return 1 <= Version && 2147483647 >= Version;
+        default:
+          return false;
+      }
+      break;
+    case OMPD_end_scope:
+      switch (C) {
+        case OMPC_nowait:
+          return 1 <= Version && 2147483647 >= Version;
+        default:
+          return false;
+      }
       break;
     case OMPD_end_sections:
       switch (C) {
@@ -6062,9 +6607,9 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
       switch (C) {
         case OMPC_at:
           return 51 <= Version && 2147483647 >= Version;
-        case OMPC_severity:
-          return 51 <= Version && 2147483647 >= Version;
         case OMPC_message:
+          return 51 <= Version && 2147483647 >= Version;
+        case OMPC_severity:
           return 51 <= Version && 2147483647 >= Version;
         default:
           return false;
@@ -6076,117 +6621,127 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
           return 50 <= Version && 2147483647 >= Version;
         case OMPC_acquire:
           return 50 <= Version && 2147483647 >= Version;
-        case OMPC_release:
-          return 50 <= Version && 2147483647 >= Version;
         case OMPC_flush:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_release:
+          return 50 <= Version && 2147483647 >= Version;
+        case OMPC_seq_cst:
+          return 51 <= Version && 2147483647 >= Version;
         default:
           return false;
       }
       break;
     case OMPD_for:
       switch (C) {
-        case OMPC_private:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_lastprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_firstprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_reduction:
+        case OMPC_allocate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_collapse:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_schedule:
+        case OMPC_firstprivate:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_ordered:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_nowait:
+        case OMPC_lastprivate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_linear:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_allocate:
+        case OMPC_nowait:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_order:
           return 50 <= Version && 2147483647 >= Version;
+        case OMPC_ordered:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_private:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_reduction:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_schedule:
+          return 1 <= Version && 2147483647 >= Version;
         default:
           return false;
       }
       break;
     case OMPD_for_simd:
       switch (C) {
-        case OMPC_private:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_firstprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_lastprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_reduction:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_schedule:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_collapse:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_nowait:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_safelen:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_simdlen:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_linear:
-          return 1 <= Version && 2147483647 >= Version;
         case OMPC_aligned:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_ordered:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_allocate:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_collapse:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_firstprivate:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_if:
           return 50 <= Version && 2147483647 >= Version;
+        case OMPC_lastprivate:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_linear:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_nontemporal:
           return 50 <= Version && 2147483647 >= Version;
+        case OMPC_nowait:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_order:
           return 50 <= Version && 2147483647 >= Version;
+        case OMPC_ordered:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_private:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_reduction:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_safelen:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_schedule:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_simdlen:
+          return 1 <= Version && 2147483647 >= Version;
+        default:
+          return false;
+      }
+      break;
+    case OMPD_interchange:
+      switch (C) {
+        case OMPC_permutation:
+          return 1 <= Version && 2147483647 >= Version;
         default:
           return false;
       }
       break;
     case OMPD_masked_taskloop:
       switch (C) {
-        case OMPC_if:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_shared:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_private:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_firstprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_lastprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_default:
+        case OMPC_allocate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_collapse:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_default:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_filter:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_final:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_untied:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_mergeable:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_priority:
+        case OMPC_firstprivate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_grainsize:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_if:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_in_reduction:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_lastprivate:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_mergeable:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_nogroup:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_num_tasks:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_priority:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_private:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_reduction:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_in_reduction:
+        case OMPC_shared:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_allocate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_filter:
+        case OMPC_untied:
           return 1 <= Version && 2147483647 >= Version;
         default:
           return false;
@@ -6194,53 +6749,53 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
       break;
     case OMPD_masked_taskloop_simd:
       switch (C) {
-        case OMPC_if:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_shared:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_private:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_firstprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_lastprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_default:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_collapse:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_final:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_untied:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_mergeable:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_priority:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_linear:
-          return 1 <= Version && 2147483647 >= Version;
         case OMPC_aligned:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_safelen:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_simdlen:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_grainsize:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_nogroup:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_num_tasks:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_reduction:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_in_reduction:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_allocate:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_collapse:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_default:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_filter:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_final:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_firstprivate:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_grainsize:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_if:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_in_reduction:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_lastprivate:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_linear:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_mergeable:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_nogroup:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_nontemporal:
           return 50 <= Version && 2147483647 >= Version;
+        case OMPC_num_tasks:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_order:
           return 50 <= Version && 2147483647 >= Version;
-        case OMPC_filter:
+        case OMPC_priority:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_private:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_reduction:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_safelen:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_shared:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_simdlen:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_untied:
           return 1 <= Version && 2147483647 >= Version;
         default:
           return false;
@@ -6251,39 +6806,39 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
       break;
     case OMPD_master_taskloop:
       switch (C) {
-        case OMPC_if:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_shared:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_private:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_firstprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_lastprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_default:
+        case OMPC_allocate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_collapse:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_default:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_final:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_untied:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_mergeable:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_priority:
+        case OMPC_firstprivate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_grainsize:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_if:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_in_reduction:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_lastprivate:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_mergeable:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_nogroup:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_num_tasks:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_priority:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_private:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_reduction:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_in_reduction:
+        case OMPC_shared:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_allocate:
+        case OMPC_untied:
           return 1 <= Version && 2147483647 >= Version;
         default:
           return false;
@@ -6291,52 +6846,52 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
       break;
     case OMPD_master_taskloop_simd:
       switch (C) {
-        case OMPC_if:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_shared:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_private:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_firstprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_lastprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_default:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_collapse:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_final:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_untied:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_mergeable:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_priority:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_linear:
-          return 1 <= Version && 2147483647 >= Version;
         case OMPC_aligned:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_safelen:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_simdlen:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_grainsize:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_nogroup:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_num_tasks:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_reduction:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_in_reduction:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_allocate:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_collapse:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_default:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_final:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_firstprivate:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_grainsize:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_if:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_in_reduction:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_lastprivate:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_linear:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_mergeable:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_nogroup:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_nontemporal:
           return 50 <= Version && 2147483647 >= Version;
+        case OMPC_num_tasks:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_order:
           return 50 <= Version && 2147483647 >= Version;
+        case OMPC_priority:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_private:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_reduction:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_safelen:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_shared:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_simdlen:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_untied:
+          return 1 <= Version && 2147483647 >= Version;
         default:
           return false;
       }
@@ -6360,9 +6915,9 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_doacross:
           return 52 <= Version && 2147483647 >= Version;
-        case OMPC_threads:
-          return 1 <= Version && 2147483647 >= Version;
         case OMPC_simd:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_threads:
           return 1 <= Version && 2147483647 >= Version;
         default:
           return false;
@@ -6370,17 +6925,19 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
       break;
     case OMPD_parallel:
       switch (C) {
-        case OMPC_private:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_firstprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_shared:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_reduction:
+        case OMPC_allocate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_copyin:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_allocate:
+        case OMPC_firstprivate:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_ompx_attribute:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_private:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_reduction:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_shared:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_default:
           return 1 <= Version && 2147483647 >= Version;
@@ -6396,193 +6953,199 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
       break;
     case OMPD_parallel_do:
       switch (C) {
+        case OMPC_copyin:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_default:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_private:
-          return 1 <= Version && 2147483647 >= Version;
         case OMPC_firstprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_shared:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_reduction:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_copyin:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_lastprivate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_linear:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_private:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_reduction:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_shared:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_collapse:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_if:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_num_threads:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_order:
+          return 50 <= Version && 2147483647 >= Version;
+        case OMPC_ordered:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_proc_bind:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_schedule:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_ordered:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_collapse:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_order:
-          return 50 <= Version && 2147483647 >= Version;
         default:
           return false;
       }
       break;
     case OMPD_parallel_do_simd:
       switch (C) {
-        case OMPC_default:
+        case OMPC_aligned:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_private:
+        case OMPC_allocate:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_copyin:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_default:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_firstprivate:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_shared:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_reduction:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_copyin:
+        case OMPC_if:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_lastprivate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_linear:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_aligned:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_allocate:
-          return 1 <= Version && 2147483647 >= Version;
         case OMPC_nontemporal:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_if:
+        case OMPC_private:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_num_threads:
+        case OMPC_reduction:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_proc_bind:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_schedule:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_ordered:
+        case OMPC_shared:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_collapse:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_safelen:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_simdlen:
+        case OMPC_num_threads:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_order:
           return 50 <= Version && 2147483647 >= Version;
+        case OMPC_ordered:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_proc_bind:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_safelen:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_schedule:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_simdlen:
+          return 1 <= Version && 2147483647 >= Version;
         default:
           return false;
       }
       break;
     case OMPD_parallel_for:
       switch (C) {
-        case OMPC_if:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_num_threads:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_default:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_proc_bind:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_private:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_firstprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_shared:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_reduction:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_copyin:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_lastprivate:
+        case OMPC_allocate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_collapse:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_schedule:
+        case OMPC_copyin:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_ordered:
+        case OMPC_default:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_firstprivate:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_if:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_lastprivate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_linear:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_allocate:
+        case OMPC_num_threads:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_ompx_attribute:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_order:
           return 50 <= Version && 2147483647 >= Version;
+        case OMPC_ordered:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_private:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_proc_bind:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_reduction:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_schedule:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_shared:
+          return 1 <= Version && 2147483647 >= Version;
         default:
           return false;
       }
       break;
     case OMPD_parallel_for_simd:
       switch (C) {
-        case OMPC_if:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_num_threads:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_default:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_proc_bind:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_private:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_firstprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_shared:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_reduction:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_copyin:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_lastprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_collapse:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_schedule:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_safelen:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_simdlen:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_linear:
-          return 1 <= Version && 2147483647 >= Version;
         case OMPC_aligned:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_ordered:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_allocate:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_collapse:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_copyin:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_default:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_firstprivate:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_if:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_lastprivate:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_linear:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_nontemporal:
           return 50 <= Version && 2147483647 >= Version;
+        case OMPC_num_threads:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_ompx_attribute:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_order:
           return 50 <= Version && 2147483647 >= Version;
+        case OMPC_ordered:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_private:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_proc_bind:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_reduction:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_safelen:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_schedule:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_shared:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_simdlen:
+          return 1 <= Version && 2147483647 >= Version;
         default:
           return false;
       }
       break;
     case OMPD_parallel_masked:
       switch (C) {
+        case OMPC_allocate:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_copyin:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_default:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_filter:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_firstprivate:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_if:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_num_threads:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_default:
+        case OMPC_ompx_attribute:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_private:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_firstprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_shared:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_copyin:
+        case OMPC_proc_bind:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_reduction:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_proc_bind:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_allocate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_filter:
+        case OMPC_shared:
           return 1 <= Version && 2147483647 >= Version;
         default:
           return false;
@@ -6590,45 +7153,47 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
       break;
     case OMPD_parallel_masked_taskloop:
       switch (C) {
-        case OMPC_if:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_shared:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_private:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_firstprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_lastprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_default:
+        case OMPC_allocate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_collapse:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_copyin:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_default:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_filter:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_final:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_untied:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_mergeable:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_priority:
+        case OMPC_firstprivate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_grainsize:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_if:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_lastprivate:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_mergeable:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_nogroup:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_num_tasks:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_reduction:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_allocate:
-          return 1 <= Version && 2147483647 >= Version;
         case OMPC_num_threads:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_ompx_attribute:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_priority:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_private:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_proc_bind:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_copyin:
+        case OMPC_reduction:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_filter:
+        case OMPC_shared:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_untied:
           return 1 <= Version && 2147483647 >= Version;
         default:
           return false;
@@ -6636,57 +7201,59 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
       break;
     case OMPD_parallel_masked_taskloop_simd:
       switch (C) {
-        case OMPC_if:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_shared:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_private:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_firstprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_lastprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_default:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_collapse:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_final:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_untied:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_mergeable:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_priority:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_grainsize:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_nogroup:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_num_tasks:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_reduction:
+        case OMPC_aligned:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_allocate:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_num_threads:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_proc_bind:
+        case OMPC_collapse:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_copyin:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_default:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_filter:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_final:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_firstprivate:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_grainsize:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_if:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_lastprivate:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_linear:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_aligned:
+        case OMPC_mergeable:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_safelen:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_simdlen:
+        case OMPC_nogroup:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_nontemporal:
           return 50 <= Version && 2147483647 >= Version;
+        case OMPC_num_tasks:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_num_threads:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_ompx_attribute:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_order:
           return 50 <= Version && 2147483647 >= Version;
-        case OMPC_filter:
+        case OMPC_priority:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_private:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_proc_bind:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_reduction:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_safelen:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_shared:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_simdlen:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_untied:
           return 1 <= Version && 2147483647 >= Version;
         default:
           return false;
@@ -6694,25 +7261,27 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
       break;
     case OMPD_parallel_master:
       switch (C) {
+        case OMPC_allocate:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_copyin:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_default:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_firstprivate:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_if:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_num_threads:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_default:
+        case OMPC_ompx_attribute:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_private:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_firstprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_shared:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_copyin:
+        case OMPC_proc_bind:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_reduction:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_proc_bind:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_allocate:
+        case OMPC_shared:
           return 1 <= Version && 2147483647 >= Version;
         default:
           return false;
@@ -6720,43 +7289,45 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
       break;
     case OMPD_parallel_master_taskloop:
       switch (C) {
-        case OMPC_if:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_shared:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_private:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_firstprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_lastprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_default:
+        case OMPC_allocate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_collapse:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_copyin:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_default:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_final:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_untied:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_mergeable:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_priority:
+        case OMPC_firstprivate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_grainsize:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_if:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_lastprivate:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_mergeable:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_nogroup:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_num_tasks:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_reduction:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_allocate:
-          return 1 <= Version && 2147483647 >= Version;
         case OMPC_num_threads:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_ompx_attribute:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_priority:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_private:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_proc_bind:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_copyin:
+        case OMPC_reduction:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_shared:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_untied:
           return 1 <= Version && 2147483647 >= Version;
         default:
           return false;
@@ -6764,81 +7335,85 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
       break;
     case OMPD_parallel_master_taskloop_simd:
       switch (C) {
-        case OMPC_if:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_shared:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_private:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_firstprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_lastprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_default:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_collapse:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_final:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_untied:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_mergeable:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_priority:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_grainsize:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_nogroup:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_num_tasks:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_reduction:
+        case OMPC_aligned:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_allocate:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_num_threads:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_proc_bind:
+        case OMPC_collapse:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_copyin:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_default:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_final:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_firstprivate:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_grainsize:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_if:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_lastprivate:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_linear:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_aligned:
+        case OMPC_mergeable:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_safelen:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_simdlen:
+        case OMPC_nogroup:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_nontemporal:
           return 50 <= Version && 2147483647 >= Version;
+        case OMPC_num_tasks:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_num_threads:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_ompx_attribute:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_order:
           return 50 <= Version && 2147483647 >= Version;
+        case OMPC_priority:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_private:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_proc_bind:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_reduction:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_safelen:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_shared:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_simdlen:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_untied:
+          return 1 <= Version && 2147483647 >= Version;
         default:
           return false;
       }
       break;
     case OMPD_parallel_sections:
       switch (C) {
-        case OMPC_if:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_default:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_proc_bind:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_private:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_firstprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_shared:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_reduction:
+        case OMPC_allocate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_copyin:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_default:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_firstprivate:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_lastprivate:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_allocate:
+        case OMPC_ompx_attribute:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_private:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_proc_bind:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_reduction:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_shared:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_if:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_num_threads:
           return 1 <= Version && 2147483647 >= Version;
@@ -6878,22 +7453,41 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_unified_shared_memory:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_reverse_offload:
-          return 99 <= Version && 2147483647 >= Version;
+        case OMPC_atomic_default_mem_order:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_dynamic_allocators:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_atomic_default_mem_order:
+        case OMPC_reverse_offload:
+          return 99 <= Version && 2147483647 >= Version;
+        default:
+          return false;
+      }
+      break;
+    case OMPD_reverse:
+      return false;
+      break;
+    case OMPD_scan:
+      switch (C) {
+        case OMPC_exclusive:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_inclusive:
           return 1 <= Version && 2147483647 >= Version;
         default:
           return false;
       }
       break;
-    case OMPD_scan:
+    case OMPD_scope:
       switch (C) {
-        case OMPC_inclusive:
-          return 50 <= Version && 2147483647 >= Version;
-        case OMPC_exclusive:
-          return 50 <= Version && 2147483647 >= Version;
+        case OMPC_private:
+          return 51 <= Version && 2147483647 >= Version;
+        case OMPC_reduction:
+          return 51 <= Version && 2147483647 >= Version;
+        case OMPC_firstprivate:
+          return 52 <= Version && 2147483647 >= Version;
+        case OMPC_allocate:
+          return 52 <= Version && 2147483647 >= Version;
+        case OMPC_nowait:
+          return 51 <= Version && 2147483647 >= Version;
         default:
           return false;
       }
@@ -6903,17 +7497,17 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
       break;
     case OMPD_sections:
       switch (C) {
-        case OMPC_private:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_lastprivate:
+        case OMPC_allocate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_firstprivate:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_reduction:
+        case OMPC_lastprivate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_nowait:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_allocate:
+        case OMPC_private:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_reduction:
           return 1 <= Version && 2147483647 >= Version;
         default:
           return false;
@@ -6921,45 +7515,45 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
       break;
     case OMPD_simd:
       switch (C) {
-        case OMPC_private:
+        case OMPC_aligned:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_allocate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_lastprivate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_linear:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_aligned:
+        case OMPC_nontemporal:
+          return 50 <= Version && 2147483647 >= Version;
+        case OMPC_private:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_reduction:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_allocate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_nontemporal:
-          return 50 <= Version && 2147483647 >= Version;
         case OMPC_collapse:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_safelen:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_simdlen:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_if:
           return 50 <= Version && 2147483647 >= Version;
         case OMPC_order:
           return 50 <= Version && 2147483647 >= Version;
+        case OMPC_safelen:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_simdlen:
+          return 1 <= Version && 2147483647 >= Version;
         default:
           return false;
       }
       break;
     case OMPD_single:
       switch (C) {
-        case OMPC_private:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_firstprivate:
+        case OMPC_allocate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_copyprivate:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_firstprivate:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_nowait:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_allocate:
+        case OMPC_private:
           return 1 <= Version && 2147483647 >= Version;
         default:
           return false;
@@ -6967,53 +7561,55 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
       break;
     case OMPD_target:
       switch (C) {
-        case OMPC_if:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_map:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_private:
+        case OMPC_allocate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_depend:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_firstprivate:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_is_device_ptr:
-          return 1 <= Version && 2147483647 >= Version;
         case OMPC_has_device_addr:
           return 51 <= Version && 2147483647 >= Version;
-        case OMPC_reduction:
-          return 1 <= Version && 2147483647 >= Version;
         case OMPC_in_reduction:
           return 50 <= Version && 2147483647 >= Version;
-        case OMPC_allocate:
+        case OMPC_is_device_ptr:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_map:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_ompx_attribute:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_private:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_uses_allocators:
           return 50 <= Version && 2147483647 >= Version;
+        case OMPC_defaultmap:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_device:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_thread_limit:
-          return 51 <= Version && 2147483647 >= Version;
-        case OMPC_defaultmap:
+        case OMPC_if:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_nowait:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_ompx_bare:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_ompx_dyn_cgroup_mem:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_thread_limit:
+          return 51 <= Version && 2147483647 >= Version;
         default:
           return false;
       }
       break;
     case OMPD_target_data:
       switch (C) {
-        case OMPC_use_device_ptr:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_use_device_addr:
-          return 50 <= Version && 2147483647 >= Version;
         case OMPC_device:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_if:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_map:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_use_device_addr:
+          return 50 <= Version && 2147483647 >= Version;
+        case OMPC_use_device_ptr:
           return 1 <= Version && 2147483647 >= Version;
         default:
           return false;
@@ -7023,9 +7619,9 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
       switch (C) {
         case OMPC_depend:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_if:
-          return 1 <= Version && 2147483647 >= Version;
         case OMPC_device:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_if:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_nowait:
           return 1 <= Version && 2147483647 >= Version;
@@ -7053,27 +7649,31 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
       break;
     case OMPD_target_parallel:
       switch (C) {
+        case OMPC_allocate:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_default:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_depend:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_firstprivate:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_has_device_addr:
+          return 51 <= Version && 2147483647 >= Version;
+        case OMPC_if:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_is_device_ptr:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_map:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_nowait:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_depend:
+        case OMPC_ompx_attribute:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_private:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_firstprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_default:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_shared:
-          return 1 <= Version && 2147483647 >= Version;
         case OMPC_reduction:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_is_device_ptr:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_has_device_addr:
-          return 51 <= Version && 2147483647 >= Version;
-        case OMPC_allocate:
+        case OMPC_shared:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_uses_allocators:
           return 50 <= Version && 2147483647 >= Version;
@@ -7081,126 +7681,124 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_device:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_if:
-          return 1 <= Version && 2147483647 >= Version;
         case OMPC_num_threads:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_proc_bind:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_ompx_dyn_cgroup_mem:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_proc_bind:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_thread_limit:
+          return 51 <= Version && 2147483647 >= Version;
         default:
           return false;
       }
       break;
     case OMPD_target_parallel_do:
       switch (C) {
+        case OMPC_allocator:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_default:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_depend:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_firstprivate:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_has_device_addr:
+          return 51 <= Version && 2147483647 >= Version;
+        case OMPC_if:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_is_device_ptr:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_lastprivate:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_linear:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_map:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_private:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_firstprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_lastprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_depend:
+        case OMPC_reduction:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_shared:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_reduction:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_linear:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_is_device_ptr:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_has_device_addr:
-          return 51 <= Version && 2147483647 >= Version;
-        case OMPC_allocator:
-          return 1 <= Version && 2147483647 >= Version;
         case OMPC_uses_allocators:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_default:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_copyin:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_if:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_num_threads:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_proc_bind:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_device:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_defaultmap:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_schedule:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_collapse:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_ordered:
+        case OMPC_defaultmap:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_device:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_nowait:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_num_threads:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_order:
           return 50 <= Version && 2147483647 >= Version;
+        case OMPC_ordered:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_proc_bind:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_schedule:
+          return 1 <= Version && 2147483647 >= Version;
         default:
           return false;
       }
       break;
     case OMPD_target_parallel_do_simd:
       switch (C) {
-        case OMPC_if:
+        case OMPC_aligned:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_device:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_map:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_private:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_firstprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_lastprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_nowait:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_depend:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_defaultmap:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_num_threads:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_default:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_proc_bind:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_shared:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_reduction:
+        case OMPC_allocate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_collapse:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_schedule:
+        case OMPC_default:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_ordered:
+        case OMPC_defaultmap:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_linear:
+        case OMPC_depend:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_safelen:
+        case OMPC_device:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_simdlen:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_aligned:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_is_device_ptr:
+        case OMPC_firstprivate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_has_device_addr:
           return 51 <= Version && 2147483647 >= Version;
-        case OMPC_allocate:
+        case OMPC_if:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_is_device_ptr:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_lastprivate:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_linear:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_map:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_nontemporal:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_nowait:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_num_threads:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_order:
           return 50 <= Version && 2147483647 >= Version;
+        case OMPC_ordered:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_private:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_proc_bind:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_reduction:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_safelen:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_schedule:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_shared:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_simdlen:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_uses_allocators:
           return 1 <= Version && 2147483647 >= Version;
         default:
@@ -7209,116 +7807,124 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
       break;
     case OMPD_target_parallel_for:
       switch (C) {
-        case OMPC_if:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_device:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_map:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_private:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_firstprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_lastprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_nowait:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_depend:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_defaultmap:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_num_threads:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_default:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_proc_bind:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_shared:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_reduction:
+        case OMPC_allocate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_collapse:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_schedule:
+        case OMPC_default:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_ordered:
+        case OMPC_defaultmap:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_linear:
+        case OMPC_depend:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_is_device_ptr:
+        case OMPC_device:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_firstprivate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_has_device_addr:
           return 51 <= Version && 2147483647 >= Version;
-        case OMPC_allocate:
+        case OMPC_if:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_is_device_ptr:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_lastprivate:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_linear:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_map:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_nowait:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_num_threads:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_ompx_attribute:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_order:
           return 50 <= Version && 2147483647 >= Version;
+        case OMPC_ordered:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_private:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_proc_bind:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_reduction:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_schedule:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_shared:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_uses_allocators:
           return 50 <= Version && 2147483647 >= Version;
         case OMPC_ompx_dyn_cgroup_mem:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_thread_limit:
+          return 51 <= Version && 2147483647 >= Version;
         default:
           return false;
       }
       break;
     case OMPD_target_parallel_for_simd:
       switch (C) {
-        case OMPC_if:
+        case OMPC_aligned:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_device:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_map:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_private:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_firstprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_lastprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_nowait:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_depend:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_defaultmap:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_num_threads:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_default:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_proc_bind:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_shared:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_reduction:
+        case OMPC_allocate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_collapse:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_schedule:
+        case OMPC_default:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_ordered:
+        case OMPC_defaultmap:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_linear:
+        case OMPC_depend:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_safelen:
+        case OMPC_device:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_simdlen:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_aligned:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_is_device_ptr:
+        case OMPC_firstprivate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_has_device_addr:
           return 51 <= Version && 2147483647 >= Version;
-        case OMPC_allocate:
+        case OMPC_if:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_is_device_ptr:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_lastprivate:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_linear:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_map:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_nontemporal:
           return 50 <= Version && 2147483647 >= Version;
+        case OMPC_nowait:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_num_threads:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_ompx_attribute:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_order:
           return 50 <= Version && 2147483647 >= Version;
+        case OMPC_ordered:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_private:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_proc_bind:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_reduction:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_safelen:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_schedule:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_shared:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_simdlen:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_uses_allocators:
           return 50 <= Version && 2147483647 >= Version;
         case OMPC_ompx_dyn_cgroup_mem:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_thread_limit:
+          return 51 <= Version && 2147483647 >= Version;
         default:
           return false;
       }
@@ -7333,10 +7939,12 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_firstprivate:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_is_device_ptr:
-          return 1 <= Version && 2147483647 >= Version;
         case OMPC_has_device_addr:
           return 51 <= Version && 2147483647 >= Version;
+        case OMPC_if:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_is_device_ptr:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_lastprivate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_linear:
@@ -7346,6 +7954,8 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
         case OMPC_nontemporal:
           return 50 <= Version && 2147483647 >= Version;
         case OMPC_nowait:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_ompx_attribute:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_private:
           return 1 <= Version && 2147483647 >= Version;
@@ -7357,67 +7967,71 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
           return 50 <= Version && 2147483647 >= Version;
         case OMPC_collapse:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_safelen:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_simdlen:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_if:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_num_threads:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_proc_bind:
+        case OMPC_defaultmap:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_device:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_defaultmap:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_schedule:
+        case OMPC_num_threads:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_ompx_dyn_cgroup_mem:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_order:
           return 50 <= Version && 2147483647 >= Version;
+        case OMPC_proc_bind:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_safelen:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_schedule:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_simdlen:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_thread_limit:
+          return 51 <= Version && 2147483647 >= Version;
         default:
           return false;
       }
       break;
     case OMPD_target_teams:
       switch (C) {
-        case OMPC_if:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_map:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_private:
+        case OMPC_allocate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_depend:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_firstprivate:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_is_device_ptr:
-          return 1 <= Version && 2147483647 >= Version;
         case OMPC_has_device_addr:
           return 51 <= Version && 2147483647 >= Version;
+        case OMPC_if:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_is_device_ptr:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_map:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_ompx_attribute:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_private:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_reduction:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_allocate:
+        case OMPC_shared:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_uses_allocators:
           return 50 <= Version && 2147483647 >= Version;
-        case OMPC_shared:
+        case OMPC_default:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_defaultmap:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_device:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_nowait:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_defaultmap:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_default:
-          return 1 <= Version && 2147483647 >= Version;
         case OMPC_num_teams:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_thread_limit:
-          return 1 <= Version && 2147483647 >= Version;
         case OMPC_ompx_dyn_cgroup_mem:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_ompx_bare:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_thread_limit:
           return 1 <= Version && 2147483647 >= Version;
         default:
           return false;
@@ -7425,47 +8039,51 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
       break;
     case OMPD_target_teams_distribute:
       switch (C) {
-        case OMPC_if:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_map:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_private:
+        case OMPC_allocate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_depend:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_firstprivate:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_is_device_ptr:
-          return 1 <= Version && 2147483647 >= Version;
         case OMPC_has_device_addr:
           return 51 <= Version && 2147483647 >= Version;
-        case OMPC_reduction:
+        case OMPC_if:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_allocate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_uses_allocators:
-          return 50 <= Version && 2147483647 >= Version;
-        case OMPC_shared:
+        case OMPC_is_device_ptr:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_lastprivate:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_device:
+        case OMPC_map:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_nowait:
+        case OMPC_ompx_attribute:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_defaultmap:
+        case OMPC_private:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_reduction:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_shared:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_uses_allocators:
+          return 50 <= Version && 2147483647 >= Version;
+        case OMPC_collapse:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_default:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_num_teams:
+        case OMPC_defaultmap:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_thread_limit:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_collapse:
+        case OMPC_device:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_dist_schedule:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_nowait:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_num_teams:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_ompx_dyn_cgroup_mem:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_order:
+          return 50 <= Version && 2147483647 >= Version;
+        case OMPC_thread_limit:
           return 1 <= Version && 2147483647 >= Version;
         default:
           return false;
@@ -7473,180 +8091,174 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
       break;
     case OMPD_target_teams_distribute_parallel_do:
       switch (C) {
-        case OMPC_if:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_map:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_private:
+        case OMPC_allocate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_depend:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_firstprivate:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_is_device_ptr:
-          return 1 <= Version && 2147483647 >= Version;
         case OMPC_has_device_addr:
           return 51 <= Version && 2147483647 >= Version;
-        case OMPC_reduction:
+        case OMPC_if:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_allocate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_uses_allocators:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_shared:
+        case OMPC_is_device_ptr:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_lastprivate:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_copyin:
-          return 1 <= Version && 2147483647 >= Version;
         case OMPC_linear:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_ordered:
+        case OMPC_map:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_device:
+        case OMPC_private:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_defaultmap:
+        case OMPC_reduction:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_nowait:
+        case OMPC_shared:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_default:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_num_teams:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_thread_limit:
+        case OMPC_uses_allocators:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_collapse:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_default:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_defaultmap:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_device:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_dist_schedule:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_nowait:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_num_teams:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_num_threads:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_order:
+          return 50 <= Version && 2147483647 >= Version;
         case OMPC_proc_bind:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_schedule:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_order:
-          return 50 <= Version && 2147483647 >= Version;
+        case OMPC_thread_limit:
+          return 1 <= Version && 2147483647 >= Version;
         default:
           return false;
       }
       break;
     case OMPD_target_teams_distribute_parallel_do_simd:
       switch (C) {
-        case OMPC_map:
+        case OMPC_aligned:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_private:
+        case OMPC_allocate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_depend:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_firstprivate:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_is_device_ptr:
-          return 1 <= Version && 2147483647 >= Version;
         case OMPC_has_device_addr:
           return 51 <= Version && 2147483647 >= Version;
-        case OMPC_reduction:
+        case OMPC_if:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_allocate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_uses_allocators:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_shared:
+        case OMPC_is_device_ptr:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_lastprivate:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_copyin:
-          return 1 <= Version && 2147483647 >= Version;
         case OMPC_linear:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_ordered:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_aligned:
+        case OMPC_map:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_nontemporal:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_if:
+        case OMPC_private:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_device:
+        case OMPC_reduction:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_nowait:
+        case OMPC_shared:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_defaultmap:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_default:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_num_teams:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_thread_limit:
+        case OMPC_uses_allocators:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_collapse:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_default:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_defaultmap:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_device:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_dist_schedule:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_nowait:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_num_teams:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_num_threads:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_order:
+          return 50 <= Version && 2147483647 >= Version;
         case OMPC_proc_bind:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_schedule:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_safelen:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_schedule:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_simdlen:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_order:
-          return 50 <= Version && 2147483647 >= Version;
+        case OMPC_thread_limit:
+          return 1 <= Version && 2147483647 >= Version;
         default:
           return false;
       }
       break;
     case OMPD_target_teams_distribute_parallel_for:
       switch (C) {
-        case OMPC_if:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_device:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_map:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_private:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_nowait:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_depend:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_defaultmap:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_firstprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_is_device_ptr:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_has_device_addr:
-          return 51 <= Version && 2147483647 >= Version;
-        case OMPC_default:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_shared:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_reduction:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_num_teams:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_thread_limit:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_lastprivate:
+        case OMPC_allocate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_collapse:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_default:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_defaultmap:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_depend:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_device:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_dist_schedule:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_firstprivate:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_has_device_addr:
+          return 51 <= Version && 2147483647 >= Version;
+        case OMPC_if:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_is_device_ptr:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_lastprivate:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_map:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_nowait:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_num_teams:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_num_threads:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_proc_bind:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_schedule:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_allocate:
+        case OMPC_ompx_attribute:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_order:
           return 50 <= Version && 2147483647 >= Version;
+        case OMPC_private:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_proc_bind:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_reduction:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_schedule:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_shared:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_thread_limit:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_uses_allocators:
           return 50 <= Version && 2147483647 >= Version;
         case OMPC_ompx_dyn_cgroup_mem:
@@ -7657,62 +8269,64 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
       break;
     case OMPD_target_teams_distribute_parallel_for_simd:
       switch (C) {
-        case OMPC_if:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_device:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_map:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_private:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_nowait:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_depend:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_defaultmap:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_firstprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_is_device_ptr:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_has_device_addr:
-          return 51 <= Version && 2147483647 >= Version;
-        case OMPC_default:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_shared:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_reduction:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_num_teams:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_thread_limit:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_lastprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_collapse:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_dist_schedule:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_num_threads:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_proc_bind:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_schedule:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_linear:
-          return 1 <= Version && 2147483647 >= Version;
         case OMPC_aligned:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_safelen:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_simdlen:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_allocate:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_collapse:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_default:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_defaultmap:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_depend:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_device:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_dist_schedule:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_firstprivate:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_has_device_addr:
+          return 51 <= Version && 2147483647 >= Version;
+        case OMPC_if:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_is_device_ptr:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_lastprivate:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_linear:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_map:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_nontemporal:
           return 50 <= Version && 2147483647 >= Version;
+        case OMPC_nowait:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_num_teams:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_num_threads:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_ompx_attribute:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_order:
           return 50 <= Version && 2147483647 >= Version;
+        case OMPC_private:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_proc_bind:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_reduction:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_safelen:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_schedule:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_shared:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_simdlen:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_thread_limit:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_uses_allocators:
           return 50 <= Version && 2147483647 >= Version;
         case OMPC_ompx_dyn_cgroup_mem:
@@ -7731,12 +8345,12 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_firstprivate:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_has_device_addr:
+          return 51 <= Version && 2147483647 >= Version;
         case OMPC_if:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_is_device_ptr:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_has_device_addr:
-          return 51 <= Version && 2147483647 >= Version;
         case OMPC_lastprivate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_linear:
@@ -7745,6 +8359,8 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_nontemporal:
           return 50 <= Version && 2147483647 >= Version;
+        case OMPC_ompx_attribute:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_private:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_reduction:
@@ -7753,39 +8369,39 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_uses_allocators:
           return 50 <= Version && 2147483647 >= Version;
-        case OMPC_device:
+        case OMPC_collapse:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_defaultmap:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_device:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_dist_schedule:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_nowait:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_num_teams:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_thread_limit:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_collapse:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_dist_schedule:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_safelen:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_simdlen:
-          return 1 <= Version && 2147483647 >= Version;
         case OMPC_ompx_dyn_cgroup_mem:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_order:
           return 50 <= Version && 2147483647 >= Version;
+        case OMPC_safelen:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_simdlen:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_thread_limit:
+          return 1 <= Version && 2147483647 >= Version;
         default:
           return false;
       }
       break;
     case OMPD_target_update:
       switch (C) {
-        case OMPC_to:
+        case OMPC_depend:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_from:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_depend:
+        case OMPC_to:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_device:
           return 1 <= Version && 2147483647 >= Version;
@@ -7799,31 +8415,31 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
       break;
     case OMPD_task:
       switch (C) {
-        case OMPC_private:
+        case OMPC_affinity:
+          return 50 <= Version && 2147483647 >= Version;
+        case OMPC_allocate:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_depend:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_detach:
+          return 50 <= Version && 2147483647 >= Version;
         case OMPC_firstprivate:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_in_reduction:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_mergeable:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_private:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_shared:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_untied:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_mergeable:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_depend:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_in_reduction:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_allocate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_detach:
-          return 50 <= Version && 2147483647 >= Version;
-        case OMPC_affinity:
-          return 50 <= Version && 2147483647 >= Version;
         case OMPC_default:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_if:
-          return 1 <= Version && 2147483647 >= Version;
         case OMPC_final:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_if:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_priority:
           return 1 <= Version && 2147483647 >= Version;
@@ -7833,9 +8449,9 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
       break;
     case OMPD_taskgroup:
       switch (C) {
-        case OMPC_task_reduction:
-          return 50 <= Version && 2147483647 >= Version;
         case OMPC_allocate:
+          return 50 <= Version && 2147483647 >= Version;
+        case OMPC_task_reduction:
           return 50 <= Version && 2147483647 >= Version;
         default:
           return false;
@@ -7843,33 +8459,33 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
       break;
     case OMPD_taskloop:
       switch (C) {
-        case OMPC_shared:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_private:
+        case OMPC_allocate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_firstprivate:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_lastprivate:
+        case OMPC_in_reduction:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_untied:
+        case OMPC_lastprivate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_mergeable:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_nogroup:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_private:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_reduction:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_in_reduction:
+        case OMPC_shared:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_allocate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_default:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_if:
+        case OMPC_untied:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_collapse:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_default:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_final:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_if:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_priority:
           return 1 <= Version && 2147483647 >= Version;
@@ -7891,6 +8507,8 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_firstprivate:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_if:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_in_reduction:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_lastprivate:
@@ -7911,20 +8529,18 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_untied:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_if:
-          return 1 <= Version && 2147483647 >= Version;
         case OMPC_collapse:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_final:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_order:
+          return 50 <= Version && 2147483647 >= Version;
+        case OMPC_priority:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_safelen:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_simdlen:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_final:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_priority:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_order:
-          return 50 <= Version && 2147483647 >= Version;
         case OMPC_grainsize:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_num_tasks:
@@ -7948,18 +8564,22 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
       break;
     case OMPD_teams:
       switch (C) {
-        case OMPC_private:
+        case OMPC_allocate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_firstprivate:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_shared:
+        case OMPC_ompx_attribute:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_private:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_reduction:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_allocate:
+        case OMPC_shared:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_default:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_if:
+          return 52 <= Version && 2147483647 >= Version;
         case OMPC_num_teams:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_thread_limit:
@@ -7970,208 +8590,216 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
       break;
     case OMPD_teams_distribute:
       switch (C) {
-        case OMPC_default:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_private:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_firstprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_shared:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_reduction:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_num_teams:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_thread_limit:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_lastprivate:
+        case OMPC_allocate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_collapse:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_default:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_dist_schedule:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_allocate:
+        case OMPC_firstprivate:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_lastprivate:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_num_teams:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_ompx_attribute:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_private:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_reduction:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_shared:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_thread_limit:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_if:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_order:
+          return 50 <= Version && 2147483647 >= Version;
         default:
           return false;
       }
       break;
     case OMPD_teams_distribute_parallel_do:
       switch (C) {
-        case OMPC_private:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_firstprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_lastprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_shared:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_reduction:
-          return 1 <= Version && 2147483647 >= Version;
         case OMPC_allocate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_copyin:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_linear:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_num_teams:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_thread_limit:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_default:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_collapse:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_dist_schedule:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_ordered:
+        case OMPC_firstprivate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_if:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_lastprivate:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_linear:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_private:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_reduction:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_shared:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_collapse:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_default:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_dist_schedule:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_num_teams:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_num_threads:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_order:
+          return 50 <= Version && 2147483647 >= Version;
         case OMPC_proc_bind:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_schedule:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_order:
-          return 50 <= Version && 2147483647 >= Version;
+        case OMPC_thread_limit:
+          return 1 <= Version && 2147483647 >= Version;
         default:
           return false;
       }
       break;
     case OMPD_teams_distribute_parallel_do_simd:
       switch (C) {
-        case OMPC_private:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_firstprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_lastprivate:
+        case OMPC_aligned:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_allocate:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_shared:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_reduction:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_linear:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_aligned:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_nontemporal:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_default:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_num_teams:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_thread_limit:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_collapse:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_dist_schedule:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_num_threads:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_proc_bind:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_schedule:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_safelen:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_simdlen:
+        case OMPC_firstprivate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_if:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_lastprivate:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_linear:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_nontemporal:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_private:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_reduction:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_shared:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_collapse:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_default:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_dist_schedule:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_num_teams:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_num_threads:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_order:
           return 50 <= Version && 2147483647 >= Version;
+        case OMPC_proc_bind:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_safelen:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_schedule:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_simdlen:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_thread_limit:
+          return 1 <= Version && 2147483647 >= Version;
         default:
           return false;
       }
       break;
     case OMPD_teams_distribute_parallel_for:
       switch (C) {
-        case OMPC_firstprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_lastprivate:
+        case OMPC_allocate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_collapse:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_dist_schedule:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_if:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_num_threads:
+        case OMPC_copyin:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_default:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_proc_bind:
+        case OMPC_dist_schedule:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_firstprivate:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_if:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_lastprivate:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_num_teams:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_num_threads:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_ompx_attribute:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_order:
+          return 50 <= Version && 2147483647 >= Version;
         case OMPC_private:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_shared:
+        case OMPC_proc_bind:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_reduction:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_schedule:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_num_teams:
+        case OMPC_shared:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_thread_limit:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_copyin:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_allocate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_order:
-          return 50 <= Version && 2147483647 >= Version;
         default:
           return false;
       }
       break;
     case OMPD_teams_distribute_parallel_for_simd:
       switch (C) {
-        case OMPC_firstprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_lastprivate:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_collapse:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_dist_schedule:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_if:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_num_threads:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_default:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_proc_bind:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_private:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_shared:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_reduction:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_schedule:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_linear:
-          return 1 <= Version && 2147483647 >= Version;
         case OMPC_aligned:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_safelen:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_simdlen:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_num_teams:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_thread_limit:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_allocate:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_collapse:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_default:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_dist_schedule:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_firstprivate:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_if:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_lastprivate:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_linear:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_nontemporal:
           return 50 <= Version && 2147483647 >= Version;
+        case OMPC_num_teams:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_num_threads:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_ompx_attribute:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_order:
           return 50 <= Version && 2147483647 >= Version;
+        case OMPC_private:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_proc_bind:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_reduction:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_safelen:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_schedule:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_shared:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_simdlen:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_thread_limit:
+          return 1 <= Version && 2147483647 >= Version;
         default:
           return false;
       }
@@ -8184,12 +8812,16 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_firstprivate:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_if:
+          return 50 <= Version && 2147483647 >= Version;
         case OMPC_lastprivate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_linear:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_nontemporal:
           return 50 <= Version && 2147483647 >= Version;
+        case OMPC_ompx_attribute:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_private:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_reduction:
@@ -8202,18 +8834,16 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_dist_schedule:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_if:
-          return 50 <= Version && 2147483647 >= Version;
         case OMPC_num_teams:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_order:
+          return 50 <= Version && 2147483647 >= Version;
         case OMPC_safelen:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_simdlen:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_thread_limit:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_order:
-          return 50 <= Version && 2147483647 >= Version;
         default:
           return false;
       }
@@ -8243,23 +8873,28 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
       }
       break;
     case OMPD_workshare:
-      return false;
+      switch (C) {
+        case OMPC_nowait:
+          return 1 <= Version && 2147483647 >= Version;
+        default:
+          return false;
+      }
       break;
     case OMPD_dispatch:
       switch (C) {
-        case OMPC_device:
+        case OMPC_depend:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_is_device_ptr:
+        case OMPC_device:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_has_device_addr:
           return 51 <= Version && 2147483647 >= Version;
-        case OMPC_nowait:
+        case OMPC_is_device_ptr:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_depend:
+        case OMPC_nocontext:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_novariants:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_nocontext:
+        case OMPC_nowait:
           return 1 <= Version && 2147483647 >= Version;
         default:
           return false;
@@ -8267,11 +8902,11 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
       break;
     case OMPD_interop:
       switch (C) {
-        case OMPC_device:
-          return 1 <= Version && 2147483647 >= Version;
         case OMPC_depend:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_destroy:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_device:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_init:
           return 1 <= Version && 2147483647 >= Version;
@@ -8319,6 +8954,8 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_lastprivate:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_ompx_attribute:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_private:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_reduction:
@@ -8338,6 +8975,54 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
         case OMPC_order:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_proc_bind:
+          return 1 <= Version && 2147483647 >= Version;
+        default:
+          return false;
+      }
+      break;
+    case OMPD_target_loop:
+      switch (C) {
+        case OMPC_allocate:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_depend:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_firstprivate:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_is_device_ptr:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_has_device_addr:
+          return 51 <= Version && 2147483647 >= Version;
+        case OMPC_lastprivate:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_map:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_private:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_reduction:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_uses_allocators:
+          return 50 <= Version && 2147483647 >= Version;
+        case OMPC_ompx_attribute:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_in_reduction:
+          return 50 <= Version && 2147483647 >= Version;
+        case OMPC_bind:
+          return 50 <= Version && 2147483647 >= Version;
+        case OMPC_collapse:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_order:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_thread_limit:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_ompx_dyn_cgroup_mem:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_if:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_device:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_defaultmap:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_nowait:
           return 1 <= Version && 2147483647 >= Version;
         default:
           return false;
@@ -8347,21 +9032,23 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
       switch (C) {
         case OMPC_allocate:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_copyin:
-          return 1 <= Version && 2147483647 >= Version;
         case OMPC_depend:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_device:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_firstprivate:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_is_device_ptr:
-          return 1 <= Version && 2147483647 >= Version;
         case OMPC_has_device_addr:
           return 51 <= Version && 2147483647 >= Version;
+        case OMPC_if:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_is_device_ptr:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_lastprivate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_map:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_ompx_attribute:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_private:
           return 1 <= Version && 2147483647 >= Version;
@@ -8379,18 +9066,18 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_defaultmap:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_if:
-          return 1 <= Version && 2147483647 >= Version;
         case OMPC_nowait:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_num_threads:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_ompx_dyn_cgroup_mem:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_order:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_proc_bind:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_ompx_dyn_cgroup_mem:
-          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_thread_limit:
+          return 51 <= Version && 2147483647 >= Version;
         default:
           return false;
       }
@@ -8399,21 +9086,25 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
       switch (C) {
         case OMPC_allocate:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_depend:
-          return 1 <= Version && 2147483647 >= Version;
         case OMPC_defaultmap:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_depend:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_device:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_firstprivate:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_is_device_ptr:
-          return 1 <= Version && 2147483647 >= Version;
         case OMPC_has_device_addr:
           return 51 <= Version && 2147483647 >= Version;
+        case OMPC_if:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_is_device_ptr:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_lastprivate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_map:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_ompx_attribute:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_private:
           return 1 <= Version && 2147483647 >= Version;
@@ -8429,17 +9120,15 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_default:
           return 1 <= Version && 2147483647 >= Version;
-        case OMPC_if:
-          return 1 <= Version && 2147483647 >= Version;
         case OMPC_nowait:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_num_teams:
           return 1 <= Version && 2147483647 >= Version;
+        case OMPC_ompx_dyn_cgroup_mem:
+          return 1 <= Version && 2147483647 >= Version;
         case OMPC_order:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_thread_limit:
-          return 1 <= Version && 2147483647 >= Version;
-        case OMPC_ompx_dyn_cgroup_mem:
           return 1 <= Version && 2147483647 >= Version;
         default:
           return false;
@@ -8452,6 +9141,8 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
         case OMPC_firstprivate:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_lastprivate:
+          return 1 <= Version && 2147483647 >= Version;
+        case OMPC_ompx_attribute:
           return 1 <= Version && 2147483647 >= Version;
         case OMPC_private:
           return 1 <= Version && 2147483647 >= Version;
@@ -8478,6 +9169,598 @@ bool llvm::omp::isAllowedClauseForDirective(Directive D, Clause C, unsigned Vers
   }
   llvm_unreachable("Invalid OpenMP Directive kind");
 }
+
+llvm::omp::Association llvm::omp::getDirectiveAssociation(llvm::omp::Directive Dir) {
+  switch (Dir) {
+  case llvm::omp::Directive::OMPD_allocate:
+    return llvm::omp::Association::None;
+  case llvm::omp::Directive::OMPD_allocators:
+    return llvm::omp::Association::Block;
+  case llvm::omp::Directive::OMPD_assume:
+    return llvm::omp::Association::Block;
+  case llvm::omp::Directive::OMPD_assumes:
+    return llvm::omp::Association::None;
+  case llvm::omp::Directive::OMPD_atomic:
+    return llvm::omp::Association::Block;
+  case llvm::omp::Directive::OMPD_barrier:
+    return llvm::omp::Association::None;
+  case llvm::omp::Directive::OMPD_begin_assumes:
+    return llvm::omp::Association::Delimited;
+  case llvm::omp::Directive::OMPD_begin_declare_target:
+    return llvm::omp::Association::Delimited;
+  case llvm::omp::Directive::OMPD_begin_declare_variant:
+    return llvm::omp::Association::Delimited;
+  case llvm::omp::Directive::OMPD_cancel:
+    return llvm::omp::Association::None;
+  case llvm::omp::Directive::OMPD_cancellation_point:
+    return llvm::omp::Association::None;
+  case llvm::omp::Directive::OMPD_critical:
+    return llvm::omp::Association::Block;
+  case llvm::omp::Directive::OMPD_declare_mapper:
+    return llvm::omp::Association::None;
+  case llvm::omp::Directive::OMPD_declare_reduction:
+    return llvm::omp::Association::None;
+  case llvm::omp::Directive::OMPD_declare_simd:
+    return llvm::omp::Association::Declaration;
+  case llvm::omp::Directive::OMPD_declare_target:
+    return llvm::omp::Association::None;
+  case llvm::omp::Directive::OMPD_declare_variant:
+    return llvm::omp::Association::Declaration;
+  case llvm::omp::Directive::OMPD_depobj:
+    return llvm::omp::Association::None;
+  case llvm::omp::Directive::OMPD_distribute:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_distribute_parallel_do:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_distribute_parallel_do_simd:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_distribute_parallel_for:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_distribute_parallel_for_simd:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_distribute_simd:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_do:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_do_simd:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_end_assumes:
+    return llvm::omp::Association::Delimited;
+  case llvm::omp::Directive::OMPD_end_declare_target:
+    return llvm::omp::Association::Delimited;
+  case llvm::omp::Directive::OMPD_end_declare_variant:
+    return llvm::omp::Association::Delimited;
+  case llvm::omp::Directive::OMPD_end_do:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_end_do_simd:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_end_scope:
+    return llvm::omp::Association::Block;
+  case llvm::omp::Directive::OMPD_end_sections:
+    return llvm::omp::Association::Block;
+  case llvm::omp::Directive::OMPD_end_single:
+    return llvm::omp::Association::Block;
+  case llvm::omp::Directive::OMPD_end_workshare:
+    return llvm::omp::Association::Block;
+  case llvm::omp::Directive::OMPD_error:
+    return llvm::omp::Association::None;
+  case llvm::omp::Directive::OMPD_flush:
+    return llvm::omp::Association::None;
+  case llvm::omp::Directive::OMPD_for:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_for_simd:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_interchange:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_masked_taskloop:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_masked_taskloop_simd:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_master:
+    return llvm::omp::Association::Block;
+  case llvm::omp::Directive::OMPD_master_taskloop:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_master_taskloop_simd:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_metadirective:
+    return llvm::omp::Association::None;
+  case llvm::omp::Directive::OMPD_nothing:
+    return llvm::omp::Association::None;
+  case llvm::omp::Directive::OMPD_ordered:
+    return llvm::omp::Association::None;
+  case llvm::omp::Directive::OMPD_parallel:
+    return llvm::omp::Association::Block;
+  case llvm::omp::Directive::OMPD_parallel_do:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_parallel_do_simd:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_parallel_for:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_parallel_for_simd:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_parallel_masked:
+    return llvm::omp::Association::Block;
+  case llvm::omp::Directive::OMPD_parallel_masked_taskloop:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_parallel_masked_taskloop_simd:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_parallel_master:
+    return llvm::omp::Association::Block;
+  case llvm::omp::Directive::OMPD_parallel_master_taskloop:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_parallel_master_taskloop_simd:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_parallel_sections:
+    return llvm::omp::Association::Block;
+  case llvm::omp::Directive::OMPD_parallel_workshare:
+    return llvm::omp::Association::Block;
+  case llvm::omp::Directive::OMPD_requires:
+    return llvm::omp::Association::None;
+  case llvm::omp::Directive::OMPD_reverse:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_scan:
+    return llvm::omp::Association::Separating;
+  case llvm::omp::Directive::OMPD_scope:
+    return llvm::omp::Association::Block;
+  case llvm::omp::Directive::OMPD_section:
+    return llvm::omp::Association::Separating;
+  case llvm::omp::Directive::OMPD_sections:
+    return llvm::omp::Association::Block;
+  case llvm::omp::Directive::OMPD_simd:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_single:
+    return llvm::omp::Association::Block;
+  case llvm::omp::Directive::OMPD_target:
+    return llvm::omp::Association::Block;
+  case llvm::omp::Directive::OMPD_target_data:
+    return llvm::omp::Association::Block;
+  case llvm::omp::Directive::OMPD_target_enter_data:
+    return llvm::omp::Association::None;
+  case llvm::omp::Directive::OMPD_target_exit_data:
+    return llvm::omp::Association::None;
+  case llvm::omp::Directive::OMPD_target_parallel:
+    return llvm::omp::Association::Block;
+  case llvm::omp::Directive::OMPD_target_parallel_do:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_target_parallel_do_simd:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_target_parallel_for:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_target_parallel_for_simd:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_target_simd:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_target_teams:
+    return llvm::omp::Association::Block;
+  case llvm::omp::Directive::OMPD_target_teams_distribute:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_target_teams_distribute_parallel_do:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_target_teams_distribute_parallel_do_simd:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_target_teams_distribute_parallel_for:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_target_teams_distribute_parallel_for_simd:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_target_teams_distribute_simd:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_target_update:
+    return llvm::omp::Association::None;
+  case llvm::omp::Directive::OMPD_task:
+    return llvm::omp::Association::Block;
+  case llvm::omp::Directive::OMPD_taskgroup:
+    return llvm::omp::Association::Block;
+  case llvm::omp::Directive::OMPD_taskloop:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_taskloop_simd:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_taskwait:
+    return llvm::omp::Association::None;
+  case llvm::omp::Directive::OMPD_taskyield:
+    return llvm::omp::Association::None;
+  case llvm::omp::Directive::OMPD_teams:
+    return llvm::omp::Association::Block;
+  case llvm::omp::Directive::OMPD_teams_distribute:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_teams_distribute_parallel_do:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_teams_distribute_parallel_do_simd:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_teams_distribute_parallel_for:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_teams_distribute_parallel_for_simd:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_teams_distribute_simd:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_threadprivate:
+    return llvm::omp::Association::None;
+  case llvm::omp::Directive::OMPD_tile:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_unknown:
+    return llvm::omp::Association::None;
+  case llvm::omp::Directive::OMPD_unroll:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_workshare:
+    return llvm::omp::Association::Block;
+  case llvm::omp::Directive::OMPD_dispatch:
+    return llvm::omp::Association::Block;
+  case llvm::omp::Directive::OMPD_interop:
+    return llvm::omp::Association::None;
+  case llvm::omp::Directive::OMPD_loop:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_masked:
+    return llvm::omp::Association::Block;
+  case llvm::omp::Directive::OMPD_parallel_loop:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_target_loop:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_target_parallel_loop:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_target_teams_loop:
+    return llvm::omp::Association::Loop;
+  case llvm::omp::Directive::OMPD_teams_loop:
+    return llvm::omp::Association::Loop;
+  } // switch (Dir)
+  llvm_unreachable("Unexpected directive");
+}
+
+llvm::omp::Category llvm::omp::getDirectiveCategory(llvm::omp::Directive Dir) {
+  switch (Dir) {
+  case llvm::omp::OMPD_allocate:
+    return llvm::omp::Category::Declarative;
+  case llvm::omp::OMPD_allocators:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_assume:
+    return llvm::omp::Category::Informational;
+  case llvm::omp::OMPD_assumes:
+    return llvm::omp::Category::Informational;
+  case llvm::omp::OMPD_atomic:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_barrier:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_begin_assumes:
+    return llvm::omp::Category::Informational;
+  case llvm::omp::OMPD_begin_declare_target:
+    return llvm::omp::Category::Declarative;
+  case llvm::omp::OMPD_begin_declare_variant:
+    return llvm::omp::Category::Declarative;
+  case llvm::omp::OMPD_cancel:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_cancellation_point:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_critical:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_declare_mapper:
+    return llvm::omp::Category::Declarative;
+  case llvm::omp::OMPD_declare_reduction:
+    return llvm::omp::Category::Declarative;
+  case llvm::omp::OMPD_declare_simd:
+    return llvm::omp::Category::Declarative;
+  case llvm::omp::OMPD_declare_target:
+    return llvm::omp::Category::Declarative;
+  case llvm::omp::OMPD_declare_variant:
+    return llvm::omp::Category::Declarative;
+  case llvm::omp::OMPD_depobj:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_distribute:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_distribute_parallel_do:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_distribute_parallel_do_simd:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_distribute_parallel_for:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_distribute_parallel_for_simd:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_distribute_simd:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_do:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_do_simd:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_end_assumes:
+    return llvm::omp::Category::Informational;
+  case llvm::omp::OMPD_end_declare_target:
+    return llvm::omp::Category::Declarative;
+  case llvm::omp::OMPD_end_declare_variant:
+    return llvm::omp::Category::Declarative;
+  case llvm::omp::OMPD_end_do:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_end_do_simd:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_end_scope:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_end_sections:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_end_single:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_end_workshare:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_error:
+    return llvm::omp::Category::Utility;
+  case llvm::omp::OMPD_flush:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_for:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_for_simd:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_interchange:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_masked_taskloop:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_masked_taskloop_simd:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_master:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_master_taskloop:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_master_taskloop_simd:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_metadirective:
+    return llvm::omp::Category::Meta;
+  case llvm::omp::OMPD_nothing:
+    return llvm::omp::Category::Utility;
+  case llvm::omp::OMPD_ordered:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_parallel:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_parallel_do:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_parallel_do_simd:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_parallel_for:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_parallel_for_simd:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_parallel_masked:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_parallel_masked_taskloop:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_parallel_masked_taskloop_simd:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_parallel_master:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_parallel_master_taskloop:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_parallel_master_taskloop_simd:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_parallel_sections:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_parallel_workshare:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_requires:
+    return llvm::omp::Category::Informational;
+  case llvm::omp::OMPD_reverse:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_scan:
+    return llvm::omp::Category::Subsidiary;
+  case llvm::omp::OMPD_scope:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_section:
+    return llvm::omp::Category::Subsidiary;
+  case llvm::omp::OMPD_sections:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_simd:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_single:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_target:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_target_data:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_target_enter_data:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_target_exit_data:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_target_parallel:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_target_parallel_do:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_target_parallel_do_simd:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_target_parallel_for:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_target_parallel_for_simd:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_target_simd:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_target_teams:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_target_teams_distribute:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_target_teams_distribute_parallel_do:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_target_teams_distribute_parallel_do_simd:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_target_teams_distribute_parallel_for:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_target_teams_distribute_parallel_for_simd:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_target_teams_distribute_simd:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_target_update:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_task:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_taskgroup:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_taskloop:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_taskloop_simd:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_taskwait:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_taskyield:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_teams:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_teams_distribute:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_teams_distribute_parallel_do:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_teams_distribute_parallel_do_simd:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_teams_distribute_parallel_for:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_teams_distribute_parallel_for_simd:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_teams_distribute_simd:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_threadprivate:
+    return llvm::omp::Category::Declarative;
+  case llvm::omp::OMPD_tile:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_unknown:
+    return llvm::omp::Category::Utility;
+  case llvm::omp::OMPD_unroll:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_workshare:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_dispatch:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_interop:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_loop:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_masked:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_parallel_loop:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_target_loop:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_target_parallel_loop:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_target_teams_loop:
+    return llvm::omp::Category::Executable;
+  case llvm::omp::OMPD_teams_loop:
+    return llvm::omp::Category::Executable;
+  } // switch (Dir)
+  llvm_unreachable("Unexpected directive");
+}
+
+static_assert(sizeof(llvm::omp::Directive) == sizeof(int));
+[[maybe_unused]] static const llvm::omp::Directive LeafConstructTable[][8] = {
+    {llvm::omp::OMPD_allocate, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_allocators, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_assume, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_assumes, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_atomic, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_barrier, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_begin_assumes, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_begin_declare_target, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_begin_declare_variant, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_cancel, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_cancellation_point, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_critical, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_declare_mapper, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_declare_reduction, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_declare_simd, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_declare_target, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_declare_variant, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_depobj, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_distribute, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_do, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_error, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_flush, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_for, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_interchange, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_master, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_metadirective, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_nothing, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_ordered, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_parallel, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_requires, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_reverse, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_scan, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_scope, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_section, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_sections, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_simd, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_single, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_target, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_target_data, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_target_enter_data, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_target_exit_data, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_target_update, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_task, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_taskgroup, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_taskloop, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_taskwait, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_taskyield, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_teams, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_threadprivate, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_tile, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_unknown, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_unroll, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_workshare, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_dispatch, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_interop, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_loop, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_masked, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_distribute_parallel_do, static_cast<llvm::omp::Directive>(3), llvm::omp::OMPD_distribute, llvm::omp::OMPD_parallel, llvm::omp::OMPD_do, static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_distribute_parallel_do_simd, static_cast<llvm::omp::Directive>(4), llvm::omp::OMPD_distribute, llvm::omp::OMPD_parallel, llvm::omp::OMPD_do, llvm::omp::OMPD_simd, static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_distribute_parallel_for, static_cast<llvm::omp::Directive>(3), llvm::omp::OMPD_distribute, llvm::omp::OMPD_parallel, llvm::omp::OMPD_for, static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_distribute_parallel_for_simd, static_cast<llvm::omp::Directive>(4), llvm::omp::OMPD_distribute, llvm::omp::OMPD_parallel, llvm::omp::OMPD_for, llvm::omp::OMPD_simd, static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_distribute_simd, static_cast<llvm::omp::Directive>(2), llvm::omp::OMPD_distribute, llvm::omp::OMPD_simd, static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_do_simd, static_cast<llvm::omp::Directive>(2), llvm::omp::OMPD_do, llvm::omp::OMPD_simd, static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_for_simd, static_cast<llvm::omp::Directive>(2), llvm::omp::OMPD_for, llvm::omp::OMPD_simd, static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_master_taskloop, static_cast<llvm::omp::Directive>(2), llvm::omp::OMPD_master, llvm::omp::OMPD_taskloop, static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_master_taskloop_simd, static_cast<llvm::omp::Directive>(3), llvm::omp::OMPD_master, llvm::omp::OMPD_taskloop, llvm::omp::OMPD_simd, static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_parallel_do, static_cast<llvm::omp::Directive>(2), llvm::omp::OMPD_parallel, llvm::omp::OMPD_do, static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_parallel_do_simd, static_cast<llvm::omp::Directive>(3), llvm::omp::OMPD_parallel, llvm::omp::OMPD_do, llvm::omp::OMPD_simd, static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_parallel_for, static_cast<llvm::omp::Directive>(2), llvm::omp::OMPD_parallel, llvm::omp::OMPD_for, static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_parallel_for_simd, static_cast<llvm::omp::Directive>(3), llvm::omp::OMPD_parallel, llvm::omp::OMPD_for, llvm::omp::OMPD_simd, static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_parallel_master, static_cast<llvm::omp::Directive>(2), llvm::omp::OMPD_parallel, llvm::omp::OMPD_master, static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_parallel_master_taskloop, static_cast<llvm::omp::Directive>(3), llvm::omp::OMPD_parallel, llvm::omp::OMPD_master, llvm::omp::OMPD_taskloop, static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_parallel_master_taskloop_simd, static_cast<llvm::omp::Directive>(4), llvm::omp::OMPD_parallel, llvm::omp::OMPD_master, llvm::omp::OMPD_taskloop, llvm::omp::OMPD_simd, static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_parallel_sections, static_cast<llvm::omp::Directive>(2), llvm::omp::OMPD_parallel, llvm::omp::OMPD_sections, static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_parallel_workshare, static_cast<llvm::omp::Directive>(2), llvm::omp::OMPD_parallel, llvm::omp::OMPD_workshare, static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_parallel_loop, static_cast<llvm::omp::Directive>(2), llvm::omp::OMPD_parallel, llvm::omp::OMPD_loop, static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_parallel_masked, static_cast<llvm::omp::Directive>(2), llvm::omp::OMPD_parallel, llvm::omp::OMPD_masked, static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_parallel_masked_taskloop, static_cast<llvm::omp::Directive>(3), llvm::omp::OMPD_parallel, llvm::omp::OMPD_masked, llvm::omp::OMPD_taskloop, static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_parallel_masked_taskloop_simd, static_cast<llvm::omp::Directive>(4), llvm::omp::OMPD_parallel, llvm::omp::OMPD_masked, llvm::omp::OMPD_taskloop, llvm::omp::OMPD_simd, static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_target_parallel, static_cast<llvm::omp::Directive>(2), llvm::omp::OMPD_target, llvm::omp::OMPD_parallel, static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_target_parallel_do, static_cast<llvm::omp::Directive>(3), llvm::omp::OMPD_target, llvm::omp::OMPD_parallel, llvm::omp::OMPD_do, static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_target_parallel_do_simd, static_cast<llvm::omp::Directive>(4), llvm::omp::OMPD_target, llvm::omp::OMPD_parallel, llvm::omp::OMPD_do, llvm::omp::OMPD_simd, static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_target_parallel_for, static_cast<llvm::omp::Directive>(3), llvm::omp::OMPD_target, llvm::omp::OMPD_parallel, llvm::omp::OMPD_for, static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_target_parallel_for_simd, static_cast<llvm::omp::Directive>(4), llvm::omp::OMPD_target, llvm::omp::OMPD_parallel, llvm::omp::OMPD_for, llvm::omp::OMPD_simd, static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_target_parallel_loop, static_cast<llvm::omp::Directive>(3), llvm::omp::OMPD_target, llvm::omp::OMPD_parallel, llvm::omp::OMPD_loop, static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_target_simd, static_cast<llvm::omp::Directive>(2), llvm::omp::OMPD_target, llvm::omp::OMPD_simd, static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_target_teams, static_cast<llvm::omp::Directive>(2), llvm::omp::OMPD_target, llvm::omp::OMPD_teams, static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_target_teams_distribute, static_cast<llvm::omp::Directive>(3), llvm::omp::OMPD_target, llvm::omp::OMPD_teams, llvm::omp::OMPD_distribute, static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_target_teams_distribute_parallel_do, static_cast<llvm::omp::Directive>(5), llvm::omp::OMPD_target, llvm::omp::OMPD_teams, llvm::omp::OMPD_distribute, llvm::omp::OMPD_parallel, llvm::omp::OMPD_do, static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_target_teams_distribute_parallel_do_simd, static_cast<llvm::omp::Directive>(6), llvm::omp::OMPD_target, llvm::omp::OMPD_teams, llvm::omp::OMPD_distribute, llvm::omp::OMPD_parallel, llvm::omp::OMPD_do, llvm::omp::OMPD_simd,},
+    {llvm::omp::OMPD_target_teams_distribute_parallel_for, static_cast<llvm::omp::Directive>(5), llvm::omp::OMPD_target, llvm::omp::OMPD_teams, llvm::omp::OMPD_distribute, llvm::omp::OMPD_parallel, llvm::omp::OMPD_for, static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_target_teams_distribute_parallel_for_simd, static_cast<llvm::omp::Directive>(6), llvm::omp::OMPD_target, llvm::omp::OMPD_teams, llvm::omp::OMPD_distribute, llvm::omp::OMPD_parallel, llvm::omp::OMPD_for, llvm::omp::OMPD_simd,},
+    {llvm::omp::OMPD_target_teams_distribute_simd, static_cast<llvm::omp::Directive>(4), llvm::omp::OMPD_target, llvm::omp::OMPD_teams, llvm::omp::OMPD_distribute, llvm::omp::OMPD_simd, static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_target_teams_loop, static_cast<llvm::omp::Directive>(3), llvm::omp::OMPD_target, llvm::omp::OMPD_teams, llvm::omp::OMPD_loop, static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_target_loop, static_cast<llvm::omp::Directive>(2), llvm::omp::OMPD_target, llvm::omp::OMPD_loop, static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_taskloop_simd, static_cast<llvm::omp::Directive>(2), llvm::omp::OMPD_taskloop, llvm::omp::OMPD_simd, static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_teams_distribute, static_cast<llvm::omp::Directive>(2), llvm::omp::OMPD_teams, llvm::omp::OMPD_distribute, static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_teams_distribute_parallel_do, static_cast<llvm::omp::Directive>(4), llvm::omp::OMPD_teams, llvm::omp::OMPD_distribute, llvm::omp::OMPD_parallel, llvm::omp::OMPD_do, static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_teams_distribute_parallel_do_simd, static_cast<llvm::omp::Directive>(5), llvm::omp::OMPD_teams, llvm::omp::OMPD_distribute, llvm::omp::OMPD_parallel, llvm::omp::OMPD_do, llvm::omp::OMPD_simd, static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_teams_distribute_parallel_for, static_cast<llvm::omp::Directive>(4), llvm::omp::OMPD_teams, llvm::omp::OMPD_distribute, llvm::omp::OMPD_parallel, llvm::omp::OMPD_for, static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_teams_distribute_parallel_for_simd, static_cast<llvm::omp::Directive>(5), llvm::omp::OMPD_teams, llvm::omp::OMPD_distribute, llvm::omp::OMPD_parallel, llvm::omp::OMPD_for, llvm::omp::OMPD_simd, static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_teams_distribute_simd, static_cast<llvm::omp::Directive>(3), llvm::omp::OMPD_teams, llvm::omp::OMPD_distribute, llvm::omp::OMPD_simd, static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_teams_loop, static_cast<llvm::omp::Directive>(2), llvm::omp::OMPD_teams, llvm::omp::OMPD_loop, static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_masked_taskloop, static_cast<llvm::omp::Directive>(2), llvm::omp::OMPD_masked, llvm::omp::OMPD_taskloop, static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_masked_taskloop_simd, static_cast<llvm::omp::Directive>(3), llvm::omp::OMPD_masked, llvm::omp::OMPD_taskloop, llvm::omp::OMPD_simd, static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_end_assumes, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_end_declare_target, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_end_declare_variant, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_end_do, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_end_scope, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_end_sections, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_end_single, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_end_workshare, static_cast<llvm::omp::Directive>(0), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+    {llvm::omp::OMPD_end_do_simd, static_cast<llvm::omp::Directive>(2), llvm::omp::OMPD_do, llvm::omp::OMPD_simd, static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1), static_cast<llvm::omp::Directive>(-1),},
+};
+
+[[maybe_unused]] static auto LeafConstructTableEndDirective = LeafConstructTable + 105;
+
+[[maybe_unused]] static const int LeafConstructTableOrdering[] = {
+    0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 57, 58, 59, 60, 61, 19, 62, 105, 106, 107, 108, 113, 109, 110, 111, 112, 20, 21, 22, 63, 23, 103, 104, 24, 64, 65, 25, 26, 27, 28, 66, 67, 68, 69, 76, 77, 78, 70, 71, 72, 73, 74, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 79, 80, 81, 82, 83, 85, 86, 87, 88, 89, 90, 91, 92, 41, 42, 43, 44, 95, 45, 46, 47, 96, 97, 98, 99, 100, 101, 48, 49, 50, 51, 52, 53, 54, 55, 56, 75, 94, 84, 93, 102,
+};
 
 #endif // GEN_DIRECTIVES_IMPL
 

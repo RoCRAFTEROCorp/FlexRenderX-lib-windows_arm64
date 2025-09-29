@@ -3,6 +3,7 @@
 |* Helper classes for BasicReaders                                            *|
 |*                                                                            *|
 |* Automatically generated file, do not edit!                                 *|
+|* From: PropertiesBase.td                                                    *|
 |*                                                                            *|
 \*===----------------------------------------------------------------------===*/
 
@@ -37,10 +38,17 @@ struct ReadDispatcher<APValue::ValueKind> {
   }
 };
 template <>
-struct ReadDispatcher<ArrayType::ArraySizeModifier> {
+struct ReadDispatcher<ArraySizeModifier> {
   template <class BasicReader, class... Args>
-  static ArrayType::ArraySizeModifier read(BasicReader &R, Args &&... args) {
+  static ArraySizeModifier read(BasicReader &R, Args &&... args) {
     return R.readArraySizeModifier(std::forward<Args>(args)...);
+  }
+};
+template <>
+struct ReadDispatcher<const Attr *> {
+  template <class BasicReader, class... Args>
+  static const Attr * read(BasicReader &R, Args &&... args) {
+    return R.readAttr(std::forward<Args>(args)...);
   }
 };
 template <>
@@ -121,6 +129,13 @@ struct ReadDispatcher<DeclarationName::NameKind> {
   }
 };
 template <>
+struct ReadDispatcher<EffectConditionExpr> {
+  template <class BasicReader, class... Args>
+  static EffectConditionExpr read(BasicReader &R, Args &&... args) {
+    return R.readEffectConditionExpr(std::forward<Args>(args)...);
+  }
+};
+template <>
 struct ReadDispatcher<ElaboratedTypeKeyword> {
   template <class BasicReader, class... Args>
   static ElaboratedTypeKeyword read(BasicReader &R, Args &&... args) {
@@ -160,6 +175,13 @@ struct ReadDispatcher<FunctionDecl*> {
   template <class BasicReader, class... Args>
   static FunctionDecl* read(BasicReader &R, Args &&... args) {
     return R.readFunctionDeclRef(std::forward<Args>(args)...);
+  }
+};
+template <>
+struct ReadDispatcher<FunctionEffect> {
+  template <class BasicReader, class... Args>
+  static FunctionEffect read(BasicReader &R, Args &&... args) {
+    return R.readFunctionEffect(std::forward<Args>(args)...);
   }
 };
 template <>
@@ -282,6 +304,13 @@ struct ReadDispatcher<Stmt*> {
   }
 };
 template <>
+struct ReadDispatcher<SubstTemplateTypeParmTypeFlag> {
+  template <class BasicReader, class... Args>
+  static SubstTemplateTypeParmTypeFlag read(BasicReader &R, Args &&... args) {
+    return R.readSubstTemplateTypeParmTypeFlag(std::forward<Args>(args)...);
+  }
+};
+template <>
 struct ReadDispatcher<TagDecl*> {
   template <class BasicReader, class... Args>
   static TagDecl* read(BasicReader &R, Args &&... args) {
@@ -338,6 +367,13 @@ struct ReadDispatcher<TemplateTypeParmDecl*> {
   }
 };
 template <>
+struct ReadDispatcher<TypeCoupledDeclRefInfo> {
+  template <class BasicReader, class... Args>
+  static TypeCoupledDeclRefInfo read(BasicReader &R, Args &&... args) {
+    return R.readTypeCoupledDeclRefInfo(std::forward<Args>(args)...);
+  }
+};
+template <>
 struct ReadDispatcher<TypeOfKind> {
   template <class BasicReader, class... Args>
   static TypeOfKind read(BasicReader &R, Args &&... args) {
@@ -380,9 +416,9 @@ struct ReadDispatcher<ValueDecl*> {
   }
 };
 template <>
-struct ReadDispatcher<VectorType::VectorKind> {
+struct ReadDispatcher<VectorKind> {
   template <class BasicReader, class... Args>
-  static VectorType::VectorKind read(BasicReader &R, Args &&... args) {
+  static VectorKind read(BasicReader &R, Args &&... args) {
     return R.readVectorKind(std::forward<Args>(args)...);
   }
 };
@@ -758,8 +794,8 @@ public:
   APValue::ValueKind readAPValueKind() {
     return asImpl().template readEnum<APValue::ValueKind>();
   }
-  ArrayType::ArraySizeModifier readArraySizeModifier() {
-    return asImpl().template readEnum<ArrayType::ArraySizeModifier>();
+  ArraySizeModifier readArraySizeModifier() {
+    return asImpl().template readEnum<ArraySizeModifier>();
   }
   attr::Kind readAttrKind() {
     return asImpl().template readEnum<attr::Kind>();
@@ -902,6 +938,9 @@ public:
   RefQualifierKind readRefQualifierKind() {
     return asImpl().template readEnum<RefQualifierKind>();
   }
+  SubstTemplateTypeParmTypeFlag readSubstTemplateTypeParmTypeFlag() {
+    return asImpl().template readEnum<SubstTemplateTypeParmTypeFlag>();
+  }
   TagDecl* readTagDeclRef() {
     return cast_or_null<TagDecl>(asImpl().readDeclRef());
   }
@@ -947,6 +986,15 @@ public:
     bool isDefaulted = subR.find("isDefaulted").readBool();
     
     return TemplateArgument(ctx, value, type, isDefaulted);
+  
+    }
+
+    case TemplateArgument::StructuralValue: {
+    APValue value = subR.find("value").readAPValue();
+    QualType type = subR.find("type").readQualType();
+    bool isDefaulted = subR.find("isDefaulted").readBool();
+    
+    return TemplateArgument(ctx, type, value, isDefaulted);
   
     }
 
@@ -1086,6 +1134,16 @@ public:
   
     }
 
+    case TemplateName::DeducedTemplate: {
+    TemplateName underlying = subR.find("underlying").readTemplateName();
+    uint32_t startPos = subR.find("startPos").readUInt32();
+    llvm::SmallVector<TemplateArgument, 8> defaultArgs_buffer_0;
+    llvm::ArrayRef<TemplateArgument> defaultArgs = subR.find("defaultArgs").template readArray<TemplateArgument>(defaultArgs_buffer_0);
+    
+    return ctx.getDeducedTemplateName(underlying, {startPos, defaultArgs});
+  
+    }
+
     }
     llvm_unreachable("bad TemplateName::NameKind");
   }
@@ -1110,8 +1168,8 @@ public:
   ValueDecl* readValueDeclRef() {
     return cast_or_null<ValueDecl>(asImpl().readDeclRef());
   }
-  VectorType::VectorKind readVectorKind() {
-    return asImpl().template readEnum<VectorType::VectorKind>();
+  VectorKind readVectorKind() {
+    return asImpl().template readEnum<VectorKind>();
   }
 };
 

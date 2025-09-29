@@ -19,7 +19,7 @@
 // Version of the language:
 #define OSL_VERSION_MAJOR 1
 #define OSL_VERSION_MINOR 14
-#define OSL_VERSION_PATCH 4
+#define OSL_VERSION_PATCH 7
 #define OSL_VERSION_TWEAK 0
 #define OSL_VERSION (10000 * OSL_VERSION_MAJOR + \
                                100 * OSL_VERSION_MINOR + \
@@ -28,9 +28,9 @@
 // Version of this library:
 #define OSL_LIBRARY_VERSION_MAJOR 1
 #define OSL_LIBRARY_VERSION_MINOR 14
-#define OSL_LIBRARY_VERSION_PATCH 4
+#define OSL_LIBRARY_VERSION_PATCH 7
 #define OSL_LIBRARY_VERSION_TWEAK 0
-#define OSL_LIBRARY_VERSION_RELEASE_TYPE dev
+#define OSL_LIBRARY_VERSION_RELEASE_TYPE 
 
 #define OSL_LIBRARY_VERSION_CODE (10000 * OSL_VERSION_MAJOR + \
                                     100 * OSL_VERSION_MINOR + \
@@ -68,7 +68,7 @@
 // Establish the name spaces
 namespace OSL {
     // Current version's new inner namespace is inline so it's used by default.
-    inline namespace v1_14_4 { }
+    inline namespace v1_14 { }
     // Legacy namespaces:
     // namespace v1_13 { }
 }
@@ -79,9 +79,9 @@ namespace OSL = OSL;
 
 
 // Macros to declare things in the current version's inline namespace.
-#define OSL_NAMESPACE_BEGIN namespace OSL { inline namespace v1_14_4 {
+#define OSL_NAMESPACE_BEGIN namespace OSL { inline namespace v1_14 {
 #define OSL_NAMESPACE_END } }
-#define OSL_CURRENT_NAMESPACE OSL::v1_14_4
+#define OSL_CURRENT_NAMESPACE OSL::v1_14
 
 // Macros for defining legacy namespaces with an explicit version
 #define OSL_NS_BEGIN(ver) namespace OSL { namespace ver {

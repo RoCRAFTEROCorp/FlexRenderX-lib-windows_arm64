@@ -8,13 +8,13 @@
 
 #ifndef LLVM_IR_INTRINSIC_PPC_ENUMS_H
 #define LLVM_IR_INTRINSIC_PPC_ENUMS_H
-
-namespace llvm {
-namespace Intrinsic {
+namespace llvm::Intrinsic {
 enum PPCIntrinsics : unsigned {
-// Enum values for intrinsics
-    ppc_addex = 7547,                                 // llvm.ppc.addex
+// Enum values for intrinsics.
+    ppc_addex = 9914,                                 // llvm.ppc.addex
     ppc_addf128_round_to_odd,                  // llvm.ppc.addf128.round.to.odd
+    ppc_addg6s,                                // llvm.ppc.addg6s
+    ppc_addg6sd,                               // llvm.ppc.addg6sd
     ppc_altivec_crypto_vcipher,                // llvm.ppc.altivec.crypto.vcipher
     ppc_altivec_crypto_vcipherlast,            // llvm.ppc.altivec.crypto.vcipherlast
     ppc_altivec_crypto_vncipher,               // llvm.ppc.altivec.crypto.vncipher
@@ -335,6 +335,10 @@ enum PPCIntrinsics : unsigned {
     ppc_bcdsub,                                // llvm.ppc.bcdsub
     ppc_bcdsub_p,                              // llvm.ppc.bcdsub.p
     ppc_bpermd,                                // llvm.ppc.bpermd
+    ppc_cbcdtd,                                // llvm.ppc.cbcdtd
+    ppc_cbcdtdd,                               // llvm.ppc.cbcdtdd
+    ppc_cdtbcd,                                // llvm.ppc.cdtbcd
+    ppc_cdtbcdd,                               // llvm.ppc.cdtbcdd
     ppc_cfence,                                // llvm.ppc.cfence
     ppc_cfuged,                                // llvm.ppc.cfuged
     ppc_cmpb,                                  // llvm.ppc.cmpb
@@ -384,6 +388,8 @@ enum PPCIntrinsics : unsigned {
     ppc_fctiwz,                                // llvm.ppc.fctiwz
     ppc_fctudz,                                // llvm.ppc.fctudz
     ppc_fctuwz,                                // llvm.ppc.fctuwz
+    ppc_fence,                                 // llvm.ppc.fence
+    ppc_fixed_addr_ld,                         // llvm.ppc.fixed.addr.ld
     ppc_fmaf128_round_to_odd,                  // llvm.ppc.fmaf128.round.to.odd
     ppc_fmsub,                                 // llvm.ppc.fmsub
     ppc_fmsubs,                                // llvm.ppc.fmsubs
@@ -418,6 +424,7 @@ enum PPCIntrinsics : unsigned {
     ppc_maxfe,                                 // llvm.ppc.maxfe
     ppc_maxfl,                                 // llvm.ppc.maxfl
     ppc_maxfs,                                 // llvm.ppc.maxfs
+    ppc_mffsl,                                 // llvm.ppc.mffsl
     ppc_mfmsr,                                 // llvm.ppc.mfmsr
     ppc_mfspr,                                 // llvm.ppc.mfspr
     ppc_mftbu,                                 // llvm.ppc.mftbu
@@ -503,6 +510,9 @@ enum PPCIntrinsics : unsigned {
     ppc_pextd,                                 // llvm.ppc.pextd
     ppc_popcntb,                               // llvm.ppc.popcntb
     ppc_readflm,                               // llvm.ppc.readflm
+    ppc_rldimi,                                // llvm.ppc.rldimi
+    ppc_rlwimi,                                // llvm.ppc.rlwimi
+    ppc_rlwnm,                                 // llvm.ppc.rlwnm
     ppc_scalar_extract_expq,                   // llvm.ppc.scalar.extract.expq
     ppc_scalar_insert_exp_qp,                  // llvm.ppc.scalar.insert.exp.qp
     ppc_set_texasr,                            // llvm.ppc.set.texasr
@@ -628,7 +638,6 @@ enum PPCIntrinsics : unsigned {
     ppc_vsx_xxleqv,                            // llvm.ppc.vsx.xxleqv
     ppc_vsx_xxpermx,                           // llvm.ppc.vsx.xxpermx
 }; // enum
-} // namespace Intrinsic
-} // namespace llvm
-
+} // namespace llvm::Intrinsic
 #endif
+

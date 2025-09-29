@@ -13,8 +13,10 @@ get_filename_component(PXR_CMAKE_DIR "${CMAKE_CURRENT_LIST_FILE}" PATH)
 
 set(PXR_MAJOR_VERSION "0")
 set(PXR_MINOR_VERSION "25")
-set(PXR_PATCH_VERSION "2")
-set(PXR_VERSION "2502")
+set(PXR_PATCH_VERSION "8")
+set(PXR_VERSION "2508")
+
+include(CMakeFindDependencyMacro)
 
 # If Python support was enabled for this USD build, find the import
 # targets by invoking the appropriate FindPython module. Use the same
@@ -41,10 +43,38 @@ if(ON)
     endif()
 
     if (NOT DEFINED Python3_VERSION)
-        find_package(Python3 "3.11.11" EXACT COMPONENTS Development REQUIRED)
+        find_dependency(Python3 "3.11.11" EXACT COMPONENTS Development)
     else()
-        find_package(Python3 COMPONENTS Development REQUIRED)
+        find_dependency(Python3 COMPONENTS Development)
     endif()
+endif()
+
+if (NOT DEFINED PXR_FIND_TBB_IN_CONFIG)
+    set(PXR_FIND_TBB_IN_CONFIG "ON")
+endif()
+if (PXR_FIND_TBB_IN_CONFIG)
+    find_dependency(TBB 2021.13.0 CONFIG)
+else()
+    add_library(TBB::tbb SHARED IMPORTED)
+
+    macro(_add_property name value)
+        if (NOT "${value}" STREQUAL "")
+            set_target_properties(TBB::tbb PROPERTIES ${name} "${value}")
+        endif()
+    endmacro()
+
+    _add_property(INTERFACE_INCLUDE_DIRECTORIES "C:/bln-lib/build/S/VS1564R/Release/tbb/include")
+    _add_property(INTERFACE_COMPILE_DEFINITIONS "$<$<CONFIG:DEBUG>:TBB_USE_DEBUG>")
+    _add_property(INTERFACE_LINK_DIRECTORIES "")
+    _add_property(IMPORTED_IMPLIB "")
+    _add_property(IMPORTED_LOCATION "")
+endif()
+
+if (NOT DEFINED PXR_FIND_OPENSUBDIV_IN_CONFIG)
+    set(PXR_FIND_OPENSUBDIV_IN_CONFIG "OFF")
+endif()
+if (PXR_FIND_OPENSUBDIV_IN_CONFIG)
+    find_dependency(OpenSubdiv  CONFIG)
 endif()
 
 # If MaterialX support was enabled for this USD build, try to find the
@@ -57,7 +87,7 @@ if(ON)
             set(MaterialX_DIR [[C:/bln-lib/build/S/VS1564R/Release/materialx/lib/cmake/MaterialX]])
         endif()
     endif()
-    find_package(MaterialX REQUIRED)
+    find_dependency(MaterialX)
 endif()
 
 # Similar to MaterialX above, we are using Imath's cmake package config, so set
@@ -71,7 +101,18 @@ if(1)
             set(Imath_DIR [[C:/bln-lib/build/S/VS1564R/Release/imath/lib/cmake/Imath]])
         endif()
     endif()
-    find_package(Imath REQUIRED)
+    find_dependency(Imath)
+endif()
+
+# If this build is using a custom work implementation, find the package
+# providing that implementation.
+if(NOT "" STREQUAL "")
+    if (NOT DEFINED )
+        if (NOT [[]] STREQUAL "")
+            set( [[]])
+        endif()
+    endif()
+    find_dependency()
 endif()
 
 if(ON)
@@ -104,7 +145,7 @@ include("${PXR_CMAKE_DIR}/cmake/pxrTargets.cmake")
 if (TARGET usd_ms)
     set(libs "usd_ms")
 else()
-    set(libs "boost;python;arch;tf;gf;pegtl;js;trace;work;plug;vt;ts;ar;kind;sdf;ndr;sdr;pcp;usd;usdGeom;usdVol;usdMedia;usdShade;usdLux;usdProc;usdRender;usdHydra;usdRi;usdSemantics;usdSkel;usdUI;usdUtils;usdPhysics;usdMtlx;usdValidation;usdGeomValidators;usdShadeValidators;usdSkelValidators;usdUtilsValidators;garch;hf;hio;cameraUtil;pxOsd;geomUtil;glf;hgi;hgiGL;hgiVulkan;hgiInterop;hd;hdar;hdGp;hdsi;hdMtlx;hioOpenVDB;hdSt;hdx;usdImaging;usdImagingGL;usdProcImaging;usdRiPxrImaging;usdSkelImaging;usdVolImaging;usdAppUtils")
+    set(libs "boost;python;arch;tf;gf;pegtl;js;trace;work;plug;vt;ts;ar;kind;sdf;sdr;pcp;usd;usdGeom;usdVol;usdMedia;usdShade;usdLux;usdProc;usdRender;usdHydra;usdRi;usdSemantics;usdSkel;usdUI;usdUtils;usdPhysics;usdMtlx;vdf;ef;esf;esfUsd;exec;execUsd;execGeom;usdValidation;usdGeomValidators;usdPhysicsValidators;usdShadeValidators;usdSkelValidators;usdUtilsValidators;garch;hf;hio;cameraUtil;pxOsd;geomUtil;glf;hgi;hgiGL;hgiVulkan;hgiInterop;hd;hdar;hdGp;hdsi;hdMtlx;hioOpenVDB;hdSt;hdx;usdImaging;usdImagingGL;usdProcImaging;usdRiPxrImaging;usdSkelImaging;usdVolImaging;usdAppUtils")
 endif()
 set(PXR_LIBRARIES "")
 set(PXR_INCLUDE_DIRS "${PXR_CMAKE_DIR}/include")

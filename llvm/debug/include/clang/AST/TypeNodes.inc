@@ -3,6 +3,7 @@
 |* An x-macro database of Clang type nodes                                    *|
 |*                                                                            *|
 |* Automatically generated file, do not edit!                                 *|
+|* From: TypeNodes.td                                                         *|
 |*                                                                            *|
 \*===----------------------------------------------------------------------===*/
 
@@ -22,6 +23,7 @@ NON_CANONICAL_TYPE(Adjusted, Type)
 NON_CANONICAL_TYPE(Decayed, AdjustedType)
 ABSTRACT_TYPE(Array, Type)
 TYPE(ConstantArray, ArrayType)
+TYPE(ArrayParameter, ConstantArrayType)
 DEPENDENT_TYPE(DependentSizedArray, ArrayType)
 TYPE(IncompleteArray, ArrayType)
 TYPE(VariableArray, ArrayType)
@@ -30,6 +32,8 @@ NON_CANONICAL_TYPE(Attributed, Type)
 NON_CANONICAL_TYPE(BTFTagAttributed, Type)
 TYPE(BitInt, Type)
 TYPE(BlockPointer, Type)
+ABSTRACT_TYPE(BoundsAttributed, Type)
+NON_CANONICAL_TYPE(CountAttributed, BoundsAttributedType)
 TYPE(Builtin, Type)
 TYPE(Complex, Type)
 NON_CANONICAL_UNLESS_DEPENDENT_TYPE(Decltype, Type)
@@ -46,6 +50,7 @@ NON_CANONICAL_TYPE(Elaborated, Type)
 ABSTRACT_TYPE(Function, Type)
 TYPE(FunctionNoProto, FunctionType)
 TYPE(FunctionProto, FunctionType)
+TYPE(HLSLAttributedResource, Type)
 DEPENDENT_TYPE(InjectedClassName, Type)
 NON_CANONICAL_TYPE(MacroQualified, Type)
 ABSTRACT_TYPE(Matrix, Type)
@@ -57,6 +62,7 @@ TYPE(ObjCObject, Type)
 TYPE(ObjCInterface, ObjCObjectType)
 NON_CANONICAL_TYPE(ObjCTypeParam, Type)
 DEPENDENT_TYPE(PackExpansion, Type)
+NON_CANONICAL_UNLESS_DEPENDENT_TYPE(PackIndexing, Type)
 NON_CANONICAL_TYPE(Paren, Type)
 TYPE(Pipe, Type)
 TYPE(Pointer, Type)

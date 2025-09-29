@@ -35,15 +35,15 @@ set_target_properties(LLVMTableGen PROPERTIES
 list(APPEND _cmake_import_check_targets LLVMTableGen )
 list(APPEND _cmake_import_check_files_for_LLVMTableGen "${_IMPORT_PREFIX}/lib/LLVMTableGen.lib" )
 
-# Import target "LLVMTableGenGlobalISel" for configuration "Debug"
-set_property(TARGET LLVMTableGenGlobalISel APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
-set_target_properties(LLVMTableGenGlobalISel PROPERTIES
+# Import target "LLVMTableGenBasic" for configuration "Debug"
+set_property(TARGET LLVMTableGenBasic APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
+set_target_properties(LLVMTableGenBasic PROPERTIES
   IMPORTED_LINK_INTERFACE_LANGUAGES_DEBUG "CXX"
-  IMPORTED_LOCATION_DEBUG "${_IMPORT_PREFIX}/lib/LLVMTableGenGlobalISel.lib"
+  IMPORTED_LOCATION_DEBUG "${_IMPORT_PREFIX}/lib/LLVMTableGenBasic.lib"
   )
 
-list(APPEND _cmake_import_check_targets LLVMTableGenGlobalISel )
-list(APPEND _cmake_import_check_files_for_LLVMTableGenGlobalISel "${_IMPORT_PREFIX}/lib/LLVMTableGenGlobalISel.lib" )
+list(APPEND _cmake_import_check_targets LLVMTableGenBasic )
+list(APPEND _cmake_import_check_files_for_LLVMTableGenBasic "${_IMPORT_PREFIX}/lib/LLVMTableGenBasic.lib" )
 
 # Import target "LLVMTableGenCommon" for configuration "Debug"
 set_property(TARGET LLVMTableGenCommon APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
@@ -134,15 +134,15 @@ set_target_properties(LLVMIRReader PROPERTIES
 list(APPEND _cmake_import_check_targets LLVMIRReader )
 list(APPEND _cmake_import_check_files_for_LLVMIRReader "${_IMPORT_PREFIX}/lib/LLVMIRReader.lib" )
 
-# Import target "LLVMCodeGenTypes" for configuration "Debug"
-set_property(TARGET LLVMCodeGenTypes APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
-set_target_properties(LLVMCodeGenTypes PROPERTIES
+# Import target "LLVMCGData" for configuration "Debug"
+set_property(TARGET LLVMCGData APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
+set_target_properties(LLVMCGData PROPERTIES
   IMPORTED_LINK_INTERFACE_LANGUAGES_DEBUG "CXX"
-  IMPORTED_LOCATION_DEBUG "${_IMPORT_PREFIX}/lib/LLVMCodeGenTypes.lib"
+  IMPORTED_LOCATION_DEBUG "${_IMPORT_PREFIX}/lib/LLVMCGData.lib"
   )
 
-list(APPEND _cmake_import_check_targets LLVMCodeGenTypes )
-list(APPEND _cmake_import_check_files_for_LLVMCodeGenTypes "${_IMPORT_PREFIX}/lib/LLVMCodeGenTypes.lib" )
+list(APPEND _cmake_import_check_targets LLVMCGData )
+list(APPEND _cmake_import_check_files_for_LLVMCGData "${_IMPORT_PREFIX}/lib/LLVMCGData.lib" )
 
 # Import target "LLVMCodeGen" for configuration "Debug"
 set_property(TARGET LLVMCodeGen APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
@@ -194,6 +194,16 @@ set_target_properties(LLVMGlobalISel PROPERTIES
 list(APPEND _cmake_import_check_targets LLVMGlobalISel )
 list(APPEND _cmake_import_check_files_for_LLVMGlobalISel "${_IMPORT_PREFIX}/lib/LLVMGlobalISel.lib" )
 
+# Import target "LLVMCodeGenTypes" for configuration "Debug"
+set_property(TARGET LLVMCodeGenTypes APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
+set_target_properties(LLVMCodeGenTypes PROPERTIES
+  IMPORTED_LINK_INTERFACE_LANGUAGES_DEBUG "CXX"
+  IMPORTED_LOCATION_DEBUG "${_IMPORT_PREFIX}/lib/LLVMCodeGenTypes.lib"
+  )
+
+list(APPEND _cmake_import_check_targets LLVMCodeGenTypes )
+list(APPEND _cmake_import_check_files_for_LLVMCodeGenTypes "${_IMPORT_PREFIX}/lib/LLVMCodeGenTypes.lib" )
+
 # Import target "LLVMBinaryFormat" for configuration "Debug"
 set_property(TARGET LLVMBinaryFormat APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
 set_target_properties(LLVMBinaryFormat PROPERTIES
@@ -244,6 +254,16 @@ set_target_properties(LLVMDWARFLinker PROPERTIES
 list(APPEND _cmake_import_check_targets LLVMDWARFLinker )
 list(APPEND _cmake_import_check_files_for_LLVMDWARFLinker "${_IMPORT_PREFIX}/lib/LLVMDWARFLinker.lib" )
 
+# Import target "LLVMDWARFLinkerClassic" for configuration "Debug"
+set_property(TARGET LLVMDWARFLinkerClassic APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
+set_target_properties(LLVMDWARFLinkerClassic PROPERTIES
+  IMPORTED_LINK_INTERFACE_LANGUAGES_DEBUG "CXX"
+  IMPORTED_LOCATION_DEBUG "${_IMPORT_PREFIX}/lib/LLVMDWARFLinkerClassic.lib"
+  )
+
+list(APPEND _cmake_import_check_targets LLVMDWARFLinkerClassic )
+list(APPEND _cmake_import_check_files_for_LLVMDWARFLinkerClassic "${_IMPORT_PREFIX}/lib/LLVMDWARFLinkerClassic.lib" )
+
 # Import target "LLVMDWARFLinkerParallel" for configuration "Debug"
 set_property(TARGET LLVMDWARFLinkerParallel APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
 set_target_properties(LLVMDWARFLinkerParallel PROPERTIES
@@ -263,6 +283,26 @@ set_target_properties(LLVMExtensions PROPERTIES
 
 list(APPEND _cmake_import_check_targets LLVMExtensions )
 list(APPEND _cmake_import_check_files_for_LLVMExtensions "${_IMPORT_PREFIX}/lib/LLVMExtensions.lib" )
+
+# Import target "LLVMFrontendAtomic" for configuration "Debug"
+set_property(TARGET LLVMFrontendAtomic APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
+set_target_properties(LLVMFrontendAtomic PROPERTIES
+  IMPORTED_LINK_INTERFACE_LANGUAGES_DEBUG "CXX"
+  IMPORTED_LOCATION_DEBUG "${_IMPORT_PREFIX}/lib/LLVMFrontendAtomic.lib"
+  )
+
+list(APPEND _cmake_import_check_targets LLVMFrontendAtomic )
+list(APPEND _cmake_import_check_files_for_LLVMFrontendAtomic "${_IMPORT_PREFIX}/lib/LLVMFrontendAtomic.lib" )
+
+# Import target "LLVMFrontendDriver" for configuration "Debug"
+set_property(TARGET LLVMFrontendDriver APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
+set_target_properties(LLVMFrontendDriver PROPERTIES
+  IMPORTED_LINK_INTERFACE_LANGUAGES_DEBUG "CXX"
+  IMPORTED_LOCATION_DEBUG "${_IMPORT_PREFIX}/lib/LLVMFrontendDriver.lib"
+  )
+
+list(APPEND _cmake_import_check_targets LLVMFrontendDriver )
+list(APPEND _cmake_import_check_files_for_LLVMFrontendDriver "${_IMPORT_PREFIX}/lib/LLVMFrontendDriver.lib" )
 
 # Import target "LLVMFrontendHLSL" for configuration "Debug"
 set_property(TARGET LLVMFrontendHLSL APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
@@ -293,6 +333,16 @@ set_target_properties(LLVMFrontendOpenMP PROPERTIES
 
 list(APPEND _cmake_import_check_targets LLVMFrontendOpenMP )
 list(APPEND _cmake_import_check_files_for_LLVMFrontendOpenMP "${_IMPORT_PREFIX}/lib/LLVMFrontendOpenMP.lib" )
+
+# Import target "LLVMFrontendOffloading" for configuration "Debug"
+set_property(TARGET LLVMFrontendOffloading APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
+set_target_properties(LLVMFrontendOffloading PROPERTIES
+  IMPORTED_LINK_INTERFACE_LANGUAGES_DEBUG "CXX"
+  IMPORTED_LOCATION_DEBUG "${_IMPORT_PREFIX}/lib/LLVMFrontendOffloading.lib"
+  )
+
+list(APPEND _cmake_import_check_targets LLVMFrontendOffloading )
+list(APPEND _cmake_import_check_files_for_LLVMFrontendOffloading "${_IMPORT_PREFIX}/lib/LLVMFrontendOffloading.lib" )
 
 # Import target "LLVMTransformUtils" for configuration "Debug"
 set_property(TARGET LLVMTransformUtils APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
@@ -393,6 +443,16 @@ set_target_properties(LLVMCFGuard PROPERTIES
 
 list(APPEND _cmake_import_check_targets LLVMCFGuard )
 list(APPEND _cmake_import_check_files_for_LLVMCFGuard "${_IMPORT_PREFIX}/lib/LLVMCFGuard.lib" )
+
+# Import target "LLVMHipStdPar" for configuration "Debug"
+set_property(TARGET LLVMHipStdPar APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
+set_target_properties(LLVMHipStdPar PROPERTIES
+  IMPORTED_LINK_INTERFACE_LANGUAGES_DEBUG "CXX"
+  IMPORTED_LOCATION_DEBUG "${_IMPORT_PREFIX}/lib/LLVMHipStdPar.lib"
+  )
+
+list(APPEND _cmake_import_check_targets LLVMHipStdPar )
+list(APPEND _cmake_import_check_files_for_LLVMHipStdPar "${_IMPORT_PREFIX}/lib/LLVMHipStdPar.lib" )
 
 # Import target "LLVMLinker" for configuration "Debug"
 set_property(TARGET LLVMLinker APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
@@ -664,6 +724,16 @@ set_target_properties(LLVMOrcJIT PROPERTIES
 list(APPEND _cmake_import_check_targets LLVMOrcJIT )
 list(APPEND _cmake_import_check_files_for_LLVMOrcJIT "${_IMPORT_PREFIX}/lib/LLVMOrcJIT.lib" )
 
+# Import target "LLVMOrcDebugging" for configuration "Debug"
+set_property(TARGET LLVMOrcDebugging APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
+set_target_properties(LLVMOrcDebugging PROPERTIES
+  IMPORTED_LINK_INTERFACE_LANGUAGES_DEBUG "CXX"
+  IMPORTED_LOCATION_DEBUG "${_IMPORT_PREFIX}/lib/LLVMOrcDebugging.lib"
+  )
+
+list(APPEND _cmake_import_check_targets LLVMOrcDebugging )
+list(APPEND _cmake_import_check_files_for_LLVMOrcDebugging "${_IMPORT_PREFIX}/lib/LLVMOrcDebugging.lib" )
+
 # Import target "LLVMOrcShared" for configuration "Debug"
 set_property(TARGET LLVMOrcShared APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
 set_target_properties(LLVMOrcShared PROPERTIES
@@ -824,6 +894,16 @@ set_target_properties(LLVMARMUtils PROPERTIES
 list(APPEND _cmake_import_check_targets LLVMARMUtils )
 list(APPEND _cmake_import_check_files_for_LLVMARMUtils "${_IMPORT_PREFIX}/lib/LLVMARMUtils.lib" )
 
+# Import target "LLVMSandboxIR" for configuration "Debug"
+set_property(TARGET LLVMSandboxIR APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
+set_target_properties(LLVMSandboxIR PROPERTIES
+  IMPORTED_LINK_INTERFACE_LANGUAGES_DEBUG "CXX"
+  IMPORTED_LOCATION_DEBUG "${_IMPORT_PREFIX}/lib/LLVMSandboxIR.lib"
+  )
+
+list(APPEND _cmake_import_check_targets LLVMSandboxIR )
+list(APPEND _cmake_import_check_files_for_LLVMSandboxIR "${_IMPORT_PREFIX}/lib/LLVMSandboxIR.lib" )
+
 # Import target "LLVMAsmParser" for configuration "Debug"
 set_property(TARGET LLVMAsmParser APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
 set_target_properties(LLVMAsmParser PROPERTIES
@@ -893,6 +973,26 @@ set_target_properties(LLVMTextAPI PROPERTIES
 
 list(APPEND _cmake_import_check_targets LLVMTextAPI )
 list(APPEND _cmake_import_check_files_for_LLVMTextAPI "${_IMPORT_PREFIX}/lib/LLVMTextAPI.lib" )
+
+# Import target "LLVMTextAPIBinaryReader" for configuration "Debug"
+set_property(TARGET LLVMTextAPIBinaryReader APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
+set_target_properties(LLVMTextAPIBinaryReader PROPERTIES
+  IMPORTED_LINK_INTERFACE_LANGUAGES_DEBUG "CXX"
+  IMPORTED_LOCATION_DEBUG "${_IMPORT_PREFIX}/lib/LLVMTextAPIBinaryReader.lib"
+  )
+
+list(APPEND _cmake_import_check_targets LLVMTextAPIBinaryReader )
+list(APPEND _cmake_import_check_files_for_LLVMTextAPIBinaryReader "${_IMPORT_PREFIX}/lib/LLVMTextAPIBinaryReader.lib" )
+
+# Import target "LLVMTelemetry" for configuration "Debug"
+set_property(TARGET LLVMTelemetry APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
+set_target_properties(LLVMTelemetry PROPERTIES
+  IMPORTED_LINK_INTERFACE_LANGUAGES_DEBUG "CXX"
+  IMPORTED_LOCATION_DEBUG "${_IMPORT_PREFIX}/lib/LLVMTelemetry.lib"
+  )
+
+list(APPEND _cmake_import_check_targets LLVMTelemetry )
+list(APPEND _cmake_import_check_files_for_LLVMTelemetry "${_IMPORT_PREFIX}/lib/LLVMTelemetry.lib" )
 
 # Import target "LLVMDlltoolDriver" for configuration "Debug"
 set_property(TARGET LLVMDlltoolDriver APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
@@ -971,6 +1071,15 @@ set_target_properties(llvm-config PROPERTIES
 
 list(APPEND _cmake_import_check_targets llvm-config )
 list(APPEND _cmake_import_check_files_for_llvm-config "${_IMPORT_PREFIX}/bin/llvm-config.exe" )
+
+# Import target "llvm-ctxprof-util" for configuration "Debug"
+set_property(TARGET llvm-ctxprof-util APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
+set_target_properties(llvm-ctxprof-util PROPERTIES
+  IMPORTED_LOCATION_DEBUG "${_IMPORT_PREFIX}/bin/llvm-ctxprof-util.exe"
+  )
+
+list(APPEND _cmake_import_check_targets llvm-ctxprof-util )
+list(APPEND _cmake_import_check_files_for_llvm-ctxprof-util "${_IMPORT_PREFIX}/bin/llvm-ctxprof-util.exe" )
 
 # Import target "llvm-lto" for configuration "Debug"
 set_property(TARGET llvm-lto APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
@@ -1080,6 +1189,15 @@ set_target_properties(LLVMCFIVerify PROPERTIES
 
 list(APPEND _cmake_import_check_targets LLVMCFIVerify )
 list(APPEND _cmake_import_check_files_for_LLVMCFIVerify "${_IMPORT_PREFIX}/lib/LLVMCFIVerify.lib" )
+
+# Import target "llvm-cgdata" for configuration "Debug"
+set_property(TARGET llvm-cgdata APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
+set_target_properties(llvm-cgdata PROPERTIES
+  IMPORTED_LOCATION_DEBUG "${_IMPORT_PREFIX}/bin/llvm-cgdata.exe"
+  )
+
+list(APPEND _cmake_import_check_targets llvm-cgdata )
+list(APPEND _cmake_import_check_files_for_llvm-cgdata "${_IMPORT_PREFIX}/bin/llvm-cgdata.exe" )
 
 # Import target "llvm-cov" for configuration "Debug"
 set_property(TARGET llvm-cov APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
@@ -1208,15 +1326,6 @@ set_target_properties(llvm-dwp PROPERTIES
 list(APPEND _cmake_import_check_targets llvm-dwp )
 list(APPEND _cmake_import_check_files_for_llvm-dwp "${_IMPORT_PREFIX}/bin/llvm-dwp.exe" )
 
-# Import target "llvm-exegesis" for configuration "Debug"
-set_property(TARGET llvm-exegesis APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
-set_target_properties(llvm-exegesis PROPERTIES
-  IMPORTED_LOCATION_DEBUG "${_IMPORT_PREFIX}/bin/llvm-exegesis.exe"
-  )
-
-list(APPEND _cmake_import_check_targets llvm-exegesis )
-list(APPEND _cmake_import_check_files_for_llvm-exegesis "${_IMPORT_PREFIX}/bin/llvm-exegesis.exe" )
-
 # Import target "LLVMExegesisAArch64" for configuration "Debug"
 set_property(TARGET LLVMExegesisAArch64 APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
 set_target_properties(LLVMExegesisAArch64 PROPERTIES
@@ -1236,6 +1345,15 @@ set_target_properties(LLVMExegesis PROPERTIES
 
 list(APPEND _cmake_import_check_targets LLVMExegesis )
 list(APPEND _cmake_import_check_files_for_LLVMExegesis "${_IMPORT_PREFIX}/lib/LLVMExegesis.lib" )
+
+# Import target "llvm-exegesis" for configuration "Debug"
+set_property(TARGET llvm-exegesis APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
+set_target_properties(llvm-exegesis PROPERTIES
+  IMPORTED_LOCATION_DEBUG "${_IMPORT_PREFIX}/bin/llvm-exegesis.exe"
+  )
+
+list(APPEND _cmake_import_check_targets llvm-exegesis )
+list(APPEND _cmake_import_check_files_for_llvm-exegesis "${_IMPORT_PREFIX}/bin/llvm-exegesis.exe" )
 
 # Import target "llvm-extract" for configuration "Debug"
 set_property(TARGET llvm-extract APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
@@ -1426,6 +1544,15 @@ set_target_properties(llvm-readobj PROPERTIES
 list(APPEND _cmake_import_check_targets llvm-readobj )
 list(APPEND _cmake_import_check_files_for_llvm-readobj "${_IMPORT_PREFIX}/bin/llvm-readobj.exe" )
 
+# Import target "llvm-readtapi" for configuration "Debug"
+set_property(TARGET llvm-readtapi APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
+set_target_properties(llvm-readtapi PROPERTIES
+  IMPORTED_LOCATION_DEBUG "${_IMPORT_PREFIX}/bin/llvm-readtapi.exe"
+  )
+
+list(APPEND _cmake_import_check_targets llvm-readtapi )
+list(APPEND _cmake_import_check_files_for_llvm-readtapi "${_IMPORT_PREFIX}/bin/llvm-readtapi.exe" )
+
 # Import target "llvm-reduce" for configuration "Debug"
 set_property(TARGET llvm-reduce APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
 set_target_properties(llvm-reduce PROPERTIES
@@ -1434,15 +1561,6 @@ set_target_properties(llvm-reduce PROPERTIES
 
 list(APPEND _cmake_import_check_targets llvm-reduce )
 list(APPEND _cmake_import_check_files_for_llvm-reduce "${_IMPORT_PREFIX}/bin/llvm-reduce.exe" )
-
-# Import target "llvm-remark-size-diff" for configuration "Debug"
-set_property(TARGET llvm-remark-size-diff APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
-set_target_properties(llvm-remark-size-diff PROPERTIES
-  IMPORTED_LOCATION_DEBUG "${_IMPORT_PREFIX}/bin/llvm-remark-size-diff.exe"
-  )
-
-list(APPEND _cmake_import_check_targets llvm-remark-size-diff )
-list(APPEND _cmake_import_check_files_for_llvm-remark-size-diff "${_IMPORT_PREFIX}/bin/llvm-remark-size-diff.exe" )
 
 # Import target "llvm-remarkutil" for configuration "Debug"
 set_property(TARGET llvm-remarkutil APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
@@ -1516,15 +1634,6 @@ set_target_properties(llvm-symbolizer PROPERTIES
 list(APPEND _cmake_import_check_targets llvm-symbolizer )
 list(APPEND _cmake_import_check_files_for_llvm-symbolizer "${_IMPORT_PREFIX}/bin/llvm-symbolizer.exe" )
 
-# Import target "llvm-tapi-diff" for configuration "Debug"
-set_property(TARGET llvm-tapi-diff APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
-set_target_properties(llvm-tapi-diff PROPERTIES
-  IMPORTED_LOCATION_DEBUG "${_IMPORT_PREFIX}/bin/llvm-tapi-diff.exe"
-  )
-
-list(APPEND _cmake_import_check_targets llvm-tapi-diff )
-list(APPEND _cmake_import_check_files_for_llvm-tapi-diff "${_IMPORT_PREFIX}/bin/llvm-tapi-diff.exe" )
-
 # Import target "llvm-tli-checker" for configuration "Debug"
 set_property(TARGET llvm-tli-checker APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
 set_target_properties(llvm-tli-checker PROPERTIES
@@ -1552,6 +1661,16 @@ set_target_properties(llvm-xray PROPERTIES
 list(APPEND _cmake_import_check_targets llvm-xray )
 list(APPEND _cmake_import_check_files_for_llvm-xray "${_IMPORT_PREFIX}/bin/llvm-xray.exe" )
 
+# Import target "LLVMOptDriver" for configuration "Debug"
+set_property(TARGET LLVMOptDriver APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
+set_target_properties(LLVMOptDriver PROPERTIES
+  IMPORTED_LINK_INTERFACE_LANGUAGES_DEBUG "CXX"
+  IMPORTED_LOCATION_DEBUG "${_IMPORT_PREFIX}/lib/LLVMOptDriver.lib"
+  )
+
+list(APPEND _cmake_import_check_targets LLVMOptDriver )
+list(APPEND _cmake_import_check_files_for_LLVMOptDriver "${_IMPORT_PREFIX}/lib/LLVMOptDriver.lib" )
+
 # Import target "opt" for configuration "Debug"
 set_property(TARGET opt APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
 set_target_properties(opt PROPERTIES
@@ -1560,6 +1679,15 @@ set_target_properties(opt PROPERTIES
 
 list(APPEND _cmake_import_check_targets opt )
 list(APPEND _cmake_import_check_files_for_opt "${_IMPORT_PREFIX}/bin/opt.exe" )
+
+# Import target "reduce-chunk-list" for configuration "Debug"
+set_property(TARGET reduce-chunk-list APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
+set_target_properties(reduce-chunk-list PROPERTIES
+  IMPORTED_LOCATION_DEBUG "${_IMPORT_PREFIX}/bin/reduce-chunk-list.exe"
+  )
+
+list(APPEND _cmake_import_check_targets reduce-chunk-list )
+list(APPEND _cmake_import_check_files_for_reduce-chunk-list "${_IMPORT_PREFIX}/bin/reduce-chunk-list.exe" )
 
 # Import target "Remarks" for configuration "Debug"
 set_property(TARGET Remarks APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)

@@ -3,6 +3,7 @@
 |* A CRTP reader for Clang Type nodes                                         *|
 |*                                                                            *|
 |* Automatically generated file, do not edit!                                 *|
+|* From: TypeProperties.td                                                    *|
 |*                                                                            *|
 \*===----------------------------------------------------------------------===*/
 
@@ -21,6 +22,8 @@ public:
       return readDecayedType();
     case Type::ConstantArray:
       return readConstantArrayType();
+    case Type::ArrayParameter:
+      return readArrayParameterType();
     case Type::DependentSizedArray:
       return readDependentSizedArrayType();
     case Type::IncompleteArray:
@@ -37,6 +40,8 @@ public:
       return readBitIntType();
     case Type::BlockPointer:
       return readBlockPointerType();
+    case Type::CountAttributed:
+      return readCountAttributedType();
     case Type::Builtin:
       return readBuiltinType();
     case Type::Complex:
@@ -65,6 +70,8 @@ public:
       return readFunctionNoProtoType();
     case Type::FunctionProto:
       return readFunctionProtoType();
+    case Type::HLSLAttributedResource:
+      return readHLSLAttributedResourceType();
     case Type::InjectedClassName:
       return readInjectedClassNameType();
     case Type::MacroQualified:
@@ -85,6 +92,8 @@ public:
       return readObjCTypeParamType();
     case Type::PackExpansion:
       return readPackExpansionType();
+    case Type::PackIndexing:
+      return readPackIndexingType();
     case Type::Paren:
       return readParenType();
     case Type::Pipe:
@@ -145,7 +154,7 @@ public:
     llvm::APInt sizeValue = R.find("sizeValue").readAPInt();
     Expr* size = R.find("size").readExprRef();
     QualType elementType = R.find("elementType").readQualType();
-    ArrayType::ArraySizeModifier sizeModifier = R.find("sizeModifier").readArraySizeModifier();
+    ArraySizeModifier sizeModifier = R.find("sizeModifier").readArraySizeModifier();
     Qualifiers indexQualifiers = R.find("indexQualifiers").readQualifiers();
     
     return ctx.getConstantArrayType(elementType, sizeValue, size,
@@ -154,13 +163,26 @@ public:
   
   }
 
+  QualType readArrayParameterType() {
+    auto &ctx = R.getASTContext();
+    llvm::APInt sizeValue = R.find("sizeValue").readAPInt();
+    Expr* size = R.find("size").readExprRef();
+    QualType elementType = R.find("elementType").readQualType();
+    ArraySizeModifier sizeModifier = R.find("sizeModifier").readArraySizeModifier();
+    Qualifiers indexQualifiers = R.find("indexQualifiers").readQualifiers();
+     return ctx.getAdjustedParameterType(
+                              ctx.getConstantArrayType(elementType,sizeValue,
+                                    size,sizeModifier,
+                                    indexQualifiers.getCVRQualifiers())); 
+  }
+
   QualType readDependentSizedArrayType() {
     auto &ctx = R.getASTContext();
     Expr* size = R.find("size").readExprRef();
     SourceLocation leftBracketLoc = R.find("leftBracketLoc").readSourceLocation();
     SourceLocation rightBracketLoc = R.find("rightBracketLoc").readSourceLocation();
     QualType elementType = R.find("elementType").readQualType();
-    ArrayType::ArraySizeModifier sizeModifier = R.find("sizeModifier").readArraySizeModifier();
+    ArraySizeModifier sizeModifier = R.find("sizeModifier").readArraySizeModifier();
     Qualifiers indexQualifiers = R.find("indexQualifiers").readQualifiers();
     
     return ctx.getDependentSizedArrayType(elementType, size, sizeModifier,
@@ -173,7 +195,7 @@ public:
   QualType readIncompleteArrayType() {
     auto &ctx = R.getASTContext();
     QualType elementType = R.find("elementType").readQualType();
-    ArrayType::ArraySizeModifier sizeModifier = R.find("sizeModifier").readArraySizeModifier();
+    ArraySizeModifier sizeModifier = R.find("sizeModifier").readArraySizeModifier();
     Qualifiers indexQualifiers = R.find("indexQualifiers").readQualifiers();
     
     return ctx.getIncompleteArrayType(elementType, sizeModifier,
@@ -187,7 +209,7 @@ public:
     SourceLocation rightBracketLoc = R.find("rightBracketLoc").readSourceLocation();
     Expr* size = R.find("size").readExprRef();
     QualType elementType = R.find("elementType").readQualType();
-    ArrayType::ArraySizeModifier sizeModifier = R.find("sizeModifier").readArraySizeModifier();
+    ArraySizeModifier sizeModifier = R.find("sizeModifier").readArraySizeModifier();
     Qualifiers indexQualifiers = R.find("indexQualifiers").readQualifiers();
     
     return ctx.getVariableArrayType(elementType, size, sizeModifier,
@@ -209,9 +231,11 @@ public:
     auto &ctx = R.getASTContext();
     QualType modifiedType = R.find("modifiedType").readQualType();
     QualType equivalentType = R.find("equivalentType").readQualType();
-    attr::Kind attribute = R.find("attribute").readAttrKind();
+    attr::Kind attrKind = R.find("attrKind").readAttrKind();
+    const Attr * attribute = R.find("attribute").readAttr();
     
-    return ctx.getAttributedType(attribute, modifiedType, equivalentType);
+    return ctx.getAttributedType(attrKind, modifiedType,
+                                 equivalentType, attribute);
   
   }
 
@@ -237,6 +261,17 @@ public:
     auto &ctx = R.getASTContext();
     QualType pointeeType = R.find("pointeeType").readQualType();
      return ctx.getBlockPointerType(pointeeType); 
+  }
+
+  QualType readCountAttributedType() {
+    auto &ctx = R.getASTContext();
+    QualType WrappedTy = R.find("WrappedTy").readQualType();
+    Expr* CountExpr = R.find("CountExpr").readExprRef();
+    bool CountInBytes = R.find("CountInBytes").readBool();
+    bool OrNull = R.find("OrNull").readBool();
+    llvm::SmallVector<TypeCoupledDeclRefInfo, 8> CoupledDecls_buffer_0;
+    llvm::ArrayRef<TypeCoupledDeclRefInfo> CoupledDecls = R.find("CoupledDecls").template readArray<TypeCoupledDeclRefInfo>(CoupledDecls_buffer_0);
+     return ctx.getCountAttributedType(WrappedTy, CountExpr, CountInBytes, OrNull, CoupledDecls); 
   }
 
   QualType readBuiltinType() {
@@ -267,6 +302,14 @@ public:
 #define WASM_TYPE(NAME, ID, SINGLETON_ID) \
       case BuiltinType::ID: return ctx.SINGLETON_ID;
 #include "clang/Basic/WebAssemblyReferenceTypes.def"
+
+#define AMDGPU_TYPE(NAME, ID, SINGLETON_ID, WIDTH, ALIGN) \
+      case BuiltinType::ID: return ctx.SINGLETON_ID;
+#include "clang/Basic/AMDGPUTypes.def"
+
+#define HLSL_INTANGIBLE_TYPE(NAME, ID, SINGLETON_ID) \
+      case BuiltinType::ID: return ctx.SINGLETON_ID;
+#include "clang/Basic/HLSLIntangibleTypes.def"
 
 #define BUILTIN_TYPE(ID, SINGLETON_ID) \
       case BuiltinType::ID: return ctx.SINGLETON_ID;
@@ -382,7 +425,7 @@ public:
     QualType elementType = R.find("elementType").readQualType();
     Expr* size = R.find("size").readExprRef();
     SourceLocation attributeLoc = R.find("attributeLoc").readSourceLocation();
-    VectorType::VectorKind vectorKind = R.find("vectorKind").readVectorKind();
+    VectorKind vectorKind = R.find("vectorKind").readVectorKind();
     
     return ctx.getDependentVectorType(elementType, size, attributeLoc,
                                       vectorKind);
@@ -433,6 +476,11 @@ public:
     llvm::ArrayRef<QualType> parameters = R.find("parameters").template readArray<QualType>(parameters_buffer_0);
     llvm::SmallVector<FunctionProtoType::ExtParameterInfo, 8> extParameterInfo_buffer_0;
     llvm::ArrayRef<FunctionProtoType::ExtParameterInfo> extParameterInfo = R.find("extParameterInfo").template readArray<FunctionProtoType::ExtParameterInfo>(extParameterInfo_buffer_0);
+    uint32_t AArch64SMEAttributes = R.find("AArch64SMEAttributes").readUInt32();
+    llvm::SmallVector<FunctionEffect, 8> functionEffects_buffer_0;
+    llvm::ArrayRef<FunctionEffect> functionEffects = R.find("functionEffects").template readArray<FunctionEffect>(functionEffects_buffer_0);
+    llvm::SmallVector<EffectConditionExpr, 8> functionEffectConds_buffer_0;
+    llvm::ArrayRef<EffectConditionExpr> functionEffectConds = R.find("functionEffectConds").template readArray<EffectConditionExpr>(functionEffectConds_buffer_0);
     QualType returnType = R.find("returnType").readQualType();
     bool noReturn = R.find("noReturn").readBool();
     bool hasRegParm = R.find("hasRegParm").readBool();
@@ -456,7 +504,22 @@ public:
     epi.ExceptionSpec = exceptionSpecifier;
     epi.ExtParameterInfos =
       extParameterInfo.empty() ? nullptr : extParameterInfo.data();
+    epi.AArch64SMEAttributes = AArch64SMEAttributes;
+    epi.FunctionEffects = FunctionEffectsRef::create(functionEffects, functionEffectConds);
     return ctx.getFunctionType(returnType, parameters, epi);
+  
+  }
+
+  QualType readHLSLAttributedResourceType() {
+    auto &ctx = R.getASTContext();
+    uint32_t resClass = R.find("resClass").readUInt32();
+    bool isROV = R.find("isROV").readBool();
+    bool rawBuffer = R.find("rawBuffer").readBool();
+    QualType wrappedTy = R.find("wrappedTy").readQualType();
+    QualType containedTy = R.find("containedTy").readQualType();
+    
+    HLSLAttributedResourceType::Attributes attrs(static_cast<llvm::dxil::ResourceClass>(resClass), isROV, rawBuffer);
+    return ctx.getHLSLAttributedResourceType(wrappedTy, containedTy, attrs);
   
   }
 
@@ -575,6 +638,16 @@ public:
   
   }
 
+  QualType readPackIndexingType() {
+    auto &ctx = R.getASTContext();
+    QualType pattern = R.find("pattern").readQualType();
+    Expr* indexExpression = R.find("indexExpression").readExprRef();
+    bool isFullySubstituted = R.find("isFullySubstituted").readBool();
+    
+    return ctx.getPackIndexingType(pattern, indexExpression, isFullySubstituted);
+  
+  }
+
   QualType readParenType() {
     auto &ctx = R.getASTContext();
     QualType innerType = R.find("innerType").readQualType();
@@ -634,9 +707,10 @@ public:
     Decl* associatedDecl = R.find("associatedDecl").readDeclRef();
     uint32_t Index = R.find("Index").readUInt32();
     std::optional<uint32_t> PackIndex = R.find("PackIndex").template readOptional<uint32_t>();
+    SubstTemplateTypeParmTypeFlag SubstitutionFlag = R.find("SubstitutionFlag").readSubstTemplateTypeParmTypeFlag();
     
     return ctx.getSubstTemplateTypeParmType(
-        replacementType, associatedDecl, Index, PackIndex);
+        replacementType, associatedDecl, Index, PackIndex, SubstitutionFlag);
   
   }
 
@@ -761,7 +835,7 @@ public:
     auto &ctx = R.getASTContext();
     QualType elementType = R.find("elementType").readQualType();
     uint32_t numElements = R.find("numElements").readUInt32();
-    VectorType::VectorKind vectorKind = R.find("vectorKind").readVectorKind();
+    VectorKind vectorKind = R.find("vectorKind").readVectorKind();
     
     return ctx.getVectorType(elementType, numElements, vectorKind);
   

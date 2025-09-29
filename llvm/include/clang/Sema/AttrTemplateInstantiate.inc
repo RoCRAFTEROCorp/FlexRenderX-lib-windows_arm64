@@ -3,6 +3,7 @@
 |* Template instantiation code for attributes                                 *|
 |*                                                                            *|
 |* Automatically generated file, do not edit!                                 *|
+|* From: Attr.td                                                              *|
 |*                                                                            *|
 \*===----------------------------------------------------------------------===*/
 
@@ -26,6 +27,10 @@ Attr *instantiateTemplateAttribute(const Attr *At, ASTContext &C, Sema &S,
     }
     case attr::AMDGPUKernelCall: {
       const auto *A = cast<AMDGPUKernelCallAttr>(At);
+      return A->clone(C);
+    }
+    case attr::AMDGPUMaxNumWorkGroups: {
+      const auto *A = cast<AMDGPUMaxNumWorkGroupsAttr>(At);
       return A->clone(C);
     }
     case attr::AMDGPUNumSGPR: {
@@ -143,6 +148,10 @@ Attr *instantiateTemplateAttribute(const Attr *At, ASTContext &C, Sema &S,
       const auto *A = cast<AllocSizeAttr>(At);
       return new (C) AllocSizeAttr(C, *A, A->getElemSizeParam(), A->getNumElemsParam());
     }
+    case attr::Allocating: {
+      const auto *A = cast<AllocatingAttr>(At);
+      return A->clone(C);
+    }
     case attr::AlwaysDestroy: {
       const auto *A = cast<AlwaysDestroyAttr>(At);
       return A->clone(C);
@@ -183,16 +192,48 @@ Attr *instantiateTemplateAttribute(const Attr *At, ASTContext &C, Sema &S,
       const auto *A = cast<ArgumentWithTypeTagAttr>(At);
       return A->clone(C);
     }
+    case attr::ArmAgnostic: {
+      const auto *A = cast<ArmAgnosticAttr>(At);
+      return A->clone(C);
+    }
     case attr::ArmBuiltinAlias: {
       const auto *A = cast<ArmBuiltinAliasAttr>(At);
+      return A->clone(C);
+    }
+    case attr::ArmIn: {
+      const auto *A = cast<ArmInAttr>(At);
+      return A->clone(C);
+    }
+    case attr::ArmInOut: {
+      const auto *A = cast<ArmInOutAttr>(At);
+      return A->clone(C);
+    }
+    case attr::ArmLocallyStreaming: {
+      const auto *A = cast<ArmLocallyStreamingAttr>(At);
       return A->clone(C);
     }
     case attr::ArmMveStrictPolymorphism: {
       const auto *A = cast<ArmMveStrictPolymorphismAttr>(At);
       return A->clone(C);
     }
+    case attr::ArmNew: {
+      const auto *A = cast<ArmNewAttr>(At);
+      return A->clone(C);
+    }
+    case attr::ArmOut: {
+      const auto *A = cast<ArmOutAttr>(At);
+      return A->clone(C);
+    }
+    case attr::ArmPreserves: {
+      const auto *A = cast<ArmPreservesAttr>(At);
+      return A->clone(C);
+    }
     case attr::ArmStreaming: {
       const auto *A = cast<ArmStreamingAttr>(At);
+      return A->clone(C);
+    }
+    case attr::ArmStreamingCompatible: {
+      const auto *A = cast<ArmStreamingCompatibleAttr>(At);
       return A->clone(C);
     }
     case attr::Artificial: {
@@ -258,10 +299,6 @@ Attr *instantiateTemplateAttribute(const Attr *At, ASTContext &C, Sema &S,
       const auto *A = cast<AssumeAlignedAttr>(At);
       return A->clone(C);
     }
-    case attr::Assumption: {
-      const auto *A = cast<AssumptionAttr>(At);
-      return A->clone(C);
-    }
     case attr::Availability: {
       const auto *A = cast<AvailabilityAttr>(At);
       return A->clone(C);
@@ -270,8 +307,16 @@ Attr *instantiateTemplateAttribute(const Attr *At, ASTContext &C, Sema &S,
       const auto *A = cast<AvailableOnlyInDefaultEvalMethodAttr>(At);
       return A->clone(C);
     }
+    case attr::BPFFastCall: {
+      const auto *A = cast<BPFFastCallAttr>(At);
+      return A->clone(C);
+    }
     case attr::BPFPreserveAccessIndex: {
       const auto *A = cast<BPFPreserveAccessIndexAttr>(At);
+      return A->clone(C);
+    }
+    case attr::BPFPreserveStaticOffset: {
+      const auto *A = cast<BPFPreserveStaticOffsetAttr>(At);
       return A->clone(C);
     }
     case attr::BTFDeclTag: {
@@ -280,6 +325,10 @@ Attr *instantiateTemplateAttribute(const Attr *At, ASTContext &C, Sema &S,
     }
     case attr::BTFTypeTag: {
       const auto *A = cast<BTFTypeTagAttr>(At);
+      return A->clone(C);
+    }
+    case attr::Blocking: {
+      const auto *A = cast<BlockingAttr>(At);
       return A->clone(C);
     }
     case attr::Blocks: {
@@ -358,6 +407,10 @@ Attr *instantiateTemplateAttribute(const Attr *At, ASTContext &C, Sema &S,
       const auto *A = cast<CUDAGlobalAttr>(At);
       return A->clone(C);
     }
+    case attr::CUDAGridConstant: {
+      const auto *A = cast<CUDAGridConstantAttr>(At);
+      return A->clone(C);
+    }
     case attr::CUDAHost: {
       const auto *A = cast<CUDAHostAttr>(At);
       return A->clone(C);
@@ -376,6 +429,10 @@ Attr *instantiateTemplateAttribute(const Attr *At, ASTContext &C, Sema &S,
     }
     case attr::CXX11NoReturn: {
       const auto *A = cast<CXX11NoReturnAttr>(At);
+      return A->clone(C);
+    }
+    case attr::CXXAssume: {
+      const auto *A = cast<CXXAssumeAttr>(At);
       return A->clone(C);
     }
     case attr::CallableWhen: {
@@ -406,12 +463,24 @@ Attr *instantiateTemplateAttribute(const Attr *At, ASTContext &C, Sema &S,
       const auto *A = cast<CleanupAttr>(At);
       return A->clone(C);
     }
+    case attr::ClspvLibclcBuiltin: {
+      const auto *A = cast<ClspvLibclcBuiltinAttr>(At);
+      return A->clone(C);
+    }
     case attr::CmseNSCall: {
       const auto *A = cast<CmseNSCallAttr>(At);
       return A->clone(C);
     }
     case attr::CmseNSEntry: {
       const auto *A = cast<CmseNSEntryAttr>(At);
+      return A->clone(C);
+    }
+    case attr::CodeAlign: {
+      const auto *A = cast<CodeAlignAttr>(At);
+      return A->clone(C);
+    }
+    case attr::CodeModel: {
+      const auto *A = cast<CodeModelAttr>(At);
       return A->clone(C);
     }
     case attr::CodeSeg: {
@@ -454,6 +523,42 @@ Attr *instantiateTemplateAttribute(const Attr *At, ASTContext &C, Sema &S,
       const auto *A = cast<ConvergentAttr>(At);
       return A->clone(C);
     }
+    case attr::CoroAwaitElidable: {
+      const auto *A = cast<CoroAwaitElidableAttr>(At);
+      return A->clone(C);
+    }
+    case attr::CoroAwaitElidableArgument: {
+      const auto *A = cast<CoroAwaitElidableArgumentAttr>(At);
+      return A->clone(C);
+    }
+    case attr::CoroDisableLifetimeBound: {
+      const auto *A = cast<CoroDisableLifetimeBoundAttr>(At);
+      return A->clone(C);
+    }
+    case attr::CoroLifetimeBound: {
+      const auto *A = cast<CoroLifetimeBoundAttr>(At);
+      return A->clone(C);
+    }
+    case attr::CoroOnlyDestroyWhenComplete: {
+      const auto *A = cast<CoroOnlyDestroyWhenCompleteAttr>(At);
+      return A->clone(C);
+    }
+    case attr::CoroReturnType: {
+      const auto *A = cast<CoroReturnTypeAttr>(At);
+      return A->clone(C);
+    }
+    case attr::CoroWrapper: {
+      const auto *A = cast<CoroWrapperAttr>(At);
+      return A->clone(C);
+    }
+    case attr::CountedBy: {
+      const auto *A = cast<CountedByAttr>(At);
+      return A->clone(C);
+    }
+    case attr::CountedByOrNull: {
+      const auto *A = cast<CountedByOrNullAttr>(At);
+      return A->clone(C);
+    }
     case attr::DLLExport: {
       const auto *A = cast<DLLExportAttr>(At);
       return A->clone(C);
@@ -492,7 +597,7 @@ Attr *instantiateTemplateAttribute(const Attr *At, ASTContext &C, Sema &S,
           return nullptr;
         tempInstCond = Result.get();
       }
-      return new (C) DiagnoseIfAttr(C, *A, tempInstCond, A->getMessage(), A->getDiagnosticType(), A->getArgDependent(), A->getParent());
+      return new (C) DiagnoseIfAttr(C, *A, tempInstCond, A->getMessage(), A->getDefaultSeverity(), A->getWarningGroup(), A->getArgDependent(), A->getParent());
     }
     case attr::DisableSanitizerInstrumentation: {
       const auto *A = cast<DisableSanitizerInstrumentationAttr>(At);
@@ -563,6 +668,10 @@ Attr *instantiateTemplateAttribute(const Attr *At, ASTContext &C, Sema &S,
       }
       return new (C) ExclusiveTrylockFunctionAttr(C, *A, tempInstSuccessValue, tempInstArgs, A->args_size());
     }
+    case attr::ExplicitInit: {
+      const auto *A = cast<ExplicitInitAttr>(At);
+      return A->clone(C);
+    }
     case attr::ExternalSourceSymbol: {
       const auto *A = cast<ExternalSourceSymbolAttr>(At);
       return A->clone(C);
@@ -623,12 +732,40 @@ Attr *instantiateTemplateAttribute(const Attr *At, ASTContext &C, Sema &S,
       const auto *A = cast<HIPManagedAttr>(At);
       return A->clone(C);
     }
+    case attr::HLSLContainedType: {
+      const auto *A = cast<HLSLContainedTypeAttr>(At);
+      return A->clone(C);
+    }
+    case attr::HLSLControlFlowHint: {
+      const auto *A = cast<HLSLControlFlowHintAttr>(At);
+      return A->clone(C);
+    }
     case attr::HLSLGroupSharedAddressSpace: {
       const auto *A = cast<HLSLGroupSharedAddressSpaceAttr>(At);
       return A->clone(C);
     }
+    case attr::HLSLLoopHint: {
+      const auto *A = cast<HLSLLoopHintAttr>(At);
+      return A->clone(C);
+    }
     case attr::HLSLNumThreads: {
       const auto *A = cast<HLSLNumThreadsAttr>(At);
+      return A->clone(C);
+    }
+    case attr::HLSLPackOffset: {
+      const auto *A = cast<HLSLPackOffsetAttr>(At);
+      return A->clone(C);
+    }
+    case attr::HLSLParamModifier: {
+      const auto *A = cast<HLSLParamModifierAttr>(At);
+      return A->clone(C);
+    }
+    case attr::HLSLROV: {
+      const auto *A = cast<HLSLROVAttr>(At);
+      return A->clone(C);
+    }
+    case attr::HLSLRawBuffer: {
+      const auto *A = cast<HLSLRawBufferAttr>(At);
       return A->clone(C);
     }
     case attr::HLSLResource: {
@@ -639,20 +776,40 @@ Attr *instantiateTemplateAttribute(const Attr *At, ASTContext &C, Sema &S,
       const auto *A = cast<HLSLResourceBindingAttr>(At);
       return A->clone(C);
     }
+    case attr::HLSLResourceClass: {
+      const auto *A = cast<HLSLResourceClassAttr>(At);
+      return A->clone(C);
+    }
     case attr::HLSLSV_DispatchThreadID: {
       const auto *A = cast<HLSLSV_DispatchThreadIDAttr>(At);
+      return A->clone(C);
+    }
+    case attr::HLSLSV_GroupID: {
+      const auto *A = cast<HLSLSV_GroupIDAttr>(At);
       return A->clone(C);
     }
     case attr::HLSLSV_GroupIndex: {
       const auto *A = cast<HLSLSV_GroupIndexAttr>(At);
       return A->clone(C);
     }
+    case attr::HLSLSV_GroupThreadID: {
+      const auto *A = cast<HLSLSV_GroupThreadIDAttr>(At);
+      return A->clone(C);
+    }
     case attr::HLSLShader: {
       const auto *A = cast<HLSLShaderAttr>(At);
       return A->clone(C);
     }
+    case attr::HLSLWaveSize: {
+      const auto *A = cast<HLSLWaveSizeAttr>(At);
+      return A->clone(C);
+    }
     case attr::Hot: {
       const auto *A = cast<HotAttr>(At);
+      return A->clone(C);
+    }
+    case attr::HybridPatchable: {
+      const auto *A = cast<HybridPatchableAttr>(At);
       return A->clone(C);
     }
     case attr::IBAction: {
@@ -703,6 +860,10 @@ Attr *instantiateTemplateAttribute(const Attr *At, ASTContext &C, Sema &S,
       const auto *A = cast<LifetimeBoundAttr>(At);
       return A->clone(C);
     }
+    case attr::LifetimeCaptureBy: {
+      const auto *A = cast<LifetimeCaptureByAttr>(At);
+      return A->clone(C);
+    }
     case attr::Likely: {
       const auto *A = cast<LikelyAttr>(At);
       return A->clone(C);
@@ -748,6 +909,10 @@ Attr *instantiateTemplateAttribute(const Attr *At, ASTContext &C, Sema &S,
       const auto *A = cast<M68kInterruptAttr>(At);
       return A->clone(C);
     }
+    case attr::M68kRTD: {
+      const auto *A = cast<M68kRTDAttr>(At);
+      return A->clone(C);
+    }
     case attr::MIGServerRoutine: {
       const auto *A = cast<MIGServerRoutineAttr>(At);
       return A->clone(C);
@@ -758,6 +923,10 @@ Attr *instantiateTemplateAttribute(const Attr *At, ASTContext &C, Sema &S,
     }
     case attr::MSAllocator: {
       const auto *A = cast<MSAllocatorAttr>(At);
+      return A->clone(C);
+    }
+    case attr::MSConstexpr: {
+      const auto *A = cast<MSConstexprAttr>(At);
       return A->clone(C);
     }
     case attr::MSInheritance: {
@@ -872,6 +1041,10 @@ Attr *instantiateTemplateAttribute(const Attr *At, ASTContext &C, Sema &S,
       const auto *A = cast<NoCommonAttr>(At);
       return A->clone(C);
     }
+    case attr::NoConvergent: {
+      const auto *A = cast<NoConvergentAttr>(At);
+      return A->clone(C);
+    }
     case attr::NoDebug: {
       const auto *A = cast<NoDebugAttr>(At);
       return A->clone(C);
@@ -928,6 +1101,10 @@ Attr *instantiateTemplateAttribute(const Attr *At, ASTContext &C, Sema &S,
       const auto *A = cast<NoSanitizeAttr>(At);
       return A->clone(C);
     }
+    case attr::NoSpecializations: {
+      const auto *A = cast<NoSpecializationsAttr>(At);
+      return new (C) NoSpecializationsAttr(C, *A, A->getMessage());
+    }
     case attr::NoSpeculativeLoadHardening: {
       const auto *A = cast<NoSpeculativeLoadHardeningAttr>(At);
       return A->clone(C);
@@ -948,12 +1125,24 @@ Attr *instantiateTemplateAttribute(const Attr *At, ASTContext &C, Sema &S,
       const auto *A = cast<NoThrowAttr>(At);
       return A->clone(C);
     }
+    case attr::NoTrivialAutoVarInit: {
+      const auto *A = cast<NoTrivialAutoVarInitAttr>(At);
+      return A->clone(C);
+    }
     case attr::NoUniqueAddress: {
       const auto *A = cast<NoUniqueAddressAttr>(At);
       return A->clone(C);
     }
     case attr::NoUwtable: {
       const auto *A = cast<NoUwtableAttr>(At);
+      return A->clone(C);
+    }
+    case attr::NonAllocating: {
+      const auto *A = cast<NonAllocatingAttr>(At);
+      return A->clone(C);
+    }
+    case attr::NonBlocking: {
+      const auto *A = cast<NonBlockingAttr>(At);
       return A->clone(C);
     }
     case attr::NonNull: {
@@ -966,6 +1155,10 @@ Attr *instantiateTemplateAttribute(const Attr *At, ASTContext &C, Sema &S,
     }
     case attr::OMPAllocateDecl: {
       const auto *A = cast<OMPAllocateDeclAttr>(At);
+      return A->clone(C);
+    }
+    case attr::OMPAssume: {
+      const auto *A = cast<OMPAssumeAttr>(At);
       return A->clone(C);
     }
     case attr::OMPCaptureKind: {
@@ -1252,12 +1445,20 @@ Attr *instantiateTemplateAttribute(const Attr *At, ASTContext &C, Sema &S,
         return nullptr;
       return new (C) PreferredNameAttr(C, *A, tempInstTypedefType);
     }
+    case attr::PreferredType: {
+      const auto *A = cast<PreferredTypeAttr>(At);
+      return A->clone(C);
+    }
     case attr::PreserveAll: {
       const auto *A = cast<PreserveAllAttr>(At);
       return A->clone(C);
     }
     case attr::PreserveMost: {
       const auto *A = cast<PreserveMostAttr>(At);
+      return A->clone(C);
+    }
+    case attr::PreserveNone: {
+      const auto *A = cast<PreserveNoneAttr>(At);
       return A->clone(C);
     }
     case attr::PtGuardedBy: {
@@ -1290,6 +1491,10 @@ Attr *instantiateTemplateAttribute(const Attr *At, ASTContext &C, Sema &S,
     }
     case attr::RISCVInterrupt: {
       const auto *A = cast<RISCVInterruptAttr>(At);
+      return A->clone(C);
+    }
+    case attr::RISCVVectorCC: {
+      const auto *A = cast<RISCVVectorCCAttr>(At);
       return A->clone(C);
     }
     case attr::RandomizeLayout: {
@@ -1327,10 +1532,6 @@ Attr *instantiateTemplateAttribute(const Attr *At, ASTContext &C, Sema &S,
     }
     case attr::ReleaseHandle: {
       const auto *A = cast<ReleaseHandleAttr>(At);
-      return A->clone(C);
-    }
-    case attr::RenderScriptKernel: {
-      const auto *A = cast<RenderScriptKernelAttr>(At);
       return A->clone(C);
     }
     case attr::ReqdWorkGroupSize: {
@@ -1382,6 +1583,14 @@ Attr *instantiateTemplateAttribute(const Attr *At, ASTContext &C, Sema &S,
       const auto *A = cast<SYCLKernelAttr>(At);
       return A->clone(C);
     }
+    case attr::SYCLKernelEntryPoint: {
+      const auto *A = cast<SYCLKernelEntryPointAttr>(At);
+      TypeSourceInfo * tempInstKernelName =
+        S.SubstType(A->getKernelNameLoc(), TemplateArgs, A->getLoc(), A->getAttrName());
+      if (!tempInstKernelName)
+        return nullptr;
+      return new (C) SYCLKernelEntryPointAttr(C, *A, tempInstKernelName, A->getInvalid());
+    }
     case attr::SYCLSpecialClass: {
       const auto *A = cast<SYCLSpecialClassAttr>(At);
       return A->clone(C);
@@ -1430,6 +1639,14 @@ Attr *instantiateTemplateAttribute(const Attr *At, ASTContext &C, Sema &S,
         }
       }
       return new (C) SharedTrylockFunctionAttr(C, *A, tempInstSuccessValue, tempInstArgs, A->args_size());
+    }
+    case attr::SizedBy: {
+      const auto *A = cast<SizedByAttr>(At);
+      return A->clone(C);
+    }
+    case attr::SizedByOrNull: {
+      const auto *A = cast<SizedByOrNullAttr>(At);
+      return A->clone(C);
     }
     case attr::SpeculativeLoadHardening: {
       const auto *A = cast<SpeculativeLoadHardeningAttr>(At);
@@ -1503,6 +1720,14 @@ Attr *instantiateTemplateAttribute(const Attr *At, ASTContext &C, Sema &S,
       const auto *A = cast<SwiftErrorResultAttr>(At);
       return A->clone(C);
     }
+    case attr::SwiftImportAsNonGeneric: {
+      const auto *A = cast<SwiftImportAsNonGenericAttr>(At);
+      return A->clone(C);
+    }
+    case attr::SwiftImportPropertyAsAccessors: {
+      const auto *A = cast<SwiftImportPropertyAsAccessorsAttr>(At);
+      return A->clone(C);
+    }
     case attr::SwiftIndirectResult: {
       const auto *A = cast<SwiftIndirectResultAttr>(At);
       return A->clone(C);
@@ -1521,6 +1746,14 @@ Attr *instantiateTemplateAttribute(const Attr *At, ASTContext &C, Sema &S,
     }
     case attr::SwiftPrivate: {
       const auto *A = cast<SwiftPrivateAttr>(At);
+      return A->clone(C);
+    }
+    case attr::SwiftVersionedAddition: {
+      const auto *A = cast<SwiftVersionedAdditionAttr>(At);
+      return A->clone(C);
+    }
+    case attr::SwiftVersionedRemoval: {
+      const auto *A = cast<SwiftVersionedRemovalAttr>(At);
       return A->clone(C);
     }
     case attr::SysVABI: {
@@ -1651,6 +1884,10 @@ Attr *instantiateTemplateAttribute(const Attr *At, ASTContext &C, Sema &S,
       const auto *A = cast<UuidAttr>(At);
       return A->clone(C);
     }
+    case attr::VTablePointerAuthentication: {
+      const auto *A = cast<VTablePointerAuthenticationAttr>(At);
+      return A->clone(C);
+    }
     case attr::VecReturn: {
       const auto *A = cast<VecReturnAttr>(At);
       return A->clone(C);
@@ -1743,6 +1980,9 @@ Attr *instantiateTemplateAttributeForDecl(const Attr *At,
     case attr::AMDGPUKernelCall: {
       return nullptr;
     }
+    case attr::AMDGPUMaxNumWorkGroups: {
+      return nullptr;
+    }
     case attr::AMDGPUNumSGPR: {
       return nullptr;
     }
@@ -1801,6 +2041,9 @@ Attr *instantiateTemplateAttributeForDecl(const Attr *At,
     case attr::AllocSize: {
       return nullptr;
     }
+    case attr::Allocating: {
+      return nullptr;
+    }
     case attr::AlwaysDestroy: {
       return nullptr;
     }
@@ -1831,13 +2074,37 @@ Attr *instantiateTemplateAttributeForDecl(const Attr *At,
     case attr::ArgumentWithTypeTag: {
       return nullptr;
     }
+    case attr::ArmAgnostic: {
+      return nullptr;
+    }
     case attr::ArmBuiltinAlias: {
+      return nullptr;
+    }
+    case attr::ArmIn: {
+      return nullptr;
+    }
+    case attr::ArmInOut: {
+      return nullptr;
+    }
+    case attr::ArmLocallyStreaming: {
       return nullptr;
     }
     case attr::ArmMveStrictPolymorphism: {
       return nullptr;
     }
+    case attr::ArmNew: {
+      return nullptr;
+    }
+    case attr::ArmOut: {
+      return nullptr;
+    }
+    case attr::ArmPreserves: {
+      return nullptr;
+    }
     case attr::ArmStreaming: {
+      return nullptr;
+    }
+    case attr::ArmStreamingCompatible: {
       return nullptr;
     }
     case attr::Artificial: {
@@ -1858,22 +2125,28 @@ Attr *instantiateTemplateAttributeForDecl(const Attr *At,
     case attr::AssumeAligned: {
       return nullptr;
     }
-    case attr::Assumption: {
-      return nullptr;
-    }
     case attr::Availability: {
       return nullptr;
     }
     case attr::AvailableOnlyInDefaultEvalMethod: {
       return nullptr;
     }
+    case attr::BPFFastCall: {
+      return nullptr;
+    }
     case attr::BPFPreserveAccessIndex: {
+      return nullptr;
+    }
+    case attr::BPFPreserveStaticOffset: {
       return nullptr;
     }
     case attr::BTFDeclTag: {
       return nullptr;
     }
     case attr::BTFTypeTag: {
+      return nullptr;
+    }
+    case attr::Blocking: {
       return nullptr;
     }
     case attr::Blocks: {
@@ -1935,6 +2208,9 @@ Attr *instantiateTemplateAttributeForDecl(const Attr *At,
     case attr::CUDAGlobal: {
       return nullptr;
     }
+    case attr::CUDAGridConstant: {
+      return nullptr;
+    }
     case attr::CUDAHost: {
       return nullptr;
     }
@@ -1948,6 +2224,9 @@ Attr *instantiateTemplateAttributeForDecl(const Attr *At,
       return nullptr;
     }
     case attr::CXX11NoReturn: {
+      return nullptr;
+    }
+    case attr::CXXAssume: {
       return nullptr;
     }
     case attr::CallableWhen: {
@@ -1971,10 +2250,19 @@ Attr *instantiateTemplateAttributeForDecl(const Attr *At,
     case attr::Cleanup: {
       return nullptr;
     }
+    case attr::ClspvLibclcBuiltin: {
+      return nullptr;
+    }
     case attr::CmseNSCall: {
       return nullptr;
     }
     case attr::CmseNSEntry: {
+      return nullptr;
+    }
+    case attr::CodeAlign: {
+      return nullptr;
+    }
+    case attr::CodeModel: {
       return nullptr;
     }
     case attr::CodeSeg: {
@@ -2005,6 +2293,33 @@ Attr *instantiateTemplateAttributeForDecl(const Attr *At,
       return nullptr;
     }
     case attr::Convergent: {
+      return nullptr;
+    }
+    case attr::CoroAwaitElidable: {
+      return nullptr;
+    }
+    case attr::CoroAwaitElidableArgument: {
+      return nullptr;
+    }
+    case attr::CoroDisableLifetimeBound: {
+      return nullptr;
+    }
+    case attr::CoroLifetimeBound: {
+      return nullptr;
+    }
+    case attr::CoroOnlyDestroyWhenComplete: {
+      return nullptr;
+    }
+    case attr::CoroReturnType: {
+      return nullptr;
+    }
+    case attr::CoroWrapper: {
+      return nullptr;
+    }
+    case attr::CountedBy: {
+      return nullptr;
+    }
+    case attr::CountedByOrNull: {
       return nullptr;
     }
     case attr::DLLExport: {
@@ -2063,6 +2378,9 @@ Attr *instantiateTemplateAttributeForDecl(const Attr *At,
     case attr::ExclusiveTrylockFunction: {
       return nullptr;
     }
+    case attr::ExplicitInit: {
+      return nullptr;
+    }
     case attr::ExternalSourceSymbol: {
       return nullptr;
     }
@@ -2102,10 +2420,31 @@ Attr *instantiateTemplateAttributeForDecl(const Attr *At,
     case attr::HIPManaged: {
       return nullptr;
     }
+    case attr::HLSLContainedType: {
+      return nullptr;
+    }
+    case attr::HLSLControlFlowHint: {
+      return nullptr;
+    }
     case attr::HLSLGroupSharedAddressSpace: {
       return nullptr;
     }
+    case attr::HLSLLoopHint: {
+      return nullptr;
+    }
     case attr::HLSLNumThreads: {
+      return nullptr;
+    }
+    case attr::HLSLPackOffset: {
+      return nullptr;
+    }
+    case attr::HLSLParamModifier: {
+      return nullptr;
+    }
+    case attr::HLSLROV: {
+      return nullptr;
+    }
+    case attr::HLSLRawBuffer: {
       return nullptr;
     }
     case attr::HLSLResource: {
@@ -2114,16 +2453,31 @@ Attr *instantiateTemplateAttributeForDecl(const Attr *At,
     case attr::HLSLResourceBinding: {
       return nullptr;
     }
+    case attr::HLSLResourceClass: {
+      return nullptr;
+    }
     case attr::HLSLSV_DispatchThreadID: {
+      return nullptr;
+    }
+    case attr::HLSLSV_GroupID: {
       return nullptr;
     }
     case attr::HLSLSV_GroupIndex: {
       return nullptr;
     }
+    case attr::HLSLSV_GroupThreadID: {
+      return nullptr;
+    }
     case attr::HLSLShader: {
       return nullptr;
     }
+    case attr::HLSLWaveSize: {
+      return nullptr;
+    }
     case attr::Hot: {
+      return nullptr;
+    }
+    case attr::HybridPatchable: {
       return nullptr;
     }
     case attr::IBAction: {
@@ -2162,6 +2516,9 @@ Attr *instantiateTemplateAttributeForDecl(const Attr *At,
     case attr::LifetimeBound: {
       return nullptr;
     }
+    case attr::LifetimeCaptureBy: {
+      return nullptr;
+    }
     case attr::Likely: {
       return nullptr;
     }
@@ -2180,6 +2537,9 @@ Attr *instantiateTemplateAttributeForDecl(const Attr *At,
     case attr::M68kInterrupt: {
       return nullptr;
     }
+    case attr::M68kRTD: {
+      return nullptr;
+    }
     case attr::MIGServerRoutine: {
       return nullptr;
     }
@@ -2187,6 +2547,9 @@ Attr *instantiateTemplateAttributeForDecl(const Attr *At,
       return nullptr;
     }
     case attr::MSAllocator: {
+      return nullptr;
+    }
+    case attr::MSConstexpr: {
       return nullptr;
     }
     case attr::MSInheritance: {
@@ -2273,6 +2636,9 @@ Attr *instantiateTemplateAttributeForDecl(const Attr *At,
     case attr::NoCommon: {
       return nullptr;
     }
+    case attr::NoConvergent: {
+      return nullptr;
+    }
     case attr::NoDebug: {
       return nullptr;
     }
@@ -2315,6 +2681,10 @@ Attr *instantiateTemplateAttributeForDecl(const Attr *At,
     case attr::NoSanitize: {
       return nullptr;
     }
+    case attr::NoSpecializations: {
+      const auto *A = cast<NoSpecializationsAttr>(At);
+      return new (C) NoSpecializationsAttr(C, *A, A->getMessage());
+    }
     case attr::NoSpeculativeLoadHardening: {
       return nullptr;
     }
@@ -2330,10 +2700,19 @@ Attr *instantiateTemplateAttributeForDecl(const Attr *At,
     case attr::NoThrow: {
       return nullptr;
     }
+    case attr::NoTrivialAutoVarInit: {
+      return nullptr;
+    }
     case attr::NoUniqueAddress: {
       return nullptr;
     }
     case attr::NoUwtable: {
+      return nullptr;
+    }
+    case attr::NonAllocating: {
+      return nullptr;
+    }
+    case attr::NonBlocking: {
       return nullptr;
     }
     case attr::NonNull: {
@@ -2343,6 +2722,9 @@ Attr *instantiateTemplateAttributeForDecl(const Attr *At,
       return nullptr;
     }
     case attr::OMPAllocateDecl: {
+      return nullptr;
+    }
+    case attr::OMPAssume: {
       return nullptr;
     }
     case attr::OMPCaptureKind: {
@@ -2560,10 +2942,16 @@ Attr *instantiateTemplateAttributeForDecl(const Attr *At,
         return nullptr;
       return new (C) PreferredNameAttr(C, *A, tempInstTypedefType);
     }
+    case attr::PreferredType: {
+      return nullptr;
+    }
     case attr::PreserveAll: {
       return nullptr;
     }
     case attr::PreserveMost: {
+      return nullptr;
+    }
+    case attr::PreserveNone: {
       return nullptr;
     }
     case attr::PtGuardedBy: {
@@ -2584,6 +2972,9 @@ Attr *instantiateTemplateAttributeForDecl(const Attr *At,
     case attr::RISCVInterrupt: {
       return nullptr;
     }
+    case attr::RISCVVectorCC: {
+      return nullptr;
+    }
     case attr::RandomizeLayout: {
       return nullptr;
     }
@@ -2600,9 +2991,6 @@ Attr *instantiateTemplateAttributeForDecl(const Attr *At,
       return nullptr;
     }
     case attr::ReleaseHandle: {
-      return nullptr;
-    }
-    case attr::RenderScriptKernel: {
       return nullptr;
     }
     case attr::ReqdWorkGroupSize: {
@@ -2632,6 +3020,9 @@ Attr *instantiateTemplateAttributeForDecl(const Attr *At,
     case attr::SYCLKernel: {
       return nullptr;
     }
+    case attr::SYCLKernelEntryPoint: {
+      return nullptr;
+    }
     case attr::SYCLSpecialClass: {
       return nullptr;
     }
@@ -2651,6 +3042,12 @@ Attr *instantiateTemplateAttributeForDecl(const Attr *At,
       return nullptr;
     }
     case attr::SharedTrylockFunction: {
+      return nullptr;
+    }
+    case attr::SizedBy: {
+      return nullptr;
+    }
+    case attr::SizedByOrNull: {
       return nullptr;
     }
     case attr::SpeculativeLoadHardening: {
@@ -2707,6 +3104,12 @@ Attr *instantiateTemplateAttributeForDecl(const Attr *At,
     case attr::SwiftErrorResult: {
       return nullptr;
     }
+    case attr::SwiftImportAsNonGeneric: {
+      return nullptr;
+    }
+    case attr::SwiftImportPropertyAsAccessors: {
+      return nullptr;
+    }
     case attr::SwiftIndirectResult: {
       return nullptr;
     }
@@ -2720,6 +3123,12 @@ Attr *instantiateTemplateAttributeForDecl(const Attr *At,
       return nullptr;
     }
     case attr::SwiftPrivate: {
+      return nullptr;
+    }
+    case attr::SwiftVersionedAddition: {
+      return nullptr;
+    }
+    case attr::SwiftVersionedRemoval: {
       return nullptr;
     }
     case attr::SysVABI: {
@@ -2802,6 +3211,9 @@ Attr *instantiateTemplateAttributeForDecl(const Attr *At,
       return nullptr;
     }
     case attr::Uuid: {
+      return nullptr;
+    }
+    case attr::VTablePointerAuthentication: {
       return nullptr;
     }
     case attr::VecReturn: {

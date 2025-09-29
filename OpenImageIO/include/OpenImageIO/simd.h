@@ -115,6 +115,8 @@
     // Cuda -- don't include any of these headers
 #elif defined(_WIN32)
 #  include <intrin.h>
+// MSVC's intrin.h includes arm_neon.h, clang (and by extension clang-cl)
+// has a version without this inclusion, so we need to manually add it
 #  if defined(__ARM_NEON__) && !defined(OIIO_NO_NEON)
 #    include <arm_neon.h>
 #  endif

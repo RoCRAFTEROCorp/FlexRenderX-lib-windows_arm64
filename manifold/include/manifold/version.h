@@ -15,8 +15,8 @@
 #pragma once
 
 #define MANIFOLD_VERSION_MAJOR 3
-#define MANIFOLD_VERSION_MINOR 1
-#define MANIFOLD_VERSION_PATCH 0
+#define MANIFOLD_VERSION_MINOR 2
+#define MANIFOLD_VERSION_PATCH 1
 
 // Comparable version numbers to check version in code or preprocessing.
 // Check if your minimum requirements are met with e.g.

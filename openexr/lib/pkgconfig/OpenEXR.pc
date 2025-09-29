@@ -12,7 +12,7 @@ libsuffix=_d
 
 Name: OpenEXR
 Description: OpenEXR image library
-Version: 3.3.2
+Version: 3.3.5
 
 Libs:  -L${libdir} -lOpenEXR${libsuffix} -lOpenEXRUtil${libsuffix} -lOpenEXRCore${libsuffix} -lIex${libsuffix} -lIlmThread${libsuffix}
 Cflags: -I${includedir} -I${OpenEXR_includedir} 

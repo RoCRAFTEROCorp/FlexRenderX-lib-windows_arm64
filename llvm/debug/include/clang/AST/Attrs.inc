@@ -3,12 +3,12 @@
 |* Attribute classes' definitions                                             *|
 |*                                                                            *|
 |* Automatically generated file, do not edit!                                 *|
+|* From: Attr.td                                                              *|
 |*                                                                            *|
 \*===----------------------------------------------------------------------===*/
 
 #ifndef LLVM_CLANG_ATTR_CLASSES_INC
 #define LLVM_CLANG_ATTR_CLASSES_INC
-
 static inline void DelimitAttributeArgument(raw_ostream& OS, bool& IsFirst) {
   if (IsFirst) {
     IsFirst = false;
@@ -16,12 +16,12 @@ static inline void DelimitAttributeArgument(raw_ostream& OS, bool& IsFirst) {
   } else
     OS << ", ";
 }
-class AArch64SVEPcsAttr : public InheritableAttr {
+class CLANG_ABI AArch64SVEPcsAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_aarch64_sve_pcs = 0,
     CXX11_clang_aarch64_sve_pcs = 1,
-    C2x_clang_aarch64_sve_pcs = 2,
+    C23_clang_aarch64_sve_pcs = 2,
   SpellingNotCalculated = 15
 
   };
@@ -45,12 +45,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::AArch64SVEPcs; }
 };
 
-class AArch64VectorPcsAttr : public InheritableAttr {
+class CLANG_ABI AArch64VectorPcsAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_aarch64_vector_pcs = 0,
     CXX11_clang_aarch64_vector_pcs = 1,
-    C2x_clang_aarch64_vector_pcs = 2,
+    C23_clang_aarch64_vector_pcs = 2,
   SpellingNotCalculated = 15
 
   };
@@ -74,7 +74,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::AArch64VectorPcs; }
 };
 
-class AMDGPUFlatWorkGroupSizeAttr : public InheritableAttr {
+class CLANG_ABI AMDGPUFlatWorkGroupSizeAttr : public InheritableAttr {
 Expr * min;
 
 Expr * max;
@@ -116,12 +116,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::AMDGPUFlatWorkGroupSize; }
 };
 
-class AMDGPUKernelCallAttr : public InheritableAttr {
+class CLANG_ABI AMDGPUKernelCallAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_amdgpu_kernel = 0,
     CXX11_clang_amdgpu_kernel = 1,
-    C2x_clang_amdgpu_kernel = 2,
+    C23_clang_amdgpu_kernel = 2,
   SpellingNotCalculated = 15
 
   };
@@ -145,7 +145,59 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::AMDGPUKernelCall; }
 };
 
-class AMDGPUNumSGPRAttr : public InheritableAttr {
+class CLANG_ABI AMDGPUMaxNumWorkGroupsAttr : public InheritableAttr {
+Expr * maxNumWorkGroupsX;
+
+Expr * maxNumWorkGroupsY;
+
+Expr * maxNumWorkGroupsZ;
+
+public:
+  enum Spelling {
+    GNU_amdgpu_max_num_work_groups = 0,
+    CXX11_clang_amdgpu_max_num_work_groups = 1,
+  SpellingNotCalculated = 15
+
+  };
+
+  // Factory methods
+  static AMDGPUMaxNumWorkGroupsAttr *CreateImplicit(ASTContext &Ctx, Expr * MaxNumWorkGroupsX, Expr * MaxNumWorkGroupsY, Expr * MaxNumWorkGroupsZ, const AttributeCommonInfo &CommonInfo);
+  static AMDGPUMaxNumWorkGroupsAttr *Create(ASTContext &Ctx, Expr * MaxNumWorkGroupsX, Expr * MaxNumWorkGroupsY, Expr * MaxNumWorkGroupsZ, const AttributeCommonInfo &CommonInfo);
+  static AMDGPUMaxNumWorkGroupsAttr *CreateImplicit(ASTContext &Ctx, Expr * MaxNumWorkGroupsX, Expr * MaxNumWorkGroupsY, Expr * MaxNumWorkGroupsZ, SourceRange Range = {}, Spelling S = GNU_amdgpu_max_num_work_groups);
+  static AMDGPUMaxNumWorkGroupsAttr *Create(ASTContext &Ctx, Expr * MaxNumWorkGroupsX, Expr * MaxNumWorkGroupsY, Expr * MaxNumWorkGroupsZ, SourceRange Range = {}, Spelling S = GNU_amdgpu_max_num_work_groups);
+
+  // Constructors
+  AMDGPUMaxNumWorkGroupsAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+              , Expr * MaxNumWorkGroupsX
+              , Expr * MaxNumWorkGroupsY
+              , Expr * MaxNumWorkGroupsZ
+             );
+  AMDGPUMaxNumWorkGroupsAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+              , Expr * MaxNumWorkGroupsX
+             );
+
+  AMDGPUMaxNumWorkGroupsAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+  Expr * getMaxNumWorkGroupsX() const {
+    return maxNumWorkGroupsX;
+  }
+
+  Expr * getMaxNumWorkGroupsY() const {
+    return maxNumWorkGroupsY;
+  }
+
+  Expr * getMaxNumWorkGroupsZ() const {
+    return maxNumWorkGroupsZ;
+  }
+
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::AMDGPUMaxNumWorkGroups; }
+};
+
+class CLANG_ABI AMDGPUNumSGPRAttr : public InheritableAttr {
 unsigned numSGPR;
 
 public:
@@ -180,7 +232,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::AMDGPUNumSGPR; }
 };
 
-class AMDGPUNumVGPRAttr : public InheritableAttr {
+class CLANG_ABI AMDGPUNumVGPRAttr : public InheritableAttr {
 unsigned numVGPR;
 
 public:
@@ -215,7 +267,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::AMDGPUNumVGPR; }
 };
 
-class AMDGPUWavesPerEUAttr : public InheritableAttr {
+class CLANG_ABI AMDGPUWavesPerEUAttr : public InheritableAttr {
 Expr * min;
 
 Expr * max;
@@ -260,7 +312,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::AMDGPUWavesPerEU; }
 };
 
-class ARMInterruptAttr : public InheritableAttr {
+class CLANG_ABI ARMInterruptAttr : public InheritableAttr {
 public:
   enum InterruptType {
     IRQ,
@@ -271,26 +323,26 @@ public:
     Generic
   };
 private:
-  InterruptType interrupt;
+  ARMInterruptAttr::InterruptType interrupt;
 
 public:
   enum Spelling {
     GNU_interrupt = 0,
     CXX11_gnu_interrupt = 1,
-    C2x_gnu_interrupt = 2,
+    C23_gnu_interrupt = 2,
   SpellingNotCalculated = 15
 
   };
 
   // Factory methods
-  static ARMInterruptAttr *CreateImplicit(ASTContext &Ctx, InterruptType Interrupt, const AttributeCommonInfo &CommonInfo);
-  static ARMInterruptAttr *Create(ASTContext &Ctx, InterruptType Interrupt, const AttributeCommonInfo &CommonInfo);
-  static ARMInterruptAttr *CreateImplicit(ASTContext &Ctx, InterruptType Interrupt, SourceRange Range = {}, Spelling S = GNU_interrupt);
-  static ARMInterruptAttr *Create(ASTContext &Ctx, InterruptType Interrupt, SourceRange Range = {}, Spelling S = GNU_interrupt);
+  static ARMInterruptAttr *CreateImplicit(ASTContext &Ctx, ARMInterruptAttr::InterruptType Interrupt, const AttributeCommonInfo &CommonInfo);
+  static ARMInterruptAttr *Create(ASTContext &Ctx, ARMInterruptAttr::InterruptType Interrupt, const AttributeCommonInfo &CommonInfo);
+  static ARMInterruptAttr *CreateImplicit(ASTContext &Ctx, ARMInterruptAttr::InterruptType Interrupt, SourceRange Range = {}, Spelling S = GNU_interrupt);
+  static ARMInterruptAttr *Create(ASTContext &Ctx, ARMInterruptAttr::InterruptType Interrupt, SourceRange Range = {}, Spelling S = GNU_interrupt);
 
   // Constructors
   ARMInterruptAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
-              , InterruptType Interrupt
+              , ARMInterruptAttr::InterruptType Interrupt
              );
   ARMInterruptAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
              );
@@ -299,23 +351,23 @@ public:
   void printPretty(raw_ostream &OS,
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
-  InterruptType getInterrupt() const {
+  ARMInterruptAttr::InterruptType getInterrupt() const {
     return interrupt;
   }
 
-  static bool ConvertStrToInterruptType(StringRef Val, InterruptType &Out);
-  static const char *ConvertInterruptTypeToStr(InterruptType Val);
+  static bool ConvertStrToInterruptType(StringRef Val, ARMInterruptAttr::InterruptType &Out);
+  static const char *ConvertInterruptTypeToStr(ARMInterruptAttr::InterruptType Val);
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ARMInterrupt; }
 };
 
-class AVRInterruptAttr : public InheritableAttr {
+class CLANG_ABI AVRInterruptAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_interrupt = 0,
     CXX11_gnu_interrupt = 1,
-    C2x_gnu_interrupt = 2,
+    C23_gnu_interrupt = 2,
   SpellingNotCalculated = 15
 
   };
@@ -339,12 +391,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::AVRInterrupt; }
 };
 
-class AVRSignalAttr : public InheritableAttr {
+class CLANG_ABI AVRSignalAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_signal = 0,
     CXX11_gnu_signal = 1,
-    C2x_gnu_signal = 2,
+    C23_gnu_signal = 2,
   SpellingNotCalculated = 15
 
   };
@@ -368,7 +420,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::AVRSignal; }
 };
 
-class AbiTagAttr : public Attr {
+class CLANG_ABI AbiTagAttr : public Attr {
   unsigned tags_Size;
   StringRef *tags_;
 
@@ -409,7 +461,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::AbiTag; }
 };
 
-class AcquireCapabilityAttr : public InheritableAttr {
+class CLANG_ABI AcquireCapabilityAttr : public InheritableAttr {
   unsigned args_Size;
   Expr * *args_;
 
@@ -458,7 +510,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::AcquireCapability; }
 };
 
-class AcquireHandleAttr : public InheritableAttr {
+class CLANG_ABI AcquireHandleAttr : public InheritableAttr {
 unsigned handleTypeLength;
 char *handleType;
 
@@ -466,7 +518,7 @@ public:
   enum Spelling {
     GNU_acquire_handle = 0,
     CXX11_clang_acquire_handle = 1,
-    C2x_clang_acquire_handle = 2,
+    C23_clang_acquire_handle = 2,
   SpellingNotCalculated = 15
 
   };
@@ -504,7 +556,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::AcquireHandle; }
 };
 
-class AcquiredAfterAttr : public InheritableAttr {
+class CLANG_ABI AcquiredAfterAttr : public InheritableAttr {
   unsigned args_Size;
   Expr * *args_;
 
@@ -538,7 +590,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::AcquiredAfter; }
 };
 
-class AcquiredBeforeAttr : public InheritableAttr {
+class CLANG_ABI AcquiredBeforeAttr : public InheritableAttr {
   unsigned args_Size;
   Expr * *args_;
 
@@ -572,14 +624,14 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::AcquiredBefore; }
 };
 
-class AddressSpaceAttr : public TypeAttr {
+class CLANG_ABI AddressSpaceAttr : public TypeAttr {
 int addressSpace;
 
 public:
   enum Spelling {
     GNU_address_space = 0,
     CXX11_clang_address_space = 1,
-    C2x_clang_address_space = 2,
+    C23_clang_address_space = 2,
   SpellingNotCalculated = 15
 
   };
@@ -608,7 +660,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::AddressSpace; }
 };
 
-class AliasAttr : public Attr {
+class CLANG_ABI AliasAttr : public Attr {
 unsigned aliaseeLength;
 char *aliasee;
 
@@ -616,7 +668,7 @@ public:
   enum Spelling {
     GNU_alias = 0,
     CXX11_gnu_alias = 1,
-    C2x_gnu_alias = 2,
+    C23_gnu_alias = 2,
   SpellingNotCalculated = 15
 
   };
@@ -654,7 +706,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Alias; }
 };
 
-class AlignMac68kAttr : public InheritableAttr {
+class CLANG_ABI AlignMac68kAttr : public InheritableAttr {
 public:
   // Factory methods
   static AlignMac68kAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
@@ -675,7 +727,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::AlignMac68k; }
 };
 
-class AlignNaturalAttr : public InheritableAttr {
+class CLANG_ABI AlignNaturalAttr : public InheritableAttr {
 public:
   // Factory methods
   static AlignNaturalAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
@@ -696,7 +748,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::AlignNatural; }
 };
 
-class AlignValueAttr : public Attr {
+class CLANG_ABI AlignValueAttr : public Attr {
 Expr * alignment;
 
 public:
@@ -724,7 +776,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::AlignValue; }
 };
 
-class AlignedAttr : public InheritableAttr {
+class CLANG_ABI AlignedAttr : public InheritableAttr {
 bool isalignmentExpr;
 union {
 Expr *alignmentExpr;
@@ -737,7 +789,7 @@ public:
   enum Spelling {
     GNU_aligned = 0,
     CXX11_gnu_aligned = 1,
-    C2x_gnu_aligned = 2,
+    C23_gnu_aligned = 2,
     Declspec_align = 3,
     Keyword_alignas = 4,
     Keyword_Alignas = 5,
@@ -794,14 +846,14 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Aligned; }
 };
 
-class AllocAlignAttr : public InheritableAttr {
+class CLANG_ABI AllocAlignAttr : public InheritableAttr {
 ParamIdx paramIndex;
 
 public:
   enum Spelling {
     GNU_alloc_align = 0,
     CXX11_gnu_alloc_align = 1,
-    C2x_gnu_alloc_align = 2,
+    C23_gnu_alloc_align = 2,
   SpellingNotCalculated = 15
 
   };
@@ -830,7 +882,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::AllocAlign; }
 };
 
-class AllocSizeAttr : public InheritableAttr {
+class CLANG_ABI AllocSizeAttr : public InheritableAttr {
 ParamIdx elemSizeParam;
 
 ParamIdx numElemsParam;
@@ -839,7 +891,7 @@ public:
   enum Spelling {
     GNU_alloc_size = 0,
     CXX11_gnu_alloc_size = 1,
-    C2x_gnu_alloc_size = 2,
+    C23_gnu_alloc_size = 2,
   SpellingNotCalculated = 15
 
   };
@@ -876,7 +928,36 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::AllocSize; }
 };
 
-class AlwaysDestroyAttr : public InheritableAttr {
+class CLANG_ABI AllocatingAttr : public TypeAttr {
+public:
+  enum Spelling {
+    GNU_allocating = 0,
+    CXX11_clang_allocating = 1,
+    C23_clang_allocating = 2,
+  SpellingNotCalculated = 15
+
+  };
+
+  // Factory methods
+  static AllocatingAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static AllocatingAttr *Create(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static AllocatingAttr *CreateImplicit(ASTContext &Ctx, SourceRange Range = {}, Spelling S = GNU_allocating);
+  static AllocatingAttr *Create(ASTContext &Ctx, SourceRange Range = {}, Spelling S = GNU_allocating);
+
+  // Constructors
+  AllocatingAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             );
+
+  AllocatingAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::Allocating; }
+};
+
+class CLANG_ABI AlwaysDestroyAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_always_destroy = 0,
@@ -904,14 +985,14 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::AlwaysDestroy; }
 };
 
-class AlwaysInlineAttr : public DeclOrStmtAttr {
+class CLANG_ABI AlwaysInlineAttr : public DeclOrStmtAttr {
 public:
   enum Spelling {
     GNU_always_inline = 0,
     CXX11_gnu_always_inline = 1,
-    C2x_gnu_always_inline = 2,
+    C23_gnu_always_inline = 2,
     CXX11_clang_always_inline = 3,
-    C2x_clang_always_inline = 4,
+    C23_clang_always_inline = 4,
     Keyword_forceinline = 5,
   SpellingNotCalculated = 15
 
@@ -939,7 +1020,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::AlwaysInline; }
 };
 
-class AnalyzerNoReturnAttr : public InheritableAttr {
+class CLANG_ABI AnalyzerNoReturnAttr : public InheritableAttr {
 public:
   // Factory methods
   static AnalyzerNoReturnAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
@@ -960,7 +1041,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::AnalyzerNoReturn; }
 };
 
-class AnnotateAttr : public InheritableParamAttr {
+class CLANG_ABI AnnotateAttr : public InheritableParamOrStmtAttr {
 unsigned annotationLength;
 char *annotation;
 
@@ -974,7 +1055,7 @@ public:
   enum Spelling {
     GNU_annotate = 0,
     CXX11_clang_annotate = 1,
-    C2x_clang_annotate = 2,
+    C23_clang_annotate = 2,
   SpellingNotCalculated = 15
 
   };
@@ -1048,7 +1129,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Annotate; }
 };
 
-class AnnotateTypeAttr : public TypeAttr {
+class CLANG_ABI AnnotateTypeAttr : public TypeAttr {
 unsigned annotationLength;
 char *annotation;
 
@@ -1061,7 +1142,7 @@ char *annotation;
 public:
   enum Spelling {
     CXX11_clang_annotate_type = 0,
-    C2x_clang_annotate_type = 1,
+    C23_clang_annotate_type = 1,
   SpellingNotCalculated = 15
 
   };
@@ -1126,12 +1207,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::AnnotateType; }
 };
 
-class AnyX86InterruptAttr : public InheritableAttr {
+class CLANG_ABI AnyX86InterruptAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_interrupt = 0,
     CXX11_gnu_interrupt = 1,
-    C2x_gnu_interrupt = 2,
+    C23_gnu_interrupt = 2,
   SpellingNotCalculated = 15
 
   };
@@ -1155,12 +1236,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::AnyX86Interrupt; }
 };
 
-class AnyX86NoCallerSavedRegistersAttr : public InheritableAttr {
+class CLANG_ABI AnyX86NoCallerSavedRegistersAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_no_caller_saved_registers = 0,
     CXX11_gnu_no_caller_saved_registers = 1,
-    C2x_gnu_no_caller_saved_registers = 2,
+    C23_gnu_no_caller_saved_registers = 2,
   SpellingNotCalculated = 15
 
   };
@@ -1184,12 +1265,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::AnyX86NoCallerSavedRegisters; }
 };
 
-class AnyX86NoCfCheckAttr : public InheritableAttr {
+class CLANG_ABI AnyX86NoCfCheckAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_nocf_check = 0,
     CXX11_gnu_nocf_check = 1,
-    C2x_gnu_nocf_check = 2,
+    C23_gnu_nocf_check = 2,
   SpellingNotCalculated = 15
 
   };
@@ -1213,12 +1294,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::AnyX86NoCfCheck; }
 };
 
-class ArcWeakrefUnavailableAttr : public InheritableAttr {
+class CLANG_ABI ArcWeakrefUnavailableAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_objc_arc_weak_reference_unavailable = 0,
     CXX11_clang_objc_arc_weak_reference_unavailable = 1,
-    C2x_clang_objc_arc_weak_reference_unavailable = 2,
+    C23_clang_objc_arc_weak_reference_unavailable = 2,
   SpellingNotCalculated = 15
 
   };
@@ -1242,7 +1323,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::ArcWeakrefUnavailable; }
 };
 
-class ArgumentWithTypeTagAttr : public InheritableAttr {
+class CLANG_ABI ArgumentWithTypeTagAttr : public InheritableAttr {
 IdentifierInfo * argumentKind;
 
 ParamIdx argumentIdx;
@@ -1255,10 +1336,10 @@ public:
   enum Spelling {
     GNU_argument_with_type_tag = 0,
     CXX11_clang_argument_with_type_tag = 1,
-    C2x_clang_argument_with_type_tag = 2,
+    C23_clang_argument_with_type_tag = 2,
     GNU_pointer_with_type_tag = 3,
     CXX11_clang_pointer_with_type_tag = 4,
-    C2x_clang_pointer_with_type_tag = 5,
+    C23_clang_pointer_with_type_tag = 5,
   SpellingNotCalculated = 15
 
   };
@@ -1312,14 +1393,48 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::ArgumentWithTypeTag; }
 };
 
-class ArmBuiltinAliasAttr : public InheritableAttr {
+class CLANG_ABI ArmAgnosticAttr : public TypeAttr {
+  unsigned agnosticArgs_Size;
+  StringRef *agnosticArgs_;
+
+public:
+  // Factory methods
+  static ArmAgnosticAttr *CreateImplicit(ASTContext &Ctx, StringRef *AgnosticArgs, unsigned AgnosticArgsSize, const AttributeCommonInfo &CommonInfo);
+  static ArmAgnosticAttr *Create(ASTContext &Ctx, StringRef *AgnosticArgs, unsigned AgnosticArgsSize, const AttributeCommonInfo &CommonInfo);
+  static ArmAgnosticAttr *CreateImplicit(ASTContext &Ctx, StringRef *AgnosticArgs, unsigned AgnosticArgsSize, SourceRange Range = {});
+  static ArmAgnosticAttr *Create(ASTContext &Ctx, StringRef *AgnosticArgs, unsigned AgnosticArgsSize, SourceRange Range = {});
+
+  // Constructors
+  ArmAgnosticAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+              , StringRef *AgnosticArgs, unsigned AgnosticArgsSize
+             );
+  ArmAgnosticAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             );
+
+  ArmAgnosticAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+  typedef StringRef* agnosticArgs_iterator;
+  agnosticArgs_iterator agnosticArgs_begin() const { return agnosticArgs_; }
+  agnosticArgs_iterator agnosticArgs_end() const { return agnosticArgs_ + agnosticArgs_Size; }
+  unsigned agnosticArgs_size() const { return agnosticArgs_Size; }
+  llvm::iterator_range<agnosticArgs_iterator> agnosticArgs() const { return llvm::make_range(agnosticArgs_begin(), agnosticArgs_end()); }
+
+
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::ArmAgnostic; }
+};
+
+class CLANG_ABI ArmBuiltinAliasAttr : public InheritableAttr {
 IdentifierInfo * builtinName;
 
 public:
   enum Spelling {
     GNU_clang_arm_builtin_alias = 0,
     CXX11_clang_clang_arm_builtin_alias = 1,
-    C2x_clang_clang_arm_builtin_alias = 2,
+    C23_clang_clang_arm_builtin_alias = 2,
   SpellingNotCalculated = 15
 
   };
@@ -1348,12 +1463,101 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::ArmBuiltinAlias; }
 };
 
-class ArmMveStrictPolymorphismAttr : public TypeAttr {
+class CLANG_ABI ArmInAttr : public TypeAttr {
+  unsigned inArgs_Size;
+  StringRef *inArgs_;
+
+public:
+  // Factory methods
+  static ArmInAttr *CreateImplicit(ASTContext &Ctx, StringRef *InArgs, unsigned InArgsSize, const AttributeCommonInfo &CommonInfo);
+  static ArmInAttr *Create(ASTContext &Ctx, StringRef *InArgs, unsigned InArgsSize, const AttributeCommonInfo &CommonInfo);
+  static ArmInAttr *CreateImplicit(ASTContext &Ctx, StringRef *InArgs, unsigned InArgsSize, SourceRange Range = {});
+  static ArmInAttr *Create(ASTContext &Ctx, StringRef *InArgs, unsigned InArgsSize, SourceRange Range = {});
+
+  // Constructors
+  ArmInAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+              , StringRef *InArgs, unsigned InArgsSize
+             );
+  ArmInAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             );
+
+  ArmInAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+  typedef StringRef* inArgs_iterator;
+  inArgs_iterator inArgs_begin() const { return inArgs_; }
+  inArgs_iterator inArgs_end() const { return inArgs_ + inArgs_Size; }
+  unsigned inArgs_size() const { return inArgs_Size; }
+  llvm::iterator_range<inArgs_iterator> inArgs() const { return llvm::make_range(inArgs_begin(), inArgs_end()); }
+
+
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::ArmIn; }
+};
+
+class CLANG_ABI ArmInOutAttr : public TypeAttr {
+  unsigned inOutArgs_Size;
+  StringRef *inOutArgs_;
+
+public:
+  // Factory methods
+  static ArmInOutAttr *CreateImplicit(ASTContext &Ctx, StringRef *InOutArgs, unsigned InOutArgsSize, const AttributeCommonInfo &CommonInfo);
+  static ArmInOutAttr *Create(ASTContext &Ctx, StringRef *InOutArgs, unsigned InOutArgsSize, const AttributeCommonInfo &CommonInfo);
+  static ArmInOutAttr *CreateImplicit(ASTContext &Ctx, StringRef *InOutArgs, unsigned InOutArgsSize, SourceRange Range = {});
+  static ArmInOutAttr *Create(ASTContext &Ctx, StringRef *InOutArgs, unsigned InOutArgsSize, SourceRange Range = {});
+
+  // Constructors
+  ArmInOutAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+              , StringRef *InOutArgs, unsigned InOutArgsSize
+             );
+  ArmInOutAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             );
+
+  ArmInOutAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+  typedef StringRef* inOutArgs_iterator;
+  inOutArgs_iterator inOutArgs_begin() const { return inOutArgs_; }
+  inOutArgs_iterator inOutArgs_end() const { return inOutArgs_ + inOutArgs_Size; }
+  unsigned inOutArgs_size() const { return inOutArgs_Size; }
+  llvm::iterator_range<inOutArgs_iterator> inOutArgs() const { return llvm::make_range(inOutArgs_begin(), inOutArgs_end()); }
+
+
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::ArmInOut; }
+};
+
+class CLANG_ABI ArmLocallyStreamingAttr : public InheritableAttr {
+public:
+  // Factory methods
+  static ArmLocallyStreamingAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static ArmLocallyStreamingAttr *Create(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static ArmLocallyStreamingAttr *CreateImplicit(ASTContext &Ctx, SourceRange Range = {});
+  static ArmLocallyStreamingAttr *Create(ASTContext &Ctx, SourceRange Range = {});
+
+  // Constructors
+  ArmLocallyStreamingAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             );
+
+  ArmLocallyStreamingAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::ArmLocallyStreaming; }
+};
+
+class CLANG_ABI ArmMveStrictPolymorphismAttr : public TypeAttr {
 public:
   enum Spelling {
     GNU_clang_arm_mve_strict_polymorphism = 0,
     CXX11_clang_clang_arm_mve_strict_polymorphism = 1,
-    C2x_clang_clang_arm_mve_strict_polymorphism = 2,
+    C23_clang_clang_arm_mve_strict_polymorphism = 2,
   SpellingNotCalculated = 15
 
   };
@@ -1377,7 +1581,116 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::ArmMveStrictPolymorphism; }
 };
 
-class ArmStreamingAttr : public TypeAttr {
+class CLANG_ABI ArmNewAttr : public InheritableAttr {
+  unsigned newArgs_Size;
+  StringRef *newArgs_;
+
+public:
+  // Factory methods
+  static ArmNewAttr *CreateImplicit(ASTContext &Ctx, StringRef *NewArgs, unsigned NewArgsSize, const AttributeCommonInfo &CommonInfo);
+  static ArmNewAttr *Create(ASTContext &Ctx, StringRef *NewArgs, unsigned NewArgsSize, const AttributeCommonInfo &CommonInfo);
+  static ArmNewAttr *CreateImplicit(ASTContext &Ctx, StringRef *NewArgs, unsigned NewArgsSize, SourceRange Range = {});
+  static ArmNewAttr *Create(ASTContext &Ctx, StringRef *NewArgs, unsigned NewArgsSize, SourceRange Range = {});
+
+  // Constructors
+  ArmNewAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+              , StringRef *NewArgs, unsigned NewArgsSize
+             );
+  ArmNewAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             );
+
+  ArmNewAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+  typedef StringRef* newArgs_iterator;
+  newArgs_iterator newArgs_begin() const { return newArgs_; }
+  newArgs_iterator newArgs_end() const { return newArgs_ + newArgs_Size; }
+  unsigned newArgs_size() const { return newArgs_Size; }
+  llvm::iterator_range<newArgs_iterator> newArgs() const { return llvm::make_range(newArgs_begin(), newArgs_end()); }
+
+
+
+    bool isNewZA() const {
+      return llvm::is_contained(newArgs(), "za");
+    }
+    bool isNewZT0() const {
+      return llvm::is_contained(newArgs(), "zt0");
+    }
+  
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::ArmNew; }
+};
+
+class CLANG_ABI ArmOutAttr : public TypeAttr {
+  unsigned outArgs_Size;
+  StringRef *outArgs_;
+
+public:
+  // Factory methods
+  static ArmOutAttr *CreateImplicit(ASTContext &Ctx, StringRef *OutArgs, unsigned OutArgsSize, const AttributeCommonInfo &CommonInfo);
+  static ArmOutAttr *Create(ASTContext &Ctx, StringRef *OutArgs, unsigned OutArgsSize, const AttributeCommonInfo &CommonInfo);
+  static ArmOutAttr *CreateImplicit(ASTContext &Ctx, StringRef *OutArgs, unsigned OutArgsSize, SourceRange Range = {});
+  static ArmOutAttr *Create(ASTContext &Ctx, StringRef *OutArgs, unsigned OutArgsSize, SourceRange Range = {});
+
+  // Constructors
+  ArmOutAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+              , StringRef *OutArgs, unsigned OutArgsSize
+             );
+  ArmOutAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             );
+
+  ArmOutAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+  typedef StringRef* outArgs_iterator;
+  outArgs_iterator outArgs_begin() const { return outArgs_; }
+  outArgs_iterator outArgs_end() const { return outArgs_ + outArgs_Size; }
+  unsigned outArgs_size() const { return outArgs_Size; }
+  llvm::iterator_range<outArgs_iterator> outArgs() const { return llvm::make_range(outArgs_begin(), outArgs_end()); }
+
+
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::ArmOut; }
+};
+
+class CLANG_ABI ArmPreservesAttr : public TypeAttr {
+  unsigned preserveArgs_Size;
+  StringRef *preserveArgs_;
+
+public:
+  // Factory methods
+  static ArmPreservesAttr *CreateImplicit(ASTContext &Ctx, StringRef *PreserveArgs, unsigned PreserveArgsSize, const AttributeCommonInfo &CommonInfo);
+  static ArmPreservesAttr *Create(ASTContext &Ctx, StringRef *PreserveArgs, unsigned PreserveArgsSize, const AttributeCommonInfo &CommonInfo);
+  static ArmPreservesAttr *CreateImplicit(ASTContext &Ctx, StringRef *PreserveArgs, unsigned PreserveArgsSize, SourceRange Range = {});
+  static ArmPreservesAttr *Create(ASTContext &Ctx, StringRef *PreserveArgs, unsigned PreserveArgsSize, SourceRange Range = {});
+
+  // Constructors
+  ArmPreservesAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+              , StringRef *PreserveArgs, unsigned PreserveArgsSize
+             );
+  ArmPreservesAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             );
+
+  ArmPreservesAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+  typedef StringRef* preserveArgs_iterator;
+  preserveArgs_iterator preserveArgs_begin() const { return preserveArgs_; }
+  preserveArgs_iterator preserveArgs_end() const { return preserveArgs_ + preserveArgs_Size; }
+  unsigned preserveArgs_size() const { return preserveArgs_Size; }
+  llvm::iterator_range<preserveArgs_iterator> preserveArgs() const { return llvm::make_range(preserveArgs_begin(), preserveArgs_end()); }
+
+
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::ArmPreserves; }
+};
+
+class CLANG_ABI ArmStreamingAttr : public TypeAttr {
 public:
   // Factory methods
   static ArmStreamingAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
@@ -1398,12 +1711,33 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::ArmStreaming; }
 };
 
-class ArtificialAttr : public InheritableAttr {
+class CLANG_ABI ArmStreamingCompatibleAttr : public TypeAttr {
+public:
+  // Factory methods
+  static ArmStreamingCompatibleAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static ArmStreamingCompatibleAttr *Create(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static ArmStreamingCompatibleAttr *CreateImplicit(ASTContext &Ctx, SourceRange Range = {});
+  static ArmStreamingCompatibleAttr *Create(ASTContext &Ctx, SourceRange Range = {});
+
+  // Constructors
+  ArmStreamingCompatibleAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             );
+
+  ArmStreamingCompatibleAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::ArmStreamingCompatible; }
+};
+
+class CLANG_ABI ArtificialAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_artificial = 0,
     CXX11_gnu_artificial = 1,
-    C2x_gnu_artificial = 2,
+    C23_gnu_artificial = 2,
   SpellingNotCalculated = 15
 
   };
@@ -1427,7 +1761,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Artificial; }
 };
 
-class AsmLabelAttr : public InheritableAttr {
+class CLANG_ABI AsmLabelAttr : public InheritableAttr {
 unsigned labelLength;
 char *label;
 
@@ -1489,7 +1823,7 @@ bool isEquivalent(AsmLabelAttr *Other) const {
   static bool classof(const Attr *A) { return A->getKind() == attr::AsmLabel; }
 };
 
-class AssertCapabilityAttr : public InheritableAttr {
+class CLANG_ABI AssertCapabilityAttr : public InheritableAttr {
   unsigned args_Size;
   Expr * *args_;
 
@@ -1535,7 +1869,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::AssertCapability; }
 };
 
-class AssertExclusiveLockAttr : public InheritableAttr {
+class CLANG_ABI AssertExclusiveLockAttr : public InheritableAttr {
   unsigned args_Size;
   Expr * *args_;
 
@@ -1569,7 +1903,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::AssertExclusiveLock; }
 };
 
-class AssertSharedLockAttr : public InheritableAttr {
+class CLANG_ABI AssertSharedLockAttr : public InheritableAttr {
   unsigned args_Size;
   Expr * *args_;
 
@@ -1603,7 +1937,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::AssertSharedLock; }
 };
 
-class AssumeAlignedAttr : public InheritableAttr {
+class CLANG_ABI AssumeAlignedAttr : public InheritableAttr {
 Expr * alignment;
 
 Expr * offset;
@@ -1612,7 +1946,7 @@ public:
   enum Spelling {
     GNU_assume_aligned = 0,
     CXX11_gnu_assume_aligned = 1,
-    C2x_gnu_assume_aligned = 2,
+    C23_gnu_assume_aligned = 2,
   SpellingNotCalculated = 15
 
   };
@@ -1649,53 +1983,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::AssumeAligned; }
 };
 
-class AssumptionAttr : public InheritableAttr {
-unsigned assumptionLength;
-char *assumption;
-
-public:
-  enum Spelling {
-    GNU_assume = 0,
-    CXX11_clang_assume = 1,
-    C2x_clang_assume = 2,
-  SpellingNotCalculated = 15
-
-  };
-
-  // Factory methods
-  static AssumptionAttr *CreateImplicit(ASTContext &Ctx, llvm::StringRef Assumption, const AttributeCommonInfo &CommonInfo);
-  static AssumptionAttr *Create(ASTContext &Ctx, llvm::StringRef Assumption, const AttributeCommonInfo &CommonInfo);
-  static AssumptionAttr *CreateImplicit(ASTContext &Ctx, llvm::StringRef Assumption, SourceRange Range = {}, Spelling S = GNU_assume);
-  static AssumptionAttr *Create(ASTContext &Ctx, llvm::StringRef Assumption, SourceRange Range = {}, Spelling S = GNU_assume);
-
-  // Constructors
-  AssumptionAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
-              , llvm::StringRef Assumption
-             );
-
-  AssumptionAttr *clone(ASTContext &C) const;
-  void printPretty(raw_ostream &OS,
-                   const PrintingPolicy &Policy) const;
-  const char *getSpelling() const;
-  llvm::StringRef getAssumption() const {
-    return llvm::StringRef(assumption, assumptionLength);
-  }
-  unsigned getAssumptionLength() const {
-    return assumptionLength;
-  }
-  void setAssumption(ASTContext &C, llvm::StringRef S) {
-    assumptionLength = S.size();
-    this->assumption = new (C, 1) char [assumptionLength];
-    if (!S.empty())
-      std::memcpy(this->assumption, S.data(), assumptionLength);
-  }
-
-
-
-  static bool classof(const Attr *A) { return A->getKind() == attr::Assumption; }
-};
-
-class AvailabilityAttr : public InheritableAttr {
+class CLANG_ABI AvailabilityAttr : public InheritableAttr {
 IdentifierInfo * platform;
 
 VersionTuple introduced;
@@ -1719,20 +2007,22 @@ char *replacement;
 
 int priority;
 
+IdentifierInfo * environment;
+
 public:
   enum Spelling {
     GNU_availability = 0,
     CXX11_clang_availability = 1,
-    C2x_clang_availability = 2,
+    C23_clang_availability = 2,
   SpellingNotCalculated = 15
 
   };
 
   // Factory methods
-  static AvailabilityAttr *CreateImplicit(ASTContext &Ctx, IdentifierInfo * Platform, VersionTuple Introduced, VersionTuple Deprecated, VersionTuple Obsoleted, bool Unavailable, llvm::StringRef Message, bool Strict, llvm::StringRef Replacement, int Priority, const AttributeCommonInfo &CommonInfo);
-  static AvailabilityAttr *Create(ASTContext &Ctx, IdentifierInfo * Platform, VersionTuple Introduced, VersionTuple Deprecated, VersionTuple Obsoleted, bool Unavailable, llvm::StringRef Message, bool Strict, llvm::StringRef Replacement, int Priority, const AttributeCommonInfo &CommonInfo);
-  static AvailabilityAttr *CreateImplicit(ASTContext &Ctx, IdentifierInfo * Platform, VersionTuple Introduced, VersionTuple Deprecated, VersionTuple Obsoleted, bool Unavailable, llvm::StringRef Message, bool Strict, llvm::StringRef Replacement, int Priority, SourceRange Range = {}, Spelling S = GNU_availability);
-  static AvailabilityAttr *Create(ASTContext &Ctx, IdentifierInfo * Platform, VersionTuple Introduced, VersionTuple Deprecated, VersionTuple Obsoleted, bool Unavailable, llvm::StringRef Message, bool Strict, llvm::StringRef Replacement, int Priority, SourceRange Range = {}, Spelling S = GNU_availability);
+  static AvailabilityAttr *CreateImplicit(ASTContext &Ctx, IdentifierInfo * Platform, VersionTuple Introduced, VersionTuple Deprecated, VersionTuple Obsoleted, bool Unavailable, llvm::StringRef Message, bool Strict, llvm::StringRef Replacement, int Priority, IdentifierInfo * Environment, const AttributeCommonInfo &CommonInfo);
+  static AvailabilityAttr *Create(ASTContext &Ctx, IdentifierInfo * Platform, VersionTuple Introduced, VersionTuple Deprecated, VersionTuple Obsoleted, bool Unavailable, llvm::StringRef Message, bool Strict, llvm::StringRef Replacement, int Priority, IdentifierInfo * Environment, const AttributeCommonInfo &CommonInfo);
+  static AvailabilityAttr *CreateImplicit(ASTContext &Ctx, IdentifierInfo * Platform, VersionTuple Introduced, VersionTuple Deprecated, VersionTuple Obsoleted, bool Unavailable, llvm::StringRef Message, bool Strict, llvm::StringRef Replacement, int Priority, IdentifierInfo * Environment, SourceRange Range = {}, Spelling S = GNU_availability);
+  static AvailabilityAttr *Create(ASTContext &Ctx, IdentifierInfo * Platform, VersionTuple Introduced, VersionTuple Deprecated, VersionTuple Obsoleted, bool Unavailable, llvm::StringRef Message, bool Strict, llvm::StringRef Replacement, int Priority, IdentifierInfo * Environment, SourceRange Range = {}, Spelling S = GNU_availability);
 
   // Constructors
   AvailabilityAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
@@ -1745,6 +2035,7 @@ public:
               , bool Strict
               , llvm::StringRef Replacement
               , int Priority
+              , IdentifierInfo * Environment
              );
 
   AvailabilityAttr *clone(ASTContext &C) const;
@@ -1814,6 +2105,10 @@ public:
     return priority;
   }
 
+  IdentifierInfo * getEnvironment() const {
+    return environment;
+  }
+
 static llvm::StringRef getPrettyPlatformName(llvm::StringRef Platform) {
     return llvm::StringSwitch<llvm::StringRef>(Platform)
              .Case("android", "Android")
@@ -1829,8 +2124,10 @@ static llvm::StringRef getPrettyPlatformName(llvm::StringRef Platform) {
              .Case("watchos_app_extension", "watchOS (App Extension)")
              .Case("maccatalyst", "macCatalyst")
              .Case("maccatalyst_app_extension", "macCatalyst (App Extension)")
+             .Case("xros", "visionOS")
+             .Case("xros_app_extension", "visionOS (App Extension)")
              .Case("swift", "Swift")
-             .Case("shadermodel", "HLSL ShaderModel")
+             .Case("shadermodel", "Shader Model")
              .Case("ohos", "OpenHarmony OS")
              .Default(llvm::StringRef());
 }
@@ -1846,6 +2143,8 @@ static llvm::StringRef getPlatformNameSourceSpelling(llvm::StringRef Platform) {
              .Case("watchos_app_extension", "watchOSApplicationExtension")
              .Case("maccatalyst", "macCatalyst")
              .Case("maccatalyst_app_extension", "macCatalystApplicationExtension")
+             .Case("xros", "visionOS")
+             .Case("xros_app_extension", "visionOSApplicationExtension")
              .Case("zos", "z/OS")
              .Case("shadermodel", "ShaderModel")
              .Default(Platform);
@@ -1862,19 +2161,73 @@ static llvm::StringRef canonicalizePlatformName(llvm::StringRef Platform) {
              .Case("watchOSApplicationExtension", "watchos_app_extension")
              .Case("macCatalyst", "maccatalyst")
              .Case("macCatalystApplicationExtension", "maccatalyst_app_extension")
+             .Case("visionOS", "xros")
+             .Case("visionOSApplicationExtension", "xros_app_extension")
+             .Case("visionos", "xros")
+             .Case("visionos_app_extension", "xros_app_extension")
              .Case("ShaderModel", "shadermodel")
              .Default(Platform);
-} 
+}
+static std::vector<llvm::StringRef> equivalentPlatformNames(llvm::StringRef Platform) {
+    return llvm::StringSwitch<std::vector<llvm::StringRef>>(Platform)
+             .Case("ios", {"ios", "iOS"})
+             .Case("iOS", {"ios", "iOS"})
+             .Case("macos", {"macos", "macOS"})
+             .Case("macOS", {"macos", "macOS"})
+             .Case("tvos", {"tvos", "tvOS"})
+             .Case("tvOS", {"tvos", "tvOS"})
+             .Case("watchos", {"watchos", "watchOS"})
+             .Case("watchOS", {"watchos", "watchOS"})
+             .Case("ios_app_extension", {"iOSApplicationExtension", "ios_app_extension"})
+             .Case("iOSApplicationExtension", {"iOSApplicationExtension", "ios_app_extension"})
+             .Case("macos_app_extension", {"macOSApplicationExtension", "macos_app_extension"})
+             .Case("macOSApplicationExtension", {"macOSApplicationExtension", "macos_app_extension"})
+             .Case("tvos_app_extension", {"tvOSApplicationExtension", "tvos_app_extension"})
+             .Case("tvOSApplicationExtension", {"tvOSApplicationExtension", "tvos_app_extension"})
+             .Case("watchos_app_extension", {"watchOSApplicationExtension", "watchos_app_extension"})
+             .Case("watchOSApplicationExtension", {"watchOSApplicationExtension", "watchos_app_extension"})
+             .Case("maccatalyst", {"macCatalyst", "maccatalyst"})
+             .Case("macCatalyst", {"macCatalyst", "maccatalyst"})
+             .Case("maccatalyst_app_extension", {"macCatalystApplicationExtension", "maccatalyst_app_extension"})
+             .Case("macCatalystApplicationExtension", {"macCatalystApplicationExtension", "maccatalyst_app_extension"})
+             .Case("xros", {"visionos", "visionOS", "xros"})
+             .Case("visionOS", {"visionos", "visionOS", "xros"})
+             .Case("visionos", {"visionos", "visionOS", "xros"})
+             .Case("xros_app_extension", {"visionOSApplicationExtension", "visionos_app_extension", "xros_app_extension"})
+             .Case("visionOSApplicationExtension", {"visionOSApplicationExtension", "visionos_app_extension", "xros_app_extension"})
+             .Case("visionos_app_extension", {"visionOSApplicationExtension", "visionos_app_extension", "xros_app_extension"})
+             .Default({Platform});
+}
+static llvm::Triple::EnvironmentType getEnvironmentType(llvm::StringRef Environment) {
+    return llvm::StringSwitch<llvm::Triple::EnvironmentType>(Environment)
+             .Case("pixel", llvm::Triple::Pixel)
+             .Case("vertex", llvm::Triple::Vertex)
+             .Case("geometry", llvm::Triple::Geometry)
+             .Case("hull", llvm::Triple::Hull)
+             .Case("domain", llvm::Triple::Domain)
+             .Case("compute", llvm::Triple::Compute)
+             .Case("raygeneration", llvm::Triple::RayGeneration)
+             .Case("intersection", llvm::Triple::Intersection)
+             .Case("anyhit", llvm::Triple::AnyHit)
+             .Case("closesthit", llvm::Triple::ClosestHit)
+             .Case("miss", llvm::Triple::Miss)
+             .Case("callable", llvm::Triple::Callable)
+             .Case("mesh", llvm::Triple::Mesh)
+             .Case("amplification", llvm::Triple::Amplification)
+             .Case("library", llvm::Triple::Library)
+             .Default(llvm::Triple::UnknownEnvironment);
+}
+
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Availability; }
 };
 
-class AvailableOnlyInDefaultEvalMethodAttr : public InheritableAttr {
+class CLANG_ABI AvailableOnlyInDefaultEvalMethodAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_available_only_in_default_eval_method = 0,
     CXX11_clang_available_only_in_default_eval_method = 1,
-    C2x_clang_available_only_in_default_eval_method = 2,
+    C23_clang_available_only_in_default_eval_method = 2,
   SpellingNotCalculated = 15
 
   };
@@ -1898,12 +2251,41 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::AvailableOnlyInDefaultEvalMethod; }
 };
 
-class BPFPreserveAccessIndexAttr : public InheritableAttr {
+class CLANG_ABI BPFFastCallAttr : public InheritableAttr {
+public:
+  enum Spelling {
+    GNU_bpf_fastcall = 0,
+    CXX11_clang_bpf_fastcall = 1,
+    C23_clang_bpf_fastcall = 2,
+  SpellingNotCalculated = 15
+
+  };
+
+  // Factory methods
+  static BPFFastCallAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static BPFFastCallAttr *Create(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static BPFFastCallAttr *CreateImplicit(ASTContext &Ctx, SourceRange Range = {}, Spelling S = GNU_bpf_fastcall);
+  static BPFFastCallAttr *Create(ASTContext &Ctx, SourceRange Range = {}, Spelling S = GNU_bpf_fastcall);
+
+  // Constructors
+  BPFFastCallAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             );
+
+  BPFFastCallAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::BPFFastCall; }
+};
+
+class CLANG_ABI BPFPreserveAccessIndexAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_preserve_access_index = 0,
     CXX11_clang_preserve_access_index = 1,
-    C2x_clang_preserve_access_index = 2,
+    C23_clang_preserve_access_index = 2,
   SpellingNotCalculated = 15
 
   };
@@ -1927,7 +2309,36 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::BPFPreserveAccessIndex; }
 };
 
-class BTFDeclTagAttr : public InheritableAttr {
+class CLANG_ABI BPFPreserveStaticOffsetAttr : public InheritableAttr {
+public:
+  enum Spelling {
+    GNU_preserve_static_offset = 0,
+    CXX11_clang_preserve_static_offset = 1,
+    C23_clang_preserve_static_offset = 2,
+  SpellingNotCalculated = 15
+
+  };
+
+  // Factory methods
+  static BPFPreserveStaticOffsetAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static BPFPreserveStaticOffsetAttr *Create(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static BPFPreserveStaticOffsetAttr *CreateImplicit(ASTContext &Ctx, SourceRange Range = {}, Spelling S = GNU_preserve_static_offset);
+  static BPFPreserveStaticOffsetAttr *Create(ASTContext &Ctx, SourceRange Range = {}, Spelling S = GNU_preserve_static_offset);
+
+  // Constructors
+  BPFPreserveStaticOffsetAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             );
+
+  BPFPreserveStaticOffsetAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::BPFPreserveStaticOffset; }
+};
+
+class CLANG_ABI BTFDeclTagAttr : public InheritableAttr {
 unsigned bTFDeclTagLength;
 char *bTFDeclTag;
 
@@ -1935,7 +2346,7 @@ public:
   enum Spelling {
     GNU_btf_decl_tag = 0,
     CXX11_clang_btf_decl_tag = 1,
-    C2x_clang_btf_decl_tag = 2,
+    C23_clang_btf_decl_tag = 2,
   SpellingNotCalculated = 15
 
   };
@@ -1973,7 +2384,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::BTFDeclTag; }
 };
 
-class BTFTypeTagAttr : public TypeAttr {
+class CLANG_ABI BTFTypeTagAttr : public TypeAttr {
 unsigned bTFTypeTagLength;
 char *bTFTypeTag;
 
@@ -1981,7 +2392,7 @@ public:
   enum Spelling {
     GNU_btf_type_tag = 0,
     CXX11_clang_btf_type_tag = 1,
-    C2x_clang_btf_type_tag = 2,
+    C23_clang_btf_type_tag = 2,
   SpellingNotCalculated = 15
 
   };
@@ -2019,50 +2430,79 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::BTFTypeTag; }
 };
 
-class BlocksAttr : public InheritableAttr {
-public:
-  enum BlockType {
-    ByRef
-  };
-private:
-  BlockType type;
-
+class CLANG_ABI BlockingAttr : public TypeAttr {
 public:
   enum Spelling {
-    GNU_blocks = 0,
-    CXX11_clang_blocks = 1,
-    C2x_clang_blocks = 2,
+    GNU_blocking = 0,
+    CXX11_clang_blocking = 1,
+    C23_clang_blocking = 2,
   SpellingNotCalculated = 15
 
   };
 
   // Factory methods
-  static BlocksAttr *CreateImplicit(ASTContext &Ctx, BlockType Type, const AttributeCommonInfo &CommonInfo);
-  static BlocksAttr *Create(ASTContext &Ctx, BlockType Type, const AttributeCommonInfo &CommonInfo);
-  static BlocksAttr *CreateImplicit(ASTContext &Ctx, BlockType Type, SourceRange Range = {}, Spelling S = GNU_blocks);
-  static BlocksAttr *Create(ASTContext &Ctx, BlockType Type, SourceRange Range = {}, Spelling S = GNU_blocks);
+  static BlockingAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static BlockingAttr *Create(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static BlockingAttr *CreateImplicit(ASTContext &Ctx, SourceRange Range = {}, Spelling S = GNU_blocking);
+  static BlockingAttr *Create(ASTContext &Ctx, SourceRange Range = {}, Spelling S = GNU_blocking);
+
+  // Constructors
+  BlockingAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             );
+
+  BlockingAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::Blocking; }
+};
+
+class CLANG_ABI BlocksAttr : public InheritableAttr {
+public:
+  enum BlockType {
+    ByRef
+  };
+private:
+  BlocksAttr::BlockType type;
+
+public:
+  enum Spelling {
+    GNU_blocks = 0,
+    CXX11_clang_blocks = 1,
+    C23_clang_blocks = 2,
+  SpellingNotCalculated = 15
+
+  };
+
+  // Factory methods
+  static BlocksAttr *CreateImplicit(ASTContext &Ctx, BlocksAttr::BlockType Type, const AttributeCommonInfo &CommonInfo);
+  static BlocksAttr *Create(ASTContext &Ctx, BlocksAttr::BlockType Type, const AttributeCommonInfo &CommonInfo);
+  static BlocksAttr *CreateImplicit(ASTContext &Ctx, BlocksAttr::BlockType Type, SourceRange Range = {}, Spelling S = GNU_blocks);
+  static BlocksAttr *Create(ASTContext &Ctx, BlocksAttr::BlockType Type, SourceRange Range = {}, Spelling S = GNU_blocks);
 
   // Constructors
   BlocksAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
-              , BlockType Type
+              , BlocksAttr::BlockType Type
              );
 
   BlocksAttr *clone(ASTContext &C) const;
   void printPretty(raw_ostream &OS,
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
-  BlockType getType() const {
+  BlocksAttr::BlockType getType() const {
     return type;
   }
 
-  static bool ConvertStrToBlockType(StringRef Val, BlockType &Out);
-  static const char *ConvertBlockTypeToStr(BlockType Val);
+  static bool ConvertStrToBlockType(StringRef Val, BlocksAttr::BlockType &Out);
+  static const char *ConvertBlockTypeToStr(BlocksAttr::BlockType Val);
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Blocks; }
 };
 
-class BuiltinAttr : public InheritableAttr {
+class CLANG_ABI BuiltinAttr : public InheritableAttr {
 unsigned iD;
 
 public:
@@ -2090,13 +2530,13 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Builtin; }
 };
 
-class BuiltinAliasAttr : public Attr {
+class CLANG_ABI BuiltinAliasAttr : public Attr {
 IdentifierInfo * builtinName;
 
 public:
   enum Spelling {
     CXX11_clang_builtin_alias = 0,
-    C2x_clang_builtin_alias = 1,
+    C23_clang_builtin_alias = 1,
     GNU_clang_builtin_alias = 2,
   SpellingNotCalculated = 15
 
@@ -2127,7 +2567,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::BuiltinAlias; }
 };
 
-class C11NoReturnAttr : public InheritableAttr {
+class CLANG_ABI C11NoReturnAttr : public InheritableAttr {
 public:
   // Factory methods
   static C11NoReturnAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
@@ -2148,12 +2588,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::C11NoReturn; }
 };
 
-class CDeclAttr : public InheritableAttr {
+class CLANG_ABI CDeclAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_cdecl = 0,
     CXX11_gnu_cdecl = 1,
-    C2x_gnu_cdecl = 2,
+    C23_gnu_cdecl = 2,
     Keyword_cdecl = 3,
   SpellingNotCalculated = 15
 
@@ -2178,12 +2618,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::CDecl; }
 };
 
-class CFAuditedTransferAttr : public InheritableAttr {
+class CLANG_ABI CFAuditedTransferAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_cf_audited_transfer = 0,
     CXX11_clang_cf_audited_transfer = 1,
-    C2x_clang_cf_audited_transfer = 2,
+    C23_clang_cf_audited_transfer = 2,
   SpellingNotCalculated = 15
 
   };
@@ -2207,12 +2647,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::CFAuditedTransfer; }
 };
 
-class CFConsumedAttr : public InheritableParamAttr {
+class CLANG_ABI CFConsumedAttr : public InheritableParamAttr {
 public:
   enum Spelling {
     GNU_cf_consumed = 0,
     CXX11_clang_cf_consumed = 1,
-    C2x_clang_cf_consumed = 2,
+    C23_clang_cf_consumed = 2,
   SpellingNotCalculated = 15
 
   };
@@ -2236,56 +2676,56 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::CFConsumed; }
 };
 
-class CFGuardAttr : public InheritableAttr {
+class CLANG_ABI CFGuardAttr : public InheritableAttr {
 public:
   enum GuardArg {
     nocf
   };
 private:
-  GuardArg guard;
+  CFGuardAttr::GuardArg guard;
 
 public:
   enum Spelling {
     Declspec_guard = 0,
     GNU_guard = 1,
     CXX11_clang_guard = 2,
-    C2x_clang_guard = 3,
+    C23_clang_guard = 3,
   SpellingNotCalculated = 15
 
   };
 
   // Factory methods
-  static CFGuardAttr *CreateImplicit(ASTContext &Ctx, GuardArg Guard, const AttributeCommonInfo &CommonInfo);
-  static CFGuardAttr *Create(ASTContext &Ctx, GuardArg Guard, const AttributeCommonInfo &CommonInfo);
-  static CFGuardAttr *CreateImplicit(ASTContext &Ctx, GuardArg Guard, SourceRange Range = {}, Spelling S = Declspec_guard);
-  static CFGuardAttr *Create(ASTContext &Ctx, GuardArg Guard, SourceRange Range = {}, Spelling S = Declspec_guard);
+  static CFGuardAttr *CreateImplicit(ASTContext &Ctx, CFGuardAttr::GuardArg Guard, const AttributeCommonInfo &CommonInfo);
+  static CFGuardAttr *Create(ASTContext &Ctx, CFGuardAttr::GuardArg Guard, const AttributeCommonInfo &CommonInfo);
+  static CFGuardAttr *CreateImplicit(ASTContext &Ctx, CFGuardAttr::GuardArg Guard, SourceRange Range = {}, Spelling S = Declspec_guard);
+  static CFGuardAttr *Create(ASTContext &Ctx, CFGuardAttr::GuardArg Guard, SourceRange Range = {}, Spelling S = Declspec_guard);
 
   // Constructors
   CFGuardAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
-              , GuardArg Guard
+              , CFGuardAttr::GuardArg Guard
              );
 
   CFGuardAttr *clone(ASTContext &C) const;
   void printPretty(raw_ostream &OS,
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
-  GuardArg getGuard() const {
+  CFGuardAttr::GuardArg getGuard() const {
     return guard;
   }
 
-  static bool ConvertStrToGuardArg(StringRef Val, GuardArg &Out);
-  static const char *ConvertGuardArgToStr(GuardArg Val);
+  static bool ConvertStrToGuardArg(StringRef Val, CFGuardAttr::GuardArg &Out);
+  static const char *ConvertGuardArgToStr(CFGuardAttr::GuardArg Val);
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::CFGuard; }
 };
 
-class CFICanonicalJumpTableAttr : public InheritableAttr {
+class CLANG_ABI CFICanonicalJumpTableAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_cfi_canonical_jump_table = 0,
     CXX11_clang_cfi_canonical_jump_table = 1,
-    C2x_clang_cfi_canonical_jump_table = 2,
+    C23_clang_cfi_canonical_jump_table = 2,
   SpellingNotCalculated = 15
 
   };
@@ -2309,12 +2749,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::CFICanonicalJumpTable; }
 };
 
-class CFReturnsNotRetainedAttr : public InheritableAttr {
+class CLANG_ABI CFReturnsNotRetainedAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_cf_returns_not_retained = 0,
     CXX11_clang_cf_returns_not_retained = 1,
-    C2x_clang_cf_returns_not_retained = 2,
+    C23_clang_cf_returns_not_retained = 2,
   SpellingNotCalculated = 15
 
   };
@@ -2338,12 +2778,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::CFReturnsNotRetained; }
 };
 
-class CFReturnsRetainedAttr : public InheritableAttr {
+class CLANG_ABI CFReturnsRetainedAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_cf_returns_retained = 0,
     CXX11_clang_cf_returns_retained = 1,
-    C2x_clang_cf_returns_retained = 2,
+    C23_clang_cf_returns_retained = 2,
   SpellingNotCalculated = 15
 
   };
@@ -2367,12 +2807,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::CFReturnsRetained; }
 };
 
-class CFUnknownTransferAttr : public InheritableAttr {
+class CLANG_ABI CFUnknownTransferAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_cf_unknown_transfer = 0,
     CXX11_clang_cf_unknown_transfer = 1,
-    C2x_clang_cf_unknown_transfer = 2,
+    C23_clang_cf_unknown_transfer = 2,
   SpellingNotCalculated = 15
 
   };
@@ -2396,7 +2836,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::CFUnknownTransfer; }
 };
 
-class CPUDispatchAttr : public InheritableAttr {
+class CLANG_ABI CPUDispatchAttr : public InheritableAttr {
   unsigned cpus_Size;
   IdentifierInfo * *cpus_;
 
@@ -2404,7 +2844,7 @@ public:
   enum Spelling {
     GNU_cpu_dispatch = 0,
     CXX11_clang_cpu_dispatch = 1,
-    C2x_clang_cpu_dispatch = 2,
+    C23_clang_cpu_dispatch = 2,
     Declspec_cpu_dispatch = 3,
   SpellingNotCalculated = 15
 
@@ -2439,7 +2879,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::CPUDispatch; }
 };
 
-class CPUSpecificAttr : public InheritableAttr {
+class CLANG_ABI CPUSpecificAttr : public InheritableAttr {
   unsigned cpus_Size;
   IdentifierInfo * *cpus_;
 
@@ -2447,7 +2887,7 @@ public:
   enum Spelling {
     GNU_cpu_specific = 0,
     CXX11_clang_cpu_specific = 1,
-    C2x_clang_cpu_specific = 2,
+    C23_clang_cpu_specific = 2,
     Declspec_cpu_specific = 3,
   SpellingNotCalculated = 15
 
@@ -2486,7 +2926,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::CPUSpecific; }
 };
 
-class CUDAConstantAttr : public InheritableAttr {
+class CLANG_ABI CUDAConstantAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_constant = 0,
@@ -2514,7 +2954,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::CUDAConstant; }
 };
 
-class CUDADeviceAttr : public InheritableAttr {
+class CLANG_ABI CUDADeviceAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_device = 0,
@@ -2542,7 +2982,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::CUDADevice; }
 };
 
-class CUDADeviceBuiltinSurfaceTypeAttr : public InheritableAttr {
+class CLANG_ABI CUDADeviceBuiltinSurfaceTypeAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_device_builtin_surface_type = 0,
@@ -2570,7 +3010,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::CUDADeviceBuiltinSurfaceType; }
 };
 
-class CUDADeviceBuiltinTextureTypeAttr : public InheritableAttr {
+class CLANG_ABI CUDADeviceBuiltinTextureTypeAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_device_builtin_texture_type = 0,
@@ -2598,7 +3038,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::CUDADeviceBuiltinTextureType; }
 };
 
-class CUDAGlobalAttr : public InheritableAttr {
+class CLANG_ABI CUDAGlobalAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_global = 0,
@@ -2626,7 +3066,35 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::CUDAGlobal; }
 };
 
-class CUDAHostAttr : public InheritableAttr {
+class CLANG_ABI CUDAGridConstantAttr : public InheritableAttr {
+public:
+  enum Spelling {
+    GNU_grid_constant = 0,
+    Declspec_grid_constant = 1,
+  SpellingNotCalculated = 15
+
+  };
+
+  // Factory methods
+  static CUDAGridConstantAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static CUDAGridConstantAttr *Create(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static CUDAGridConstantAttr *CreateImplicit(ASTContext &Ctx, SourceRange Range = {}, Spelling S = GNU_grid_constant);
+  static CUDAGridConstantAttr *Create(ASTContext &Ctx, SourceRange Range = {}, Spelling S = GNU_grid_constant);
+
+  // Constructors
+  CUDAGridConstantAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             );
+
+  CUDAGridConstantAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::CUDAGridConstant; }
+};
+
+class CLANG_ABI CUDAHostAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_host = 0,
@@ -2654,7 +3122,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::CUDAHost; }
 };
 
-class CUDAInvalidTargetAttr : public InheritableAttr {
+class CLANG_ABI CUDAInvalidTargetAttr : public InheritableAttr {
 public:
   // Factory methods
   static CUDAInvalidTargetAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
@@ -2675,10 +3143,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::CUDAInvalidTarget; }
 };
 
-class CUDALaunchBoundsAttr : public InheritableAttr {
+class CLANG_ABI CUDALaunchBoundsAttr : public InheritableAttr {
 Expr * maxThreads;
 
 Expr * minBlocks;
+
+Expr * maxBlocks;
 
 public:
   enum Spelling {
@@ -2689,15 +3159,16 @@ public:
   };
 
   // Factory methods
-  static CUDALaunchBoundsAttr *CreateImplicit(ASTContext &Ctx, Expr * MaxThreads, Expr * MinBlocks, const AttributeCommonInfo &CommonInfo);
-  static CUDALaunchBoundsAttr *Create(ASTContext &Ctx, Expr * MaxThreads, Expr * MinBlocks, const AttributeCommonInfo &CommonInfo);
-  static CUDALaunchBoundsAttr *CreateImplicit(ASTContext &Ctx, Expr * MaxThreads, Expr * MinBlocks, SourceRange Range = {}, Spelling S = GNU_launch_bounds);
-  static CUDALaunchBoundsAttr *Create(ASTContext &Ctx, Expr * MaxThreads, Expr * MinBlocks, SourceRange Range = {}, Spelling S = GNU_launch_bounds);
+  static CUDALaunchBoundsAttr *CreateImplicit(ASTContext &Ctx, Expr * MaxThreads, Expr * MinBlocks, Expr * MaxBlocks, const AttributeCommonInfo &CommonInfo);
+  static CUDALaunchBoundsAttr *Create(ASTContext &Ctx, Expr * MaxThreads, Expr * MinBlocks, Expr * MaxBlocks, const AttributeCommonInfo &CommonInfo);
+  static CUDALaunchBoundsAttr *CreateImplicit(ASTContext &Ctx, Expr * MaxThreads, Expr * MinBlocks, Expr * MaxBlocks, SourceRange Range = {}, Spelling S = GNU_launch_bounds);
+  static CUDALaunchBoundsAttr *Create(ASTContext &Ctx, Expr * MaxThreads, Expr * MinBlocks, Expr * MaxBlocks, SourceRange Range = {}, Spelling S = GNU_launch_bounds);
 
   // Constructors
   CUDALaunchBoundsAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
               , Expr * MaxThreads
               , Expr * MinBlocks
+              , Expr * MaxBlocks
              );
   CUDALaunchBoundsAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
               , Expr * MaxThreads
@@ -2715,12 +3186,16 @@ public:
     return minBlocks;
   }
 
+  Expr * getMaxBlocks() const {
+    return maxBlocks;
+  }
+
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::CUDALaunchBounds; }
 };
 
-class CUDASharedAttr : public InheritableAttr {
+class CLANG_ABI CUDASharedAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_shared = 0,
@@ -2748,12 +3223,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::CUDAShared; }
 };
 
-class CXX11NoReturnAttr : public InheritableAttr {
+class CLANG_ABI CXX11NoReturnAttr : public InheritableAttr {
 public:
   enum Spelling {
     CXX11_noreturn = 0,
-    C2x_noreturn = 1,
-    C2x_Noreturn = 2,
+    C23_noreturn = 1,
+    C23_Noreturn = 2,
   SpellingNotCalculated = 15
 
   };
@@ -2778,7 +3253,44 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::CXX11NoReturn; }
 };
 
-class CallableWhenAttr : public InheritableAttr {
+class CLANG_ABI CXXAssumeAttr : public StmtAttr {
+Expr * assumption;
+
+public:
+  enum Spelling {
+    CXX11_assume = 0,
+    GNU_assume = 1,
+    CXX11_clang_assume = 2,
+    C23_clang_assume = 3,
+  SpellingNotCalculated = 15
+
+  };
+
+  // Factory methods
+  static CXXAssumeAttr *CreateImplicit(ASTContext &Ctx, Expr * Assumption, const AttributeCommonInfo &CommonInfo);
+  static CXXAssumeAttr *Create(ASTContext &Ctx, Expr * Assumption, const AttributeCommonInfo &CommonInfo);
+  static CXXAssumeAttr *CreateImplicit(ASTContext &Ctx, Expr * Assumption, SourceRange Range = {}, Spelling S = CXX11_assume);
+  static CXXAssumeAttr *Create(ASTContext &Ctx, Expr * Assumption, SourceRange Range = {}, Spelling S = CXX11_assume);
+
+  // Constructors
+  CXXAssumeAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+              , Expr * Assumption
+             );
+
+  CXXAssumeAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+  Expr * getAssumption() const {
+    return assumption;
+  }
+
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::CXXAssume; }
+};
+
+class CLANG_ABI CallableWhenAttr : public InheritableAttr {
 public:
   enum ConsumedState {
     Unknown,
@@ -2821,14 +3333,14 @@ public:
   llvm::iterator_range<callableStates_iterator> callableStates() const { return llvm::make_range(callableStates_begin(), callableStates_end()); }
 
 
-  static bool ConvertStrToConsumedState(StringRef Val, ConsumedState &Out);
-  static const char *ConvertConsumedStateToStr(ConsumedState Val);
+  static bool ConvertStrToConsumedState(StringRef Val, CallableWhenAttr::ConsumedState &Out);
+  static const char *ConvertConsumedStateToStr(CallableWhenAttr::ConsumedState Val);
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::CallableWhen; }
 };
 
-class CallbackAttr : public InheritableAttr {
+class CLANG_ABI CallbackAttr : public InheritableAttr {
   unsigned encoding_Size;
   int *encoding_;
 
@@ -2836,7 +3348,7 @@ public:
   enum Spelling {
     GNU_callback = 0,
     CXX11_clang_callback = 1,
-    C2x_clang_callback = 2,
+    C23_clang_callback = 2,
   SpellingNotCalculated = 15
 
   };
@@ -2870,12 +3382,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Callback; }
 };
 
-class CalledOnceAttr : public Attr {
+class CLANG_ABI CalledOnceAttr : public Attr {
 public:
   enum Spelling {
     GNU_called_once = 0,
     CXX11_clang_called_once = 1,
-    C2x_clang_called_once = 2,
+    C23_clang_called_once = 2,
   SpellingNotCalculated = 15
 
   };
@@ -2899,7 +3411,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::CalledOnce; }
 };
 
-class CapabilityAttr : public InheritableAttr {
+class CLANG_ABI CapabilityAttr : public InheritableAttr {
 unsigned nameLength;
 char *name;
 
@@ -2949,7 +3461,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Capability; }
 };
 
-class CapturedRecordAttr : public InheritableAttr {
+class CLANG_ABI CapturedRecordAttr : public InheritableAttr {
 public:
   // Factory methods
   static CapturedRecordAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
@@ -2970,7 +3482,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::CapturedRecord; }
 };
 
-class CarriesDependencyAttr : public InheritableParamAttr {
+class CLANG_ABI CarriesDependencyAttr : public InheritableParamAttr {
 public:
   enum Spelling {
     GNU_carries_dependency = 0,
@@ -2998,14 +3510,14 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::CarriesDependency; }
 };
 
-class CleanupAttr : public InheritableAttr {
+class CLANG_ABI CleanupAttr : public InheritableAttr {
 FunctionDecl * functionDecl;
 
 public:
   enum Spelling {
     GNU_cleanup = 0,
     CXX11_gnu_cleanup = 1,
-    C2x_gnu_cleanup = 2,
+    C23_gnu_cleanup = 2,
   SpellingNotCalculated = 15
 
   };
@@ -3034,7 +3546,36 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Cleanup; }
 };
 
-class CmseNSCallAttr : public TypeAttr {
+class CLANG_ABI ClspvLibclcBuiltinAttr : public InheritableAttr {
+public:
+  enum Spelling {
+    GNU_clspv_libclc_builtin = 0,
+    CXX11_clang_clspv_libclc_builtin = 1,
+    C23_clang_clspv_libclc_builtin = 2,
+  SpellingNotCalculated = 15
+
+  };
+
+  // Factory methods
+  static ClspvLibclcBuiltinAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static ClspvLibclcBuiltinAttr *Create(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static ClspvLibclcBuiltinAttr *CreateImplicit(ASTContext &Ctx, SourceRange Range = {}, Spelling S = GNU_clspv_libclc_builtin);
+  static ClspvLibclcBuiltinAttr *Create(ASTContext &Ctx, SourceRange Range = {}, Spelling S = GNU_clspv_libclc_builtin);
+
+  // Constructors
+  ClspvLibclcBuiltinAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             );
+
+  ClspvLibclcBuiltinAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::ClspvLibclcBuiltin; }
+};
+
+class CLANG_ABI CmseNSCallAttr : public TypeAttr {
 public:
   // Factory methods
   static CmseNSCallAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
@@ -3055,7 +3596,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::CmseNSCall; }
 };
 
-class CmseNSEntryAttr : public InheritableAttr {
+class CLANG_ABI CmseNSEntryAttr : public InheritableAttr {
 public:
   // Factory methods
   static CmseNSEntryAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
@@ -3076,7 +3617,85 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::CmseNSEntry; }
 };
 
-class CodeSegAttr : public InheritableAttr {
+class CLANG_ABI CodeAlignAttr : public StmtAttr {
+Expr * alignment;
+
+public:
+  enum Spelling {
+    GNU_code_align = 0,
+    CXX11_clang_code_align = 1,
+    C23_clang_code_align = 2,
+  SpellingNotCalculated = 15
+
+  };
+
+  // Factory methods
+  static CodeAlignAttr *CreateImplicit(ASTContext &Ctx, Expr * Alignment, const AttributeCommonInfo &CommonInfo);
+  static CodeAlignAttr *Create(ASTContext &Ctx, Expr * Alignment, const AttributeCommonInfo &CommonInfo);
+  static CodeAlignAttr *CreateImplicit(ASTContext &Ctx, Expr * Alignment, SourceRange Range = {}, Spelling S = GNU_code_align);
+  static CodeAlignAttr *Create(ASTContext &Ctx, Expr * Alignment, SourceRange Range = {}, Spelling S = GNU_code_align);
+
+  // Constructors
+  CodeAlignAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+              , Expr * Alignment
+             );
+
+  CodeAlignAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+  Expr * getAlignment() const {
+    return alignment;
+  }
+
+
+    static constexpr int MinimumAlignment = 1;
+    static constexpr int MaximumAlignment = 4096;
+  
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::CodeAlign; }
+};
+
+class CLANG_ABI CodeModelAttr : public InheritableAttr {
+private:
+  llvm::CodeModel::Model model;
+
+public:
+  enum Spelling {
+    GNU_model = 0,
+    CXX11_gnu_model = 1,
+    C23_gnu_model = 2,
+  SpellingNotCalculated = 15
+
+  };
+
+  // Factory methods
+  static CodeModelAttr *CreateImplicit(ASTContext &Ctx, llvm::CodeModel::Model Model, const AttributeCommonInfo &CommonInfo);
+  static CodeModelAttr *Create(ASTContext &Ctx, llvm::CodeModel::Model Model, const AttributeCommonInfo &CommonInfo);
+  static CodeModelAttr *CreateImplicit(ASTContext &Ctx, llvm::CodeModel::Model Model, SourceRange Range = {}, Spelling S = GNU_model);
+  static CodeModelAttr *Create(ASTContext &Ctx, llvm::CodeModel::Model Model, SourceRange Range = {}, Spelling S = GNU_model);
+
+  // Constructors
+  CodeModelAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+              , llvm::CodeModel::Model Model
+             );
+
+  CodeModelAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+  llvm::CodeModel::Model getModel() const {
+    return model;
+  }
+
+  static bool ConvertStrToModel(StringRef Val, llvm::CodeModel::Model &Out);
+  static const char *ConvertModelToStr(llvm::CodeModel::Model Val);
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::CodeModel; }
+};
+
+class CLANG_ABI CodeSegAttr : public InheritableAttr {
 unsigned nameLength;
 char *name;
 
@@ -3114,12 +3733,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::CodeSeg; }
 };
 
-class ColdAttr : public InheritableAttr {
+class CLANG_ABI ColdAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_cold = 0,
     CXX11_gnu_cold = 1,
-    C2x_gnu_cold = 2,
+    C23_gnu_cold = 2,
   SpellingNotCalculated = 15
 
   };
@@ -3143,12 +3762,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Cold; }
 };
 
-class CommonAttr : public InheritableAttr {
+class CLANG_ABI CommonAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_common = 0,
     CXX11_gnu_common = 1,
-    C2x_gnu_common = 2,
+    C23_gnu_common = 2,
   SpellingNotCalculated = 15
 
   };
@@ -3172,12 +3791,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Common; }
 };
 
-class ConstAttr : public InheritableAttr {
+class CLANG_ABI ConstAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_const = 0,
     CXX11_gnu_const = 1,
-    C2x_gnu_const = 2,
+    C23_gnu_const = 2,
   SpellingNotCalculated = 15
 
   };
@@ -3201,7 +3820,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Const; }
 };
 
-class ConstInitAttr : public InheritableAttr {
+class CLANG_ABI ConstInitAttr : public InheritableAttr {
 public:
   enum Spelling {
     Keyword_constinit = 0,
@@ -3232,14 +3851,14 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::ConstInit; }
 };
 
-class ConstructorAttr : public InheritableAttr {
+class CLANG_ABI ConstructorAttr : public InheritableAttr {
 int priority;
 
 public:
   enum Spelling {
     GNU_constructor = 0,
     CXX11_gnu_constructor = 1,
-    C2x_gnu_constructor = 2,
+    C23_gnu_constructor = 2,
   SpellingNotCalculated = 15
 
   };
@@ -3272,7 +3891,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Constructor; }
 };
 
-class ConsumableAttr : public InheritableAttr {
+class CLANG_ABI ConsumableAttr : public InheritableAttr {
 public:
   enum ConsumedState {
     Unknown,
@@ -3280,7 +3899,7 @@ public:
     Unconsumed
   };
 private:
-  ConsumedState defaultState;
+  ConsumableAttr::ConsumedState defaultState;
 
 public:
   enum Spelling {
@@ -3291,32 +3910,32 @@ public:
   };
 
   // Factory methods
-  static ConsumableAttr *CreateImplicit(ASTContext &Ctx, ConsumedState DefaultState, const AttributeCommonInfo &CommonInfo);
-  static ConsumableAttr *Create(ASTContext &Ctx, ConsumedState DefaultState, const AttributeCommonInfo &CommonInfo);
-  static ConsumableAttr *CreateImplicit(ASTContext &Ctx, ConsumedState DefaultState, SourceRange Range = {}, Spelling S = GNU_consumable);
-  static ConsumableAttr *Create(ASTContext &Ctx, ConsumedState DefaultState, SourceRange Range = {}, Spelling S = GNU_consumable);
+  static ConsumableAttr *CreateImplicit(ASTContext &Ctx, ConsumableAttr::ConsumedState DefaultState, const AttributeCommonInfo &CommonInfo);
+  static ConsumableAttr *Create(ASTContext &Ctx, ConsumableAttr::ConsumedState DefaultState, const AttributeCommonInfo &CommonInfo);
+  static ConsumableAttr *CreateImplicit(ASTContext &Ctx, ConsumableAttr::ConsumedState DefaultState, SourceRange Range = {}, Spelling S = GNU_consumable);
+  static ConsumableAttr *Create(ASTContext &Ctx, ConsumableAttr::ConsumedState DefaultState, SourceRange Range = {}, Spelling S = GNU_consumable);
 
   // Constructors
   ConsumableAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
-              , ConsumedState DefaultState
+              , ConsumableAttr::ConsumedState DefaultState
              );
 
   ConsumableAttr *clone(ASTContext &C) const;
   void printPretty(raw_ostream &OS,
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
-  ConsumedState getDefaultState() const {
+  ConsumableAttr::ConsumedState getDefaultState() const {
     return defaultState;
   }
 
-  static bool ConvertStrToConsumedState(StringRef Val, ConsumedState &Out);
-  static const char *ConvertConsumedStateToStr(ConsumedState Val);
+  static bool ConvertStrToConsumedState(StringRef Val, ConsumableAttr::ConsumedState &Out);
+  static const char *ConvertConsumedStateToStr(ConsumableAttr::ConsumedState Val);
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Consumable; }
 };
 
-class ConsumableAutoCastAttr : public InheritableAttr {
+class CLANG_ABI ConsumableAutoCastAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_consumable_auto_cast_state = 0,
@@ -3344,7 +3963,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::ConsumableAutoCast; }
 };
 
-class ConsumableSetOnReadAttr : public InheritableAttr {
+class CLANG_ABI ConsumableSetOnReadAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_consumable_set_state_on_read = 0,
@@ -3372,12 +3991,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::ConsumableSetOnRead; }
 };
 
-class ConvergentAttr : public InheritableAttr {
+class CLANG_ABI ConvergentAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_convergent = 0,
     CXX11_clang_convergent = 1,
-    C2x_clang_convergent = 2,
+    C23_clang_convergent = 2,
   SpellingNotCalculated = 15
 
   };
@@ -3401,13 +4020,308 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Convergent; }
 };
 
-class DLLExportAttr : public InheritableAttr {
+class CLANG_ABI CoroAwaitElidableAttr : public InheritableAttr {
+public:
+  enum Spelling {
+    GNU_coro_await_elidable = 0,
+    CXX11_clang_coro_await_elidable = 1,
+    C23_clang_coro_await_elidable = 2,
+  SpellingNotCalculated = 15
+
+  };
+
+  // Factory methods
+  static CoroAwaitElidableAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static CoroAwaitElidableAttr *Create(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static CoroAwaitElidableAttr *CreateImplicit(ASTContext &Ctx, SourceRange Range = {}, Spelling S = GNU_coro_await_elidable);
+  static CoroAwaitElidableAttr *Create(ASTContext &Ctx, SourceRange Range = {}, Spelling S = GNU_coro_await_elidable);
+
+  // Constructors
+  CoroAwaitElidableAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             );
+
+  CoroAwaitElidableAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::CoroAwaitElidable; }
+};
+
+class CLANG_ABI CoroAwaitElidableArgumentAttr : public InheritableAttr {
+public:
+  enum Spelling {
+    GNU_coro_await_elidable_argument = 0,
+    CXX11_clang_coro_await_elidable_argument = 1,
+    C23_clang_coro_await_elidable_argument = 2,
+  SpellingNotCalculated = 15
+
+  };
+
+  // Factory methods
+  static CoroAwaitElidableArgumentAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static CoroAwaitElidableArgumentAttr *Create(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static CoroAwaitElidableArgumentAttr *CreateImplicit(ASTContext &Ctx, SourceRange Range = {}, Spelling S = GNU_coro_await_elidable_argument);
+  static CoroAwaitElidableArgumentAttr *Create(ASTContext &Ctx, SourceRange Range = {}, Spelling S = GNU_coro_await_elidable_argument);
+
+  // Constructors
+  CoroAwaitElidableArgumentAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             );
+
+  CoroAwaitElidableArgumentAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::CoroAwaitElidableArgument; }
+};
+
+class CLANG_ABI CoroDisableLifetimeBoundAttr : public InheritableAttr {
+public:
+  enum Spelling {
+    GNU_coro_disable_lifetimebound = 0,
+    CXX11_clang_coro_disable_lifetimebound = 1,
+    C23_clang_coro_disable_lifetimebound = 2,
+  SpellingNotCalculated = 15
+
+  };
+
+  // Factory methods
+  static CoroDisableLifetimeBoundAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static CoroDisableLifetimeBoundAttr *Create(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static CoroDisableLifetimeBoundAttr *CreateImplicit(ASTContext &Ctx, SourceRange Range = {}, Spelling S = GNU_coro_disable_lifetimebound);
+  static CoroDisableLifetimeBoundAttr *Create(ASTContext &Ctx, SourceRange Range = {}, Spelling S = GNU_coro_disable_lifetimebound);
+
+  // Constructors
+  CoroDisableLifetimeBoundAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             );
+
+  CoroDisableLifetimeBoundAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::CoroDisableLifetimeBound; }
+};
+
+class CLANG_ABI CoroLifetimeBoundAttr : public InheritableAttr {
+public:
+  enum Spelling {
+    GNU_coro_lifetimebound = 0,
+    CXX11_clang_coro_lifetimebound = 1,
+    C23_clang_coro_lifetimebound = 2,
+  SpellingNotCalculated = 15
+
+  };
+
+  // Factory methods
+  static CoroLifetimeBoundAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static CoroLifetimeBoundAttr *Create(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static CoroLifetimeBoundAttr *CreateImplicit(ASTContext &Ctx, SourceRange Range = {}, Spelling S = GNU_coro_lifetimebound);
+  static CoroLifetimeBoundAttr *Create(ASTContext &Ctx, SourceRange Range = {}, Spelling S = GNU_coro_lifetimebound);
+
+  // Constructors
+  CoroLifetimeBoundAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             );
+
+  CoroLifetimeBoundAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::CoroLifetimeBound; }
+};
+
+class CLANG_ABI CoroOnlyDestroyWhenCompleteAttr : public InheritableAttr {
+public:
+  enum Spelling {
+    GNU_coro_only_destroy_when_complete = 0,
+    CXX11_clang_coro_only_destroy_when_complete = 1,
+    C23_clang_coro_only_destroy_when_complete = 2,
+  SpellingNotCalculated = 15
+
+  };
+
+  // Factory methods
+  static CoroOnlyDestroyWhenCompleteAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static CoroOnlyDestroyWhenCompleteAttr *Create(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static CoroOnlyDestroyWhenCompleteAttr *CreateImplicit(ASTContext &Ctx, SourceRange Range = {}, Spelling S = GNU_coro_only_destroy_when_complete);
+  static CoroOnlyDestroyWhenCompleteAttr *Create(ASTContext &Ctx, SourceRange Range = {}, Spelling S = GNU_coro_only_destroy_when_complete);
+
+  // Constructors
+  CoroOnlyDestroyWhenCompleteAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             );
+
+  CoroOnlyDestroyWhenCompleteAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::CoroOnlyDestroyWhenComplete; }
+};
+
+class CLANG_ABI CoroReturnTypeAttr : public InheritableAttr {
+public:
+  enum Spelling {
+    GNU_coro_return_type = 0,
+    CXX11_clang_coro_return_type = 1,
+    C23_clang_coro_return_type = 2,
+  SpellingNotCalculated = 15
+
+  };
+
+  // Factory methods
+  static CoroReturnTypeAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static CoroReturnTypeAttr *Create(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static CoroReturnTypeAttr *CreateImplicit(ASTContext &Ctx, SourceRange Range = {}, Spelling S = GNU_coro_return_type);
+  static CoroReturnTypeAttr *Create(ASTContext &Ctx, SourceRange Range = {}, Spelling S = GNU_coro_return_type);
+
+  // Constructors
+  CoroReturnTypeAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             );
+
+  CoroReturnTypeAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::CoroReturnType; }
+};
+
+class CLANG_ABI CoroWrapperAttr : public InheritableAttr {
+public:
+  enum Spelling {
+    GNU_coro_wrapper = 0,
+    CXX11_clang_coro_wrapper = 1,
+    C23_clang_coro_wrapper = 2,
+  SpellingNotCalculated = 15
+
+  };
+
+  // Factory methods
+  static CoroWrapperAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static CoroWrapperAttr *Create(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static CoroWrapperAttr *CreateImplicit(ASTContext &Ctx, SourceRange Range = {}, Spelling S = GNU_coro_wrapper);
+  static CoroWrapperAttr *Create(ASTContext &Ctx, SourceRange Range = {}, Spelling S = GNU_coro_wrapper);
+
+  // Constructors
+  CoroWrapperAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             );
+
+  CoroWrapperAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::CoroWrapper; }
+};
+
+class CLANG_ABI CountedByAttr : public InheritableAttr {
+Expr * count;
+
+int nestedLevel;
+
+public:
+  enum Spelling {
+    GNU_counted_by = 0,
+    CXX11_clang_counted_by = 1,
+    C23_clang_counted_by = 2,
+  SpellingNotCalculated = 15
+
+  };
+
+  // Factory methods
+  static CountedByAttr *CreateImplicit(ASTContext &Ctx, Expr * Count, int NestedLevel, const AttributeCommonInfo &CommonInfo);
+  static CountedByAttr *Create(ASTContext &Ctx, Expr * Count, int NestedLevel, const AttributeCommonInfo &CommonInfo);
+  static CountedByAttr *CreateImplicit(ASTContext &Ctx, Expr * Count, int NestedLevel, SourceRange Range = {}, Spelling S = GNU_counted_by);
+  static CountedByAttr *Create(ASTContext &Ctx, Expr * Count, int NestedLevel, SourceRange Range = {}, Spelling S = GNU_counted_by);
+
+  // Constructors
+  CountedByAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+              , Expr * Count
+              , int NestedLevel
+             );
+  CountedByAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+              , Expr * Count
+             );
+
+  CountedByAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+  Expr * getCount() const {
+    return count;
+  }
+
+  int getNestedLevel() const {
+    return nestedLevel;
+  }
+
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::CountedBy; }
+};
+
+class CLANG_ABI CountedByOrNullAttr : public InheritableAttr {
+Expr * count;
+
+int nestedLevel;
+
+public:
+  enum Spelling {
+    GNU_counted_by_or_null = 0,
+    CXX11_clang_counted_by_or_null = 1,
+    C23_clang_counted_by_or_null = 2,
+  SpellingNotCalculated = 15
+
+  };
+
+  // Factory methods
+  static CountedByOrNullAttr *CreateImplicit(ASTContext &Ctx, Expr * Count, int NestedLevel, const AttributeCommonInfo &CommonInfo);
+  static CountedByOrNullAttr *Create(ASTContext &Ctx, Expr * Count, int NestedLevel, const AttributeCommonInfo &CommonInfo);
+  static CountedByOrNullAttr *CreateImplicit(ASTContext &Ctx, Expr * Count, int NestedLevel, SourceRange Range = {}, Spelling S = GNU_counted_by_or_null);
+  static CountedByOrNullAttr *Create(ASTContext &Ctx, Expr * Count, int NestedLevel, SourceRange Range = {}, Spelling S = GNU_counted_by_or_null);
+
+  // Constructors
+  CountedByOrNullAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+              , Expr * Count
+              , int NestedLevel
+             );
+  CountedByOrNullAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+              , Expr * Count
+             );
+
+  CountedByOrNullAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+  Expr * getCount() const {
+    return count;
+  }
+
+  int getNestedLevel() const {
+    return nestedLevel;
+  }
+
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::CountedByOrNull; }
+};
+
+class CLANG_ABI DLLExportAttr : public InheritableAttr {
 public:
   enum Spelling {
     Declspec_dllexport = 0,
     GNU_dllexport = 1,
     CXX11_gnu_dllexport = 2,
-    C2x_gnu_dllexport = 3,
+    C23_gnu_dllexport = 3,
   SpellingNotCalculated = 15
 
   };
@@ -3431,7 +4345,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::DLLExport; }
 };
 
-class DLLExportStaticLocalAttr : public InheritableAttr {
+class CLANG_ABI DLLExportStaticLocalAttr : public InheritableAttr {
 public:
   // Factory methods
   static DLLExportStaticLocalAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
@@ -3452,13 +4366,13 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::DLLExportStaticLocal; }
 };
 
-class DLLImportAttr : public InheritableAttr {
+class CLANG_ABI DLLImportAttr : public InheritableAttr {
 public:
   enum Spelling {
     Declspec_dllimport = 0,
     GNU_dllimport = 1,
     CXX11_gnu_dllimport = 2,
-    C2x_gnu_dllimport = 3,
+    C23_gnu_dllimport = 3,
   SpellingNotCalculated = 15
 
   };
@@ -3489,7 +4403,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::DLLImport; }
 };
 
-class DLLImportStaticLocalAttr : public InheritableAttr {
+class CLANG_ABI DLLImportStaticLocalAttr : public InheritableAttr {
 public:
   // Factory methods
   static DLLImportStaticLocalAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
@@ -3510,7 +4424,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::DLLImportStaticLocal; }
 };
 
-class DeprecatedAttr : public InheritableAttr {
+class CLANG_ABI DeprecatedAttr : public InheritableAttr {
 unsigned messageLength;
 char *message;
 
@@ -3521,10 +4435,10 @@ public:
   enum Spelling {
     GNU_deprecated = 0,
     CXX11_gnu_deprecated = 1,
-    C2x_gnu_deprecated = 2,
+    C23_gnu_deprecated = 2,
     Declspec_deprecated = 3,
     CXX11_deprecated = 4,
-    C2x_deprecated = 5,
+    C23_deprecated = 5,
   SpellingNotCalculated = 15
 
   };
@@ -3578,14 +4492,14 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Deprecated; }
 };
 
-class DestructorAttr : public InheritableAttr {
+class CLANG_ABI DestructorAttr : public InheritableAttr {
 int priority;
 
 public:
   enum Spelling {
     GNU_destructor = 0,
     CXX11_gnu_destructor = 1,
-    C2x_gnu_destructor = 2,
+    C23_gnu_destructor = 2,
   SpellingNotCalculated = 15
 
   };
@@ -3618,7 +4532,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Destructor; }
 };
 
-class DiagnoseAsBuiltinAttr : public InheritableAttr {
+class CLANG_ABI DiagnoseAsBuiltinAttr : public InheritableAttr {
 FunctionDecl * function;
 
   unsigned argIndices_Size;
@@ -3628,7 +4542,7 @@ public:
   enum Spelling {
     GNU_diagnose_as_builtin = 0,
     CXX11_clang_diagnose_as_builtin = 1,
-    C2x_clang_diagnose_as_builtin = 2,
+    C23_clang_diagnose_as_builtin = 2,
   SpellingNotCalculated = 15
 
   };
@@ -3668,19 +4582,22 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::DiagnoseAsBuiltin; }
 };
 
-class DiagnoseIfAttr : public InheritableAttr {
+class CLANG_ABI DiagnoseIfAttr : public InheritableAttr {
 Expr * cond;
 
 unsigned messageLength;
 char *message;
 
 public:
-  enum DiagnosticType {
-    DT_Error,
-    DT_Warning
+  enum DefaultSeverity {
+    DS_error,
+    DS_warning
   };
 private:
-  DiagnosticType diagnosticType;
+  DiagnoseIfAttr::DefaultSeverity defaultSeverity;
+
+unsigned warningGroupLength;
+char *warningGroup;
 
 bool argDependent;
 
@@ -3688,27 +4605,34 @@ NamedDecl * parent;
 
 public:
   // Factory methods
-  static DiagnoseIfAttr *CreateImplicit(ASTContext &Ctx, Expr * Cond, llvm::StringRef Message, DiagnosticType DiagnosticType, bool ArgDependent, NamedDecl * Parent, const AttributeCommonInfo &CommonInfo);
-  static DiagnoseIfAttr *Create(ASTContext &Ctx, Expr * Cond, llvm::StringRef Message, DiagnosticType DiagnosticType, bool ArgDependent, NamedDecl * Parent, const AttributeCommonInfo &CommonInfo);
-  static DiagnoseIfAttr *CreateImplicit(ASTContext &Ctx, Expr * Cond, llvm::StringRef Message, DiagnosticType DiagnosticType, bool ArgDependent, NamedDecl * Parent, SourceRange Range = {});
-  static DiagnoseIfAttr *Create(ASTContext &Ctx, Expr * Cond, llvm::StringRef Message, DiagnosticType DiagnosticType, bool ArgDependent, NamedDecl * Parent, SourceRange Range = {});
-  static DiagnoseIfAttr *CreateImplicit(ASTContext &Ctx, Expr * Cond, llvm::StringRef Message, DiagnosticType DiagnosticType, const AttributeCommonInfo &CommonInfo);
-  static DiagnoseIfAttr *Create(ASTContext &Ctx, Expr * Cond, llvm::StringRef Message, DiagnosticType DiagnosticType, const AttributeCommonInfo &CommonInfo);
-  static DiagnoseIfAttr *CreateImplicit(ASTContext &Ctx, Expr * Cond, llvm::StringRef Message, DiagnosticType DiagnosticType, SourceRange Range = {});
-  static DiagnoseIfAttr *Create(ASTContext &Ctx, Expr * Cond, llvm::StringRef Message, DiagnosticType DiagnosticType, SourceRange Range = {});
+  static DiagnoseIfAttr *CreateImplicit(ASTContext &Ctx, Expr * Cond, llvm::StringRef Message, DiagnoseIfAttr::DefaultSeverity DefaultSeverity, llvm::StringRef WarningGroup, bool ArgDependent, NamedDecl * Parent, const AttributeCommonInfo &CommonInfo);
+  static DiagnoseIfAttr *Create(ASTContext &Ctx, Expr * Cond, llvm::StringRef Message, DiagnoseIfAttr::DefaultSeverity DefaultSeverity, llvm::StringRef WarningGroup, bool ArgDependent, NamedDecl * Parent, const AttributeCommonInfo &CommonInfo);
+  static DiagnoseIfAttr *CreateImplicit(ASTContext &Ctx, Expr * Cond, llvm::StringRef Message, DiagnoseIfAttr::DefaultSeverity DefaultSeverity, llvm::StringRef WarningGroup, bool ArgDependent, NamedDecl * Parent, SourceRange Range = {});
+  static DiagnoseIfAttr *Create(ASTContext &Ctx, Expr * Cond, llvm::StringRef Message, DiagnoseIfAttr::DefaultSeverity DefaultSeverity, llvm::StringRef WarningGroup, bool ArgDependent, NamedDecl * Parent, SourceRange Range = {});
+  static DiagnoseIfAttr *CreateImplicit(ASTContext &Ctx, Expr * Cond, llvm::StringRef Message, DiagnoseIfAttr::DefaultSeverity DefaultSeverity, llvm::StringRef WarningGroup, const AttributeCommonInfo &CommonInfo);
+  static DiagnoseIfAttr *Create(ASTContext &Ctx, Expr * Cond, llvm::StringRef Message, DiagnoseIfAttr::DefaultSeverity DefaultSeverity, llvm::StringRef WarningGroup, const AttributeCommonInfo &CommonInfo);
+  static DiagnoseIfAttr *CreateImplicit(ASTContext &Ctx, Expr * Cond, llvm::StringRef Message, DiagnoseIfAttr::DefaultSeverity DefaultSeverity, llvm::StringRef WarningGroup, SourceRange Range = {});
+  static DiagnoseIfAttr *Create(ASTContext &Ctx, Expr * Cond, llvm::StringRef Message, DiagnoseIfAttr::DefaultSeverity DefaultSeverity, llvm::StringRef WarningGroup, SourceRange Range = {});
 
   // Constructors
   DiagnoseIfAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
               , Expr * Cond
               , llvm::StringRef Message
-              , DiagnosticType DiagnosticType
+              , DiagnoseIfAttr::DefaultSeverity DefaultSeverity
+              , llvm::StringRef WarningGroup
               , bool ArgDependent
               , NamedDecl * Parent
              );
   DiagnoseIfAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
               , Expr * Cond
               , llvm::StringRef Message
-              , DiagnosticType DiagnosticType
+              , DiagnoseIfAttr::DefaultSeverity DefaultSeverity
+              , llvm::StringRef WarningGroup
+             );
+  DiagnoseIfAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+              , Expr * Cond
+              , llvm::StringRef Message
+              , DiagnoseIfAttr::DefaultSeverity DefaultSeverity
              );
 
   DiagnoseIfAttr *clone(ASTContext &C) const;
@@ -3732,12 +4656,25 @@ public:
       std::memcpy(this->message, S.data(), messageLength);
   }
 
-  DiagnosticType getDiagnosticType() const {
-    return diagnosticType;
+  DiagnoseIfAttr::DefaultSeverity getDefaultSeverity() const {
+    return defaultSeverity;
   }
 
-  static bool ConvertStrToDiagnosticType(StringRef Val, DiagnosticType &Out);
-  static const char *ConvertDiagnosticTypeToStr(DiagnosticType Val);
+  static bool ConvertStrToDefaultSeverity(StringRef Val, DiagnoseIfAttr::DefaultSeverity &Out);
+  static const char *ConvertDefaultSeverityToStr(DiagnoseIfAttr::DefaultSeverity Val);
+  llvm::StringRef getWarningGroup() const {
+    return llvm::StringRef(warningGroup, warningGroupLength);
+  }
+  unsigned getWarningGroupLength() const {
+    return warningGroupLength;
+  }
+  void setWarningGroup(ASTContext &C, llvm::StringRef S) {
+    warningGroupLength = S.size();
+    this->warningGroup = new (C, 1) char [warningGroupLength];
+    if (!S.empty())
+      std::memcpy(this->warningGroup, S.data(), warningGroupLength);
+  }
+
   bool getArgDependent() const {
     return argDependent;
   }
@@ -3747,19 +4684,16 @@ public:
   }
 
 
-    bool isError() const { return diagnosticType == DT_Error; }
-    bool isWarning() const { return diagnosticType == DT_Warning; }
-  
 
   static bool classof(const Attr *A) { return A->getKind() == attr::DiagnoseIf; }
 };
 
-class DisableSanitizerInstrumentationAttr : public InheritableAttr {
+class CLANG_ABI DisableSanitizerInstrumentationAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_disable_sanitizer_instrumentation = 0,
     CXX11_clang_disable_sanitizer_instrumentation = 1,
-    C2x_clang_disable_sanitizer_instrumentation = 2,
+    C23_clang_disable_sanitizer_instrumentation = 2,
   SpellingNotCalculated = 15
 
   };
@@ -3783,12 +4717,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::DisableSanitizerInstrumentation; }
 };
 
-class DisableTailCallsAttr : public InheritableAttr {
+class CLANG_ABI DisableTailCallsAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_disable_tail_calls = 0,
     CXX11_clang_disable_tail_calls = 1,
-    C2x_clang_disable_tail_calls = 2,
+    C23_clang_disable_tail_calls = 2,
   SpellingNotCalculated = 15
 
   };
@@ -3812,7 +4746,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::DisableTailCalls; }
 };
 
-class EmptyBasesAttr : public InheritableAttr {
+class CLANG_ABI EmptyBasesAttr : public InheritableAttr {
 public:
   // Factory methods
   static EmptyBasesAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
@@ -3833,7 +4767,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::EmptyBases; }
 };
 
-class EnableIfAttr : public InheritableAttr {
+class CLANG_ABI EnableIfAttr : public InheritableAttr {
 Expr * cond;
 
 unsigned messageLength;
@@ -3878,7 +4812,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::EnableIf; }
 };
 
-class EnforceTCBAttr : public InheritableAttr {
+class CLANG_ABI EnforceTCBAttr : public InheritableAttr {
 unsigned tCBNameLength;
 char *tCBName;
 
@@ -3886,7 +4820,7 @@ public:
   enum Spelling {
     GNU_enforce_tcb = 0,
     CXX11_clang_enforce_tcb = 1,
-    C2x_clang_enforce_tcb = 2,
+    C23_clang_enforce_tcb = 2,
   SpellingNotCalculated = 15
 
   };
@@ -3924,7 +4858,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::EnforceTCB; }
 };
 
-class EnforceTCBLeafAttr : public InheritableAttr {
+class CLANG_ABI EnforceTCBLeafAttr : public InheritableAttr {
 unsigned tCBNameLength;
 char *tCBName;
 
@@ -3932,7 +4866,7 @@ public:
   enum Spelling {
     GNU_enforce_tcb_leaf = 0,
     CXX11_clang_enforce_tcb_leaf = 1,
-    C2x_clang_enforce_tcb_leaf = 2,
+    C23_clang_enforce_tcb_leaf = 2,
   SpellingNotCalculated = 15
 
   };
@@ -3970,51 +4904,51 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::EnforceTCBLeaf; }
 };
 
-class EnumExtensibilityAttr : public InheritableAttr {
+class CLANG_ABI EnumExtensibilityAttr : public InheritableAttr {
 public:
   enum Kind {
     Closed,
     Open
   };
 private:
-  Kind extensibility;
+  EnumExtensibilityAttr::Kind extensibility;
 
 public:
   enum Spelling {
     GNU_enum_extensibility = 0,
     CXX11_clang_enum_extensibility = 1,
-    C2x_clang_enum_extensibility = 2,
+    C23_clang_enum_extensibility = 2,
   SpellingNotCalculated = 15
 
   };
 
   // Factory methods
-  static EnumExtensibilityAttr *CreateImplicit(ASTContext &Ctx, Kind Extensibility, const AttributeCommonInfo &CommonInfo);
-  static EnumExtensibilityAttr *Create(ASTContext &Ctx, Kind Extensibility, const AttributeCommonInfo &CommonInfo);
-  static EnumExtensibilityAttr *CreateImplicit(ASTContext &Ctx, Kind Extensibility, SourceRange Range = {}, Spelling S = GNU_enum_extensibility);
-  static EnumExtensibilityAttr *Create(ASTContext &Ctx, Kind Extensibility, SourceRange Range = {}, Spelling S = GNU_enum_extensibility);
+  static EnumExtensibilityAttr *CreateImplicit(ASTContext &Ctx, EnumExtensibilityAttr::Kind Extensibility, const AttributeCommonInfo &CommonInfo);
+  static EnumExtensibilityAttr *Create(ASTContext &Ctx, EnumExtensibilityAttr::Kind Extensibility, const AttributeCommonInfo &CommonInfo);
+  static EnumExtensibilityAttr *CreateImplicit(ASTContext &Ctx, EnumExtensibilityAttr::Kind Extensibility, SourceRange Range = {}, Spelling S = GNU_enum_extensibility);
+  static EnumExtensibilityAttr *Create(ASTContext &Ctx, EnumExtensibilityAttr::Kind Extensibility, SourceRange Range = {}, Spelling S = GNU_enum_extensibility);
 
   // Constructors
   EnumExtensibilityAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
-              , Kind Extensibility
+              , EnumExtensibilityAttr::Kind Extensibility
              );
 
   EnumExtensibilityAttr *clone(ASTContext &C) const;
   void printPretty(raw_ostream &OS,
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
-  Kind getExtensibility() const {
+  EnumExtensibilityAttr::Kind getExtensibility() const {
     return extensibility;
   }
 
-  static bool ConvertStrToKind(StringRef Val, Kind &Out);
-  static const char *ConvertKindToStr(Kind Val);
+  static bool ConvertStrToKind(StringRef Val, EnumExtensibilityAttr::Kind &Out);
+  static const char *ConvertKindToStr(EnumExtensibilityAttr::Kind Val);
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::EnumExtensibility; }
 };
 
-class ErrorAttr : public InheritableAttr {
+class CLANG_ABI ErrorAttr : public InheritableAttr {
 unsigned userDiagnosticLength;
 char *userDiagnostic;
 
@@ -4022,10 +4956,10 @@ public:
   enum Spelling {
     GNU_error = 0,
     CXX11_gnu_error = 1,
-    C2x_gnu_error = 2,
+    C23_gnu_error = 2,
     GNU_warning = 3,
     CXX11_gnu_warning = 4,
-    C2x_gnu_warning = 5,
+    C23_gnu_warning = 5,
   SpellingNotCalculated = 15
 
   };
@@ -4070,12 +5004,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Error; }
 };
 
-class ExcludeFromExplicitInstantiationAttr : public InheritableAttr {
+class CLANG_ABI ExcludeFromExplicitInstantiationAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_exclude_from_explicit_instantiation = 0,
     CXX11_clang_exclude_from_explicit_instantiation = 1,
-    C2x_clang_exclude_from_explicit_instantiation = 2,
+    C23_clang_exclude_from_explicit_instantiation = 2,
   SpellingNotCalculated = 15
 
   };
@@ -4099,7 +5033,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::ExcludeFromExplicitInstantiation; }
 };
 
-class ExclusiveTrylockFunctionAttr : public InheritableAttr {
+class CLANG_ABI ExclusiveTrylockFunctionAttr : public InheritableAttr {
 Expr * successValue;
 
   unsigned args_Size;
@@ -4141,7 +5075,36 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::ExclusiveTrylockFunction; }
 };
 
-class ExternalSourceSymbolAttr : public InheritableAttr {
+class CLANG_ABI ExplicitInitAttr : public InheritableAttr {
+public:
+  enum Spelling {
+    GNU_require_explicit_initialization = 0,
+    CXX11_clang_require_explicit_initialization = 1,
+    C23_clang_require_explicit_initialization = 2,
+  SpellingNotCalculated = 15
+
+  };
+
+  // Factory methods
+  static ExplicitInitAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static ExplicitInitAttr *Create(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static ExplicitInitAttr *CreateImplicit(ASTContext &Ctx, SourceRange Range = {}, Spelling S = GNU_require_explicit_initialization);
+  static ExplicitInitAttr *Create(ASTContext &Ctx, SourceRange Range = {}, Spelling S = GNU_require_explicit_initialization);
+
+  // Constructors
+  ExplicitInitAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             );
+
+  ExplicitInitAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::ExplicitInit; }
+};
+
+class CLANG_ABI ExternalSourceSymbolAttr : public InheritableAttr {
 unsigned languageLength;
 char *language;
 
@@ -4157,7 +5120,7 @@ public:
   enum Spelling {
     GNU_external_source_symbol = 0,
     CXX11_clang_external_source_symbol = 1,
-    C2x_clang_external_source_symbol = 2,
+    C23_clang_external_source_symbol = 2,
   SpellingNotCalculated = 15
 
   };
@@ -4230,15 +5193,15 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::ExternalSourceSymbol; }
 };
 
-class FallThroughAttr : public StmtAttr {
+class CLANG_ABI FallThroughAttr : public StmtAttr {
 public:
   enum Spelling {
     CXX11_fallthrough = 0,
-    C2x_fallthrough = 1,
+    C23_fallthrough = 1,
     CXX11_clang_fallthrough = 2,
     GNU_fallthrough = 3,
     CXX11_gnu_fallthrough = 4,
-    C2x_gnu_fallthrough = 5,
+    C23_gnu_fallthrough = 5,
   SpellingNotCalculated = 15
 
   };
@@ -4262,12 +5225,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::FallThrough; }
 };
 
-class FastCallAttr : public InheritableAttr {
+class CLANG_ABI FastCallAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_fastcall = 0,
     CXX11_gnu_fastcall = 1,
-    C2x_gnu_fastcall = 2,
+    C23_gnu_fastcall = 2,
     Keyword_fastcall = 3,
   SpellingNotCalculated = 15
 
@@ -4292,7 +5255,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::FastCall; }
 };
 
-class FinalAttr : public InheritableAttr {
+class CLANG_ABI FinalAttr : public InheritableAttr {
 public:
   enum Spelling {
     Keyword_final = 0,
@@ -4322,12 +5285,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Final; }
 };
 
-class FlagEnumAttr : public InheritableAttr {
+class CLANG_ABI FlagEnumAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_flag_enum = 0,
     CXX11_clang_flag_enum = 1,
-    C2x_clang_flag_enum = 2,
+    C23_clang_flag_enum = 2,
   SpellingNotCalculated = 15
 
   };
@@ -4351,12 +5314,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::FlagEnum; }
 };
 
-class FlattenAttr : public InheritableAttr {
+class CLANG_ABI FlattenAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_flatten = 0,
     CXX11_gnu_flatten = 1,
-    C2x_gnu_flatten = 2,
+    C23_gnu_flatten = 2,
   SpellingNotCalculated = 15
 
   };
@@ -4380,7 +5343,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Flatten; }
 };
 
-class FormatAttr : public InheritableAttr {
+class CLANG_ABI FormatAttr : public InheritableAttr {
 IdentifierInfo * type;
 
 int formatIdx;
@@ -4391,7 +5354,7 @@ public:
   enum Spelling {
     GNU_format = 0,
     CXX11_gnu_format = 1,
-    C2x_gnu_format = 2,
+    C23_gnu_format = 2,
   SpellingNotCalculated = 15
 
   };
@@ -4430,14 +5393,14 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Format; }
 };
 
-class FormatArgAttr : public InheritableAttr {
+class CLANG_ABI FormatArgAttr : public InheritableAttr {
 ParamIdx formatIdx;
 
 public:
   enum Spelling {
     GNU_format_arg = 0,
     CXX11_gnu_format_arg = 1,
-    C2x_gnu_format_arg = 2,
+    C23_gnu_format_arg = 2,
   SpellingNotCalculated = 15
 
   };
@@ -4466,56 +5429,56 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::FormatArg; }
 };
 
-class FunctionReturnThunksAttr : public InheritableAttr {
+class CLANG_ABI FunctionReturnThunksAttr : public InheritableAttr {
 public:
   enum Kind {
     Keep,
     Extern
   };
 private:
-  Kind thunkType;
+  FunctionReturnThunksAttr::Kind thunkType;
 
 public:
   enum Spelling {
     GNU_function_return = 0,
     CXX11_gnu_function_return = 1,
-    C2x_gnu_function_return = 2,
+    C23_gnu_function_return = 2,
   SpellingNotCalculated = 15
 
   };
 
   // Factory methods
-  static FunctionReturnThunksAttr *CreateImplicit(ASTContext &Ctx, Kind ThunkType, const AttributeCommonInfo &CommonInfo);
-  static FunctionReturnThunksAttr *Create(ASTContext &Ctx, Kind ThunkType, const AttributeCommonInfo &CommonInfo);
-  static FunctionReturnThunksAttr *CreateImplicit(ASTContext &Ctx, Kind ThunkType, SourceRange Range = {}, Spelling S = GNU_function_return);
-  static FunctionReturnThunksAttr *Create(ASTContext &Ctx, Kind ThunkType, SourceRange Range = {}, Spelling S = GNU_function_return);
+  static FunctionReturnThunksAttr *CreateImplicit(ASTContext &Ctx, FunctionReturnThunksAttr::Kind ThunkType, const AttributeCommonInfo &CommonInfo);
+  static FunctionReturnThunksAttr *Create(ASTContext &Ctx, FunctionReturnThunksAttr::Kind ThunkType, const AttributeCommonInfo &CommonInfo);
+  static FunctionReturnThunksAttr *CreateImplicit(ASTContext &Ctx, FunctionReturnThunksAttr::Kind ThunkType, SourceRange Range = {}, Spelling S = GNU_function_return);
+  static FunctionReturnThunksAttr *Create(ASTContext &Ctx, FunctionReturnThunksAttr::Kind ThunkType, SourceRange Range = {}, Spelling S = GNU_function_return);
 
   // Constructors
   FunctionReturnThunksAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
-              , Kind ThunkType
+              , FunctionReturnThunksAttr::Kind ThunkType
              );
 
   FunctionReturnThunksAttr *clone(ASTContext &C) const;
   void printPretty(raw_ostream &OS,
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
-  Kind getThunkType() const {
+  FunctionReturnThunksAttr::Kind getThunkType() const {
     return thunkType;
   }
 
-  static bool ConvertStrToKind(StringRef Val, Kind &Out);
-  static const char *ConvertKindToStr(Kind Val);
+  static bool ConvertStrToKind(StringRef Val, FunctionReturnThunksAttr::Kind &Out);
+  static const char *ConvertKindToStr(FunctionReturnThunksAttr::Kind Val);
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::FunctionReturnThunks; }
 };
 
-class GNUInlineAttr : public InheritableAttr {
+class CLANG_ABI GNUInlineAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_gnu_inline = 0,
     CXX11_gnu_gnu_inline = 1,
-    C2x_gnu_gnu_inline = 2,
+    C23_gnu_gnu_inline = 2,
   SpellingNotCalculated = 15
 
   };
@@ -4539,7 +5502,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::GNUInline; }
 };
 
-class GuardedByAttr : public InheritableAttr {
+class CLANG_ABI GuardedByAttr : public InheritableAttr {
 Expr * arg;
 
 public:
@@ -4567,7 +5530,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::GuardedBy; }
 };
 
-class GuardedVarAttr : public InheritableAttr {
+class CLANG_ABI GuardedVarAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_guarded_var = 0,
@@ -4595,7 +5558,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::GuardedVar; }
 };
 
-class HIPManagedAttr : public InheritableAttr {
+class CLANG_ABI HIPManagedAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_managed = 0,
@@ -4623,7 +5586,66 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::HIPManaged; }
 };
 
-class HLSLGroupSharedAddressSpaceAttr : public TypeAttr {
+class CLANG_ABI HLSLContainedTypeAttr : public TypeAttr {
+TypeSourceInfo * type;
+
+public:
+  // Factory methods
+  static HLSLContainedTypeAttr *CreateImplicit(ASTContext &Ctx, TypeSourceInfo * Type, const AttributeCommonInfo &CommonInfo);
+  static HLSLContainedTypeAttr *Create(ASTContext &Ctx, TypeSourceInfo * Type, const AttributeCommonInfo &CommonInfo);
+  static HLSLContainedTypeAttr *CreateImplicit(ASTContext &Ctx, TypeSourceInfo * Type, SourceRange Range = {});
+  static HLSLContainedTypeAttr *Create(ASTContext &Ctx, TypeSourceInfo * Type, SourceRange Range = {});
+
+  // Constructors
+  HLSLContainedTypeAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+              , TypeSourceInfo * Type
+             );
+
+  HLSLContainedTypeAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+  QualType getType() const {
+    return type->getType();
+  }  TypeSourceInfo * getTypeLoc() const {
+    return type;
+  }
+
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::HLSLContainedType; }
+};
+
+class CLANG_ABI HLSLControlFlowHintAttr : public StmtAttr {
+public:
+  enum Spelling {
+    Microsoft_branch = 0,
+    Microsoft_flatten = 1,
+  SpellingNotCalculated = 15
+
+  };
+
+  // Factory methods
+  static HLSLControlFlowHintAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static HLSLControlFlowHintAttr *Create(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static HLSLControlFlowHintAttr *CreateImplicit(ASTContext &Ctx, SourceRange Range = {}, Spelling S = Microsoft_branch);
+  static HLSLControlFlowHintAttr *Create(ASTContext &Ctx, SourceRange Range = {}, Spelling S = Microsoft_branch);
+
+  // Constructors
+  HLSLControlFlowHintAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             );
+
+  HLSLControlFlowHintAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+  Spelling getSemanticSpelling() const;
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::HLSLControlFlowHint; }
+};
+
+class CLANG_ABI HLSLGroupSharedAddressSpaceAttr : public TypeAttr {
 public:
   // Factory methods
   static HLSLGroupSharedAddressSpaceAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
@@ -4644,7 +5666,45 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::HLSLGroupSharedAddressSpace; }
 };
 
-class HLSLNumThreadsAttr : public InheritableAttr {
+class CLANG_ABI HLSLLoopHintAttr : public StmtAttr {
+unsigned directive;
+
+public:
+  enum Spelling {
+    Microsoft_unroll = 0,
+    Microsoft_loop = 1,
+  SpellingNotCalculated = 15
+
+  };
+
+  // Factory methods
+  static HLSLLoopHintAttr *CreateImplicit(ASTContext &Ctx, unsigned Directive, const AttributeCommonInfo &CommonInfo);
+  static HLSLLoopHintAttr *Create(ASTContext &Ctx, unsigned Directive, const AttributeCommonInfo &CommonInfo);
+  static HLSLLoopHintAttr *CreateImplicit(ASTContext &Ctx, unsigned Directive, SourceRange Range = {}, Spelling S = Microsoft_unroll);
+  static HLSLLoopHintAttr *Create(ASTContext &Ctx, unsigned Directive, SourceRange Range = {}, Spelling S = Microsoft_unroll);
+
+  // Constructors
+  HLSLLoopHintAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+              , unsigned Directive
+             );
+  HLSLLoopHintAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             );
+
+  HLSLLoopHintAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+  Spelling getSemanticSpelling() const;
+  unsigned getDirective() const {
+    return directive;
+  }
+
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::HLSLLoopHint; }
+};
+
+class CLANG_ABI HLSLNumThreadsAttr : public InheritableAttr {
 int x;
 
 int y;
@@ -4686,76 +5746,171 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::HLSLNumThreads; }
 };
 
-class HLSLResourceAttr : public InheritableAttr {
-public:
-  enum ResourceClass {
-    SRV,
-    UAV,
-    CBuffer,
-    Sampler
-  };
-private:
-  ResourceClass resourceType;
+class CLANG_ABI HLSLPackOffsetAttr : public HLSLAnnotationAttr {
+int subcomponent;
 
-public:
-  enum ResourceKind {
-    Texture1D,
-    Texture2D,
-    Texture2DMS,
-    Texture3D,
-    TextureCube,
-    Texture1DArray,
-    Texture2DArray,
-    Texture2DMSArray,
-    TextureCubeArray,
-    TypedBuffer,
-    RawBuffer,
-    StructuredBuffer,
-    CBufferKind,
-    SamplerKind,
-    TBuffer,
-    RTAccelerationStructure,
-    FeedbackTexture2D,
-    FeedbackTexture2DArray
-  };
-private:
-  ResourceKind resourceShape;
+int component;
 
 public:
   // Factory methods
-  static HLSLResourceAttr *CreateImplicit(ASTContext &Ctx, ResourceClass ResourceType, ResourceKind ResourceShape, const AttributeCommonInfo &CommonInfo);
-  static HLSLResourceAttr *Create(ASTContext &Ctx, ResourceClass ResourceType, ResourceKind ResourceShape, const AttributeCommonInfo &CommonInfo);
-  static HLSLResourceAttr *CreateImplicit(ASTContext &Ctx, ResourceClass ResourceType, ResourceKind ResourceShape, SourceRange Range = {});
-  static HLSLResourceAttr *Create(ASTContext &Ctx, ResourceClass ResourceType, ResourceKind ResourceShape, SourceRange Range = {});
+  static HLSLPackOffsetAttr *CreateImplicit(ASTContext &Ctx, int Subcomponent, int Component, const AttributeCommonInfo &CommonInfo);
+  static HLSLPackOffsetAttr *Create(ASTContext &Ctx, int Subcomponent, int Component, const AttributeCommonInfo &CommonInfo);
+  static HLSLPackOffsetAttr *CreateImplicit(ASTContext &Ctx, int Subcomponent, int Component, SourceRange Range = {});
+  static HLSLPackOffsetAttr *Create(ASTContext &Ctx, int Subcomponent, int Component, SourceRange Range = {});
+
+  // Constructors
+  HLSLPackOffsetAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+              , int Subcomponent
+              , int Component
+             );
+
+  HLSLPackOffsetAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+  int getSubcomponent() const {
+    return subcomponent;
+  }
+
+  int getComponent() const {
+    return component;
+  }
+
+
+  unsigned getOffsetInBytes() {
+    return subcomponent * 16 + component * 4;
+  }
+  
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::HLSLPackOffset; }
+};
+
+class CLANG_ABI HLSLParamModifierAttr : public ParameterABIAttr {
+bool mergedSpelling;
+
+public:
+  enum Spelling {
+    Keyword_in = 0,
+    Keyword_inout = 1,
+    Keyword_out = 2,
+  SpellingNotCalculated = 15
+
+  };
+
+  // Factory methods
+  static HLSLParamModifierAttr *CreateImplicit(ASTContext &Ctx, bool MergedSpelling, const AttributeCommonInfo &CommonInfo);
+  static HLSLParamModifierAttr *Create(ASTContext &Ctx, bool MergedSpelling, const AttributeCommonInfo &CommonInfo);
+  static HLSLParamModifierAttr *CreateImplicit(ASTContext &Ctx, bool MergedSpelling, SourceRange Range = {}, Spelling S = Keyword_in);
+  static HLSLParamModifierAttr *Create(ASTContext &Ctx, bool MergedSpelling, SourceRange Range = {}, Spelling S = Keyword_in);
+  static HLSLParamModifierAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static HLSLParamModifierAttr *Create(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static HLSLParamModifierAttr *CreateImplicit(ASTContext &Ctx, SourceRange Range = {}, Spelling S = Keyword_in);
+  static HLSLParamModifierAttr *Create(ASTContext &Ctx, SourceRange Range = {}, Spelling S = Keyword_in);
+
+  // Constructors
+  HLSLParamModifierAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+              , bool MergedSpelling
+             );
+  HLSLParamModifierAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             );
+
+  HLSLParamModifierAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+  Spelling getSemanticSpelling() const;
+  bool isIn() const { return getAttributeSpellingListIndex() == 0; }
+  bool isInOut() const { return getAttributeSpellingListIndex() == 1; }
+  bool isOut() const { return getAttributeSpellingListIndex() == 2; }
+  bool isAnyOut() const { return getAttributeSpellingListIndex() == 2 ||
+    getAttributeSpellingListIndex() == 1; }
+  bool isAnyIn() const { return getAttributeSpellingListIndex() == 0 ||
+    getAttributeSpellingListIndex() == 1; }
+  bool getMergedSpelling() const {
+    return mergedSpelling;
+  }
+
+  static const bool DefaultMergedSpelling = false;
+
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::HLSLParamModifier; }
+};
+
+class CLANG_ABI HLSLROVAttr : public TypeAttr {
+public:
+  // Factory methods
+  static HLSLROVAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static HLSLROVAttr *Create(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static HLSLROVAttr *CreateImplicit(ASTContext &Ctx, SourceRange Range = {});
+  static HLSLROVAttr *Create(ASTContext &Ctx, SourceRange Range = {});
+
+  // Constructors
+  HLSLROVAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             );
+
+  HLSLROVAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::HLSLROV; }
+};
+
+class CLANG_ABI HLSLRawBufferAttr : public TypeAttr {
+public:
+  // Factory methods
+  static HLSLRawBufferAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static HLSLRawBufferAttr *Create(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static HLSLRawBufferAttr *CreateImplicit(ASTContext &Ctx, SourceRange Range = {});
+  static HLSLRawBufferAttr *Create(ASTContext &Ctx, SourceRange Range = {});
+
+  // Constructors
+  HLSLRawBufferAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             );
+
+  HLSLRawBufferAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::HLSLRawBuffer; }
+};
+
+class CLANG_ABI HLSLResourceAttr : public InheritableAttr {
+private:
+  llvm::hlsl::ResourceKind resourceKind;
+
+public:
+  // Factory methods
+  static HLSLResourceAttr *CreateImplicit(ASTContext &Ctx, llvm::hlsl::ResourceKind ResourceKind, const AttributeCommonInfo &CommonInfo);
+  static HLSLResourceAttr *Create(ASTContext &Ctx, llvm::hlsl::ResourceKind ResourceKind, const AttributeCommonInfo &CommonInfo);
+  static HLSLResourceAttr *CreateImplicit(ASTContext &Ctx, llvm::hlsl::ResourceKind ResourceKind, SourceRange Range = {});
+  static HLSLResourceAttr *Create(ASTContext &Ctx, llvm::hlsl::ResourceKind ResourceKind, SourceRange Range = {});
 
   // Constructors
   HLSLResourceAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
-              , ResourceClass ResourceType
-              , ResourceKind ResourceShape
+              , llvm::hlsl::ResourceKind ResourceKind
              );
 
   HLSLResourceAttr *clone(ASTContext &C) const;
   void printPretty(raw_ostream &OS,
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
-  ResourceClass getResourceType() const {
-    return resourceType;
+  llvm::hlsl::ResourceKind getResourceKind() const {
+    return resourceKind;
   }
 
-  static bool ConvertStrToResourceClass(StringRef Val, ResourceClass &Out);
-  static const char *ConvertResourceClassToStr(ResourceClass Val);
-  ResourceKind getResourceShape() const {
-    return resourceShape;
-  }
-
-  static bool ConvertStrToResourceKind(StringRef Val, ResourceKind &Out);
-  static const char *ConvertResourceKindToStr(ResourceKind Val);
+  static bool ConvertStrToResourceKind(StringRef Val, llvm::hlsl::ResourceKind &Out);
+  static const char *ConvertResourceKindToStr(llvm::hlsl::ResourceKind Val);
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::HLSLResource; }
 };
 
-class HLSLResourceBindingAttr : public InheritableAttr {
+class CLANG_ABI HLSLResourceBindingAttr : public InheritableAttr {
 unsigned slotLength;
 char *slot;
 
@@ -4809,11 +5964,66 @@ public:
   }
 
 
+  public:
+      enum class RegisterType : unsigned { SRV, UAV, CBuffer, Sampler, C, I };
+
+  private:
+      RegisterType RegType;
+      unsigned SlotNumber;
+      unsigned SpaceNumber;
+
+  public:
+      void setBinding(RegisterType RT, unsigned SlotNum, unsigned SpaceNum) {
+        RegType = RT;
+        SlotNumber = SlotNum;
+        SpaceNumber = SpaceNum;
+      }
+      RegisterType getRegisterType() const {
+        return RegType;
+      }
+      unsigned getSlotNumber() const {
+        return SlotNumber;
+      }
+      unsigned getSpaceNumber() const {
+        return SpaceNumber;
+      }
+  
 
   static bool classof(const Attr *A) { return A->getKind() == attr::HLSLResourceBinding; }
 };
 
-class HLSLSV_DispatchThreadIDAttr : public HLSLAnnotationAttr {
+class CLANG_ABI HLSLResourceClassAttr : public TypeAttr {
+private:
+  llvm::hlsl::ResourceClass resourceClass;
+
+public:
+  // Factory methods
+  static HLSLResourceClassAttr *CreateImplicit(ASTContext &Ctx, llvm::hlsl::ResourceClass ResourceClass, const AttributeCommonInfo &CommonInfo);
+  static HLSLResourceClassAttr *Create(ASTContext &Ctx, llvm::hlsl::ResourceClass ResourceClass, const AttributeCommonInfo &CommonInfo);
+  static HLSLResourceClassAttr *CreateImplicit(ASTContext &Ctx, llvm::hlsl::ResourceClass ResourceClass, SourceRange Range = {});
+  static HLSLResourceClassAttr *Create(ASTContext &Ctx, llvm::hlsl::ResourceClass ResourceClass, SourceRange Range = {});
+
+  // Constructors
+  HLSLResourceClassAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+              , llvm::hlsl::ResourceClass ResourceClass
+             );
+
+  HLSLResourceClassAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+  llvm::hlsl::ResourceClass getResourceClass() const {
+    return resourceClass;
+  }
+
+  static bool ConvertStrToResourceClass(StringRef Val, llvm::hlsl::ResourceClass &Out);
+  static const char *ConvertResourceClassToStr(llvm::hlsl::ResourceClass Val);
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::HLSLResourceClass; }
+};
+
+class CLANG_ABI HLSLSV_DispatchThreadIDAttr : public HLSLAnnotationAttr {
 public:
   // Factory methods
   static HLSLSV_DispatchThreadIDAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
@@ -4834,7 +6044,28 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::HLSLSV_DispatchThreadID; }
 };
 
-class HLSLSV_GroupIndexAttr : public HLSLAnnotationAttr {
+class CLANG_ABI HLSLSV_GroupIDAttr : public HLSLAnnotationAttr {
+public:
+  // Factory methods
+  static HLSLSV_GroupIDAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static HLSLSV_GroupIDAttr *Create(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static HLSLSV_GroupIDAttr *CreateImplicit(ASTContext &Ctx, SourceRange Range = {});
+  static HLSLSV_GroupIDAttr *Create(ASTContext &Ctx, SourceRange Range = {});
+
+  // Constructors
+  HLSLSV_GroupIDAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             );
+
+  HLSLSV_GroupIDAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::HLSLSV_GroupID; }
+};
+
+class CLANG_ABI HLSLSV_GroupIndexAttr : public HLSLAnnotationAttr {
 public:
   // Factory methods
   static HLSLSV_GroupIndexAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
@@ -4855,61 +6086,124 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::HLSLSV_GroupIndex; }
 };
 
-class HLSLShaderAttr : public InheritableAttr {
+class CLANG_ABI HLSLSV_GroupThreadIDAttr : public HLSLAnnotationAttr {
 public:
-  enum ShaderType {
-    Pixel,
-    Vertex,
-    Geometry,
-    Hull,
-    Domain,
-    Compute,
-    Library,
-    RayGeneration,
-    Intersection,
-    AnyHit,
-    ClosestHit,
-    Miss,
-    Callable,
-    Mesh,
-    Amplification
-  };
+  // Factory methods
+  static HLSLSV_GroupThreadIDAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static HLSLSV_GroupThreadIDAttr *Create(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static HLSLSV_GroupThreadIDAttr *CreateImplicit(ASTContext &Ctx, SourceRange Range = {});
+  static HLSLSV_GroupThreadIDAttr *Create(ASTContext &Ctx, SourceRange Range = {});
+
+  // Constructors
+  HLSLSV_GroupThreadIDAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             );
+
+  HLSLSV_GroupThreadIDAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::HLSLSV_GroupThreadID; }
+};
+
+class CLANG_ABI HLSLShaderAttr : public InheritableAttr {
 private:
-  ShaderType type;
+  llvm::Triple::EnvironmentType type;
 
 public:
   // Factory methods
-  static HLSLShaderAttr *CreateImplicit(ASTContext &Ctx, ShaderType Type, const AttributeCommonInfo &CommonInfo);
-  static HLSLShaderAttr *Create(ASTContext &Ctx, ShaderType Type, const AttributeCommonInfo &CommonInfo);
-  static HLSLShaderAttr *CreateImplicit(ASTContext &Ctx, ShaderType Type, SourceRange Range = {});
-  static HLSLShaderAttr *Create(ASTContext &Ctx, ShaderType Type, SourceRange Range = {});
+  static HLSLShaderAttr *CreateImplicit(ASTContext &Ctx, llvm::Triple::EnvironmentType Type, const AttributeCommonInfo &CommonInfo);
+  static HLSLShaderAttr *Create(ASTContext &Ctx, llvm::Triple::EnvironmentType Type, const AttributeCommonInfo &CommonInfo);
+  static HLSLShaderAttr *CreateImplicit(ASTContext &Ctx, llvm::Triple::EnvironmentType Type, SourceRange Range = {});
+  static HLSLShaderAttr *Create(ASTContext &Ctx, llvm::Triple::EnvironmentType Type, SourceRange Range = {});
 
   // Constructors
   HLSLShaderAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
-              , ShaderType Type
+              , llvm::Triple::EnvironmentType Type
              );
 
   HLSLShaderAttr *clone(ASTContext &C) const;
   void printPretty(raw_ostream &OS,
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
-  ShaderType getType() const {
+  llvm::Triple::EnvironmentType getType() const {
     return type;
   }
 
-  static bool ConvertStrToShaderType(StringRef Val, ShaderType &Out);
-  static const char *ConvertShaderTypeToStr(ShaderType Val);
+  static bool ConvertStrToEnvironmentType(StringRef Val, llvm::Triple::EnvironmentType &Out);
+  static const char *ConvertEnvironmentTypeToStr(llvm::Triple::EnvironmentType Val);
+
+  static bool isValidShaderType(llvm::Triple::EnvironmentType ShaderType) {
+    return ShaderType >= llvm::Triple::Pixel && ShaderType <= llvm::Triple::Amplification;
+  }
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::HLSLShader; }
 };
 
-class HotAttr : public InheritableAttr {
+class CLANG_ABI HLSLWaveSizeAttr : public InheritableAttr {
+int min;
+
+int max;
+
+int preferred;
+
+public:
+  // Factory methods
+  static HLSLWaveSizeAttr *CreateImplicit(ASTContext &Ctx, int Min, int Max, int Preferred, const AttributeCommonInfo &CommonInfo);
+  static HLSLWaveSizeAttr *Create(ASTContext &Ctx, int Min, int Max, int Preferred, const AttributeCommonInfo &CommonInfo);
+  static HLSLWaveSizeAttr *CreateImplicit(ASTContext &Ctx, int Min, int Max, int Preferred, SourceRange Range = {});
+  static HLSLWaveSizeAttr *Create(ASTContext &Ctx, int Min, int Max, int Preferred, SourceRange Range = {});
+
+  // Constructors
+  HLSLWaveSizeAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+              , int Min
+              , int Max
+              , int Preferred
+             );
+  HLSLWaveSizeAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+              , int Min
+             );
+
+  HLSLWaveSizeAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+  int getMin() const {
+    return min;
+  }
+
+  int getMax() const {
+    return max;
+  }
+
+  static const int DefaultMax = 0;
+
+  int getPreferred() const {
+    return preferred;
+  }
+
+  static const int DefaultPreferred = 0;
+
+
+    private:
+      int SpelledArgsCount = 0;
+
+    public:
+      void setSpelledArgsCount(int C) { SpelledArgsCount = C; }
+      int getSpelledArgsCount() const { return SpelledArgsCount; }
+  
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::HLSLWaveSize; }
+};
+
+class CLANG_ABI HotAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_hot = 0,
     CXX11_gnu_hot = 1,
-    C2x_gnu_hot = 2,
+    C23_gnu_hot = 2,
   SpellingNotCalculated = 15
 
   };
@@ -4933,12 +6227,42 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Hot; }
 };
 
-class IBActionAttr : public InheritableAttr {
+class CLANG_ABI HybridPatchableAttr : public InheritableAttr {
+public:
+  enum Spelling {
+    Declspec_hybrid_patchable = 0,
+    GNU_hybrid_patchable = 1,
+    CXX11_clang_hybrid_patchable = 2,
+    C23_clang_hybrid_patchable = 3,
+  SpellingNotCalculated = 15
+
+  };
+
+  // Factory methods
+  static HybridPatchableAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static HybridPatchableAttr *Create(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static HybridPatchableAttr *CreateImplicit(ASTContext &Ctx, SourceRange Range = {}, Spelling S = Declspec_hybrid_patchable);
+  static HybridPatchableAttr *Create(ASTContext &Ctx, SourceRange Range = {}, Spelling S = Declspec_hybrid_patchable);
+
+  // Constructors
+  HybridPatchableAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             );
+
+  HybridPatchableAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::HybridPatchable; }
+};
+
+class CLANG_ABI IBActionAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_ibaction = 0,
     CXX11_clang_ibaction = 1,
-    C2x_clang_ibaction = 2,
+    C23_clang_ibaction = 2,
   SpellingNotCalculated = 15
 
   };
@@ -4962,12 +6286,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::IBAction; }
 };
 
-class IBOutletAttr : public InheritableAttr {
+class CLANG_ABI IBOutletAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_iboutlet = 0,
     CXX11_clang_iboutlet = 1,
-    C2x_clang_iboutlet = 2,
+    C23_clang_iboutlet = 2,
   SpellingNotCalculated = 15
 
   };
@@ -4991,14 +6315,14 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::IBOutlet; }
 };
 
-class IBOutletCollectionAttr : public InheritableAttr {
+class CLANG_ABI IBOutletCollectionAttr : public InheritableAttr {
 TypeSourceInfo * interface_;
 
 public:
   enum Spelling {
     GNU_iboutletcollection = 0,
     CXX11_clang_iboutletcollection = 1,
-    C2x_clang_iboutletcollection = 2,
+    C23_clang_iboutletcollection = 2,
   SpellingNotCalculated = 15
 
   };
@@ -5031,7 +6355,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::IBOutletCollection; }
 };
 
-class IFuncAttr : public Attr {
+class CLANG_ABI IFuncAttr : public Attr {
 unsigned resolverLength;
 char *resolver;
 
@@ -5039,7 +6363,7 @@ public:
   enum Spelling {
     GNU_ifunc = 0,
     CXX11_gnu_ifunc = 1,
-    C2x_gnu_ifunc = 2,
+    C23_gnu_ifunc = 2,
   SpellingNotCalculated = 15
 
   };
@@ -5077,7 +6401,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::IFunc; }
 };
 
-class InitPriorityAttr : public InheritableAttr {
+class CLANG_ABI InitPriorityAttr : public InheritableAttr {
 unsigned priority;
 
 public:
@@ -5112,7 +6436,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::InitPriority; }
 };
 
-class InitSegAttr : public Attr {
+class CLANG_ABI InitSegAttr : public Attr {
 unsigned sectionLength;
 char *section;
 
@@ -5154,7 +6478,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::InitSeg; }
 };
 
-class IntelOclBiccAttr : public InheritableAttr {
+class CLANG_ABI IntelOclBiccAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_intel_ocl_bicc = 0,
@@ -5182,12 +6506,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::IntelOclBicc; }
 };
 
-class InternalLinkageAttr : public InheritableAttr {
+class CLANG_ABI InternalLinkageAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_internal_linkage = 0,
     CXX11_clang_internal_linkage = 1,
-    C2x_clang_internal_linkage = 2,
+    C23_clang_internal_linkage = 2,
   SpellingNotCalculated = 15
 
   };
@@ -5211,12 +6535,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::InternalLinkage; }
 };
 
-class LTOVisibilityPublicAttr : public InheritableAttr {
+class CLANG_ABI LTOVisibilityPublicAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_lto_visibility_public = 0,
     CXX11_clang_lto_visibility_public = 1,
-    C2x_clang_lto_visibility_public = 2,
+    C23_clang_lto_visibility_public = 2,
   SpellingNotCalculated = 15
 
   };
@@ -5240,7 +6564,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::LTOVisibilityPublic; }
 };
 
-class LayoutVersionAttr : public InheritableAttr {
+class CLANG_ABI LayoutVersionAttr : public InheritableAttr {
 unsigned version;
 
 public:
@@ -5268,12 +6592,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::LayoutVersion; }
 };
 
-class LeafAttr : public InheritableAttr {
+class CLANG_ABI LeafAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_leaf = 0,
     CXX11_gnu_leaf = 1,
-    C2x_gnu_leaf = 2,
+    C23_gnu_leaf = 2,
   SpellingNotCalculated = 15
 
   };
@@ -5297,7 +6621,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Leaf; }
 };
 
-class LifetimeBoundAttr : public InheritableAttr {
+class CLANG_ABI LifetimeBoundAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_lifetimebound = 0,
@@ -5325,11 +6649,75 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::LifetimeBound; }
 };
 
-class LikelyAttr : public StmtAttr {
+class CLANG_ABI LifetimeCaptureByAttr : public InheritableAttr {
+  unsigned params_Size;
+  int *params_;
+
+public:
+  enum Spelling {
+    GNU_lifetime_capture_by = 0,
+    CXX11_clang_lifetime_capture_by = 1,
+  SpellingNotCalculated = 15
+
+  };
+
+  // Factory methods
+  static LifetimeCaptureByAttr *CreateImplicit(ASTContext &Ctx, int *Params, unsigned ParamsSize, const AttributeCommonInfo &CommonInfo);
+  static LifetimeCaptureByAttr *Create(ASTContext &Ctx, int *Params, unsigned ParamsSize, const AttributeCommonInfo &CommonInfo);
+  static LifetimeCaptureByAttr *CreateImplicit(ASTContext &Ctx, int *Params, unsigned ParamsSize, SourceRange Range = {}, Spelling S = GNU_lifetime_capture_by);
+  static LifetimeCaptureByAttr *Create(ASTContext &Ctx, int *Params, unsigned ParamsSize, SourceRange Range = {}, Spelling S = GNU_lifetime_capture_by);
+
+  // Constructors
+  LifetimeCaptureByAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+              , int *Params, unsigned ParamsSize
+             );
+  LifetimeCaptureByAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             );
+
+  LifetimeCaptureByAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+  typedef int* params_iterator;
+  params_iterator params_begin() const { return params_; }
+  params_iterator params_end() const { return params_ + params_Size; }
+  unsigned params_size() const { return params_Size; }
+  llvm::iterator_range<params_iterator> params() const { return llvm::make_range(params_begin(), params_end()); }
+
+
+
+private:
+  ArrayRef<IdentifierInfo*> ArgIdents;
+  ArrayRef<SourceLocation> ArgLocs;
+
+public:
+  static constexpr int THIS = 0;
+  static constexpr int INVALID = -1;
+  static constexpr int UNKNOWN = -2;
+  static constexpr int GLOBAL = -3;
+
+  void setArgs(ArrayRef<IdentifierInfo*> Idents, ArrayRef<SourceLocation> Locs) {
+    assert(Idents.size() == params_Size);
+    assert(Locs.size() == params_Size);
+    ArgIdents = Idents;
+    ArgLocs = Locs;
+  }
+  auto getArgIdents() const { return ArgIdents; }
+  auto getArgLocs() const { return ArgLocs; }
+  void setParamIdx(size_t Idx, int Val) {
+    assert(Idx < params_Size);
+    params_[Idx] = Val;
+  }
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::LifetimeCaptureBy; }
+};
+
+class CLANG_ABI LikelyAttr : public StmtAttr {
 public:
   enum Spelling {
     CXX11_likely = 0,
-    C2x_clang_likely = 1,
+    C23_clang_likely = 1,
   SpellingNotCalculated = 15
 
   };
@@ -5353,12 +6741,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Likely; }
 };
 
-class LoaderUninitializedAttr : public Attr {
+class CLANG_ABI LoaderUninitializedAttr : public Attr {
 public:
   enum Spelling {
     GNU_loader_uninitialized = 0,
     CXX11_clang_loader_uninitialized = 1,
-    C2x_clang_loader_uninitialized = 2,
+    C23_clang_loader_uninitialized = 2,
   SpellingNotCalculated = 15
 
   };
@@ -5382,7 +6770,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::LoaderUninitialized; }
 };
 
-class LockReturnedAttr : public InheritableAttr {
+class CLANG_ABI LockReturnedAttr : public InheritableAttr {
 Expr * arg;
 
 public:
@@ -5410,7 +6798,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::LockReturned; }
 };
 
-class LocksExcludedAttr : public InheritableAttr {
+class CLANG_ABI LocksExcludedAttr : public InheritableAttr {
   unsigned args_Size;
   Expr * *args_;
 
@@ -5444,7 +6832,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::LocksExcluded; }
 };
 
-class LoopHintAttr : public Attr {
+class CLANG_ABI LoopHintAttr : public Attr {
 public:
   enum OptionType {
     Vectorize,
@@ -5461,7 +6849,7 @@ public:
     VectorizePredicate
   };
 private:
-  OptionType option;
+  LoopHintAttr::OptionType option;
 
 public:
   enum LoopHintState {
@@ -5474,7 +6862,7 @@ public:
     Full
   };
 private:
-  LoopHintState state;
+  LoopHintAttr::LoopHintState state;
 
 Expr * value;
 
@@ -5490,15 +6878,15 @@ public:
   };
 
   // Factory methods
-  static LoopHintAttr *CreateImplicit(ASTContext &Ctx, OptionType Option, LoopHintState State, Expr * Value, const AttributeCommonInfo &CommonInfo);
-  static LoopHintAttr *Create(ASTContext &Ctx, OptionType Option, LoopHintState State, Expr * Value, const AttributeCommonInfo &CommonInfo);
-  static LoopHintAttr *CreateImplicit(ASTContext &Ctx, OptionType Option, LoopHintState State, Expr * Value, SourceRange Range = {}, Spelling S = Pragma_clang_loop);
-  static LoopHintAttr *Create(ASTContext &Ctx, OptionType Option, LoopHintState State, Expr * Value, SourceRange Range = {}, Spelling S = Pragma_clang_loop);
+  static LoopHintAttr *CreateImplicit(ASTContext &Ctx, LoopHintAttr::OptionType Option, LoopHintAttr::LoopHintState State, Expr * Value, const AttributeCommonInfo &CommonInfo);
+  static LoopHintAttr *Create(ASTContext &Ctx, LoopHintAttr::OptionType Option, LoopHintAttr::LoopHintState State, Expr * Value, const AttributeCommonInfo &CommonInfo);
+  static LoopHintAttr *CreateImplicit(ASTContext &Ctx, LoopHintAttr::OptionType Option, LoopHintAttr::LoopHintState State, Expr * Value, SourceRange Range = {}, Spelling S = Pragma_clang_loop);
+  static LoopHintAttr *Create(ASTContext &Ctx, LoopHintAttr::OptionType Option, LoopHintAttr::LoopHintState State, Expr * Value, SourceRange Range = {}, Spelling S = Pragma_clang_loop);
 
   // Constructors
   LoopHintAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
-              , OptionType Option
-              , LoopHintState State
+              , LoopHintAttr::OptionType Option
+              , LoopHintAttr::LoopHintState State
               , Expr * Value
              );
 
@@ -5507,18 +6895,18 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   Spelling getSemanticSpelling() const;
-  OptionType getOption() const {
+  LoopHintAttr::OptionType getOption() const {
     return option;
   }
 
-  static bool ConvertStrToOptionType(StringRef Val, OptionType &Out);
-  static const char *ConvertOptionTypeToStr(OptionType Val);
-  LoopHintState getState() const {
+  static bool ConvertStrToOptionType(StringRef Val, LoopHintAttr::OptionType &Out);
+  static const char *ConvertOptionTypeToStr(LoopHintAttr::OptionType Val);
+  LoopHintAttr::LoopHintState getState() const {
     return state;
   }
 
-  static bool ConvertStrToLoopHintState(StringRef Val, LoopHintState &Out);
-  static const char *ConvertLoopHintStateToStr(LoopHintState Val);
+  static bool ConvertStrToLoopHintState(StringRef Val, LoopHintAttr::LoopHintState &Out);
+  static const char *ConvertLoopHintStateToStr(LoopHintAttr::LoopHintState Val);
   Expr * getValue() const {
     return value;
   }
@@ -5555,7 +6943,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::LoopHint; }
 };
 
-class M68kInterruptAttr : public InheritableAttr {
+class CLANG_ABI M68kInterruptAttr : public InheritableAttr {
 unsigned number;
 
 public:
@@ -5583,12 +6971,41 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::M68kInterrupt; }
 };
 
-class MIGServerRoutineAttr : public InheritableAttr {
+class CLANG_ABI M68kRTDAttr : public InheritableAttr {
+public:
+  enum Spelling {
+    GNU_m68k_rtd = 0,
+    CXX11_clang_m68k_rtd = 1,
+    C23_clang_m68k_rtd = 2,
+  SpellingNotCalculated = 15
+
+  };
+
+  // Factory methods
+  static M68kRTDAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static M68kRTDAttr *Create(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static M68kRTDAttr *CreateImplicit(ASTContext &Ctx, SourceRange Range = {}, Spelling S = GNU_m68k_rtd);
+  static M68kRTDAttr *Create(ASTContext &Ctx, SourceRange Range = {}, Spelling S = GNU_m68k_rtd);
+
+  // Constructors
+  M68kRTDAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             );
+
+  M68kRTDAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::M68kRTD; }
+};
+
+class CLANG_ABI MIGServerRoutineAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_mig_server_routine = 0,
     CXX11_clang_mig_server_routine = 1,
-    C2x_clang_mig_server_routine = 2,
+    C23_clang_mig_server_routine = 2,
   SpellingNotCalculated = 15
 
   };
@@ -5612,12 +7029,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::MIGServerRoutine; }
 };
 
-class MSABIAttr : public InheritableAttr {
+class CLANG_ABI MSABIAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_ms_abi = 0,
     CXX11_gnu_ms_abi = 1,
-    C2x_gnu_ms_abi = 2,
+    C23_gnu_ms_abi = 2,
   SpellingNotCalculated = 15
 
   };
@@ -5641,7 +7058,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::MSABI; }
 };
 
-class MSAllocatorAttr : public InheritableAttr {
+class CLANG_ABI MSAllocatorAttr : public InheritableAttr {
 public:
   // Factory methods
   static MSAllocatorAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
@@ -5662,7 +7079,28 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::MSAllocator; }
 };
 
-class MSInheritanceAttr : public InheritableAttr {
+class CLANG_ABI MSConstexprAttr : public InheritableAttr {
+public:
+  // Factory methods
+  static MSConstexprAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static MSConstexprAttr *Create(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static MSConstexprAttr *CreateImplicit(ASTContext &Ctx, SourceRange Range = {});
+  static MSConstexprAttr *Create(ASTContext &Ctx, SourceRange Range = {});
+
+  // Constructors
+  MSConstexprAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             );
+
+  MSConstexprAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::MSConstexpr; }
+};
+
+class CLANG_ABI MSInheritanceAttr : public InheritableAttr {
 bool bestCase;
 
 public:
@@ -5713,7 +7151,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::MSInheritance; }
 };
 
-class MSNoVTableAttr : public InheritableAttr {
+class CLANG_ABI MSNoVTableAttr : public InheritableAttr {
 public:
   // Factory methods
   static MSNoVTableAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
@@ -5734,14 +7172,14 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::MSNoVTable; }
 };
 
-class MSP430InterruptAttr : public InheritableAttr {
+class CLANG_ABI MSP430InterruptAttr : public InheritableAttr {
 unsigned number;
 
 public:
   enum Spelling {
     GNU_interrupt = 0,
     CXX11_gnu_interrupt = 1,
-    C2x_gnu_interrupt = 2,
+    C23_gnu_interrupt = 2,
   SpellingNotCalculated = 15
 
   };
@@ -5770,12 +7208,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::MSP430Interrupt; }
 };
 
-class MSStructAttr : public InheritableAttr {
+class CLANG_ABI MSStructAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_ms_struct = 0,
     CXX11_gnu_ms_struct = 1,
-    C2x_gnu_ms_struct = 2,
+    C23_gnu_ms_struct = 2,
   SpellingNotCalculated = 15
 
   };
@@ -5799,7 +7237,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::MSStruct; }
 };
 
-class MSVtorDispAttr : public InheritableAttr {
+class CLANG_ABI MSVtorDispAttr : public InheritableAttr {
 unsigned vdm;
 
 public:
@@ -5829,7 +7267,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::MSVtorDisp; }
 };
 
-class MaxFieldAlignmentAttr : public InheritableAttr {
+class CLANG_ABI MaxFieldAlignmentAttr : public InheritableAttr {
 unsigned alignment;
 
 public:
@@ -5857,12 +7295,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::MaxFieldAlignment; }
 };
 
-class MayAliasAttr : public InheritableAttr {
+class CLANG_ABI MayAliasAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_may_alias = 0,
     CXX11_gnu_may_alias = 1,
-    C2x_gnu_may_alias = 2,
+    C23_gnu_may_alias = 2,
   SpellingNotCalculated = 15
 
   };
@@ -5886,12 +7324,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::MayAlias; }
 };
 
-class MaybeUndefAttr : public InheritableAttr {
+class CLANG_ABI MaybeUndefAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_maybe_undef = 0,
     CXX11_clang_maybe_undef = 1,
-    C2x_clang_maybe_undef = 2,
+    C23_clang_maybe_undef = 2,
   SpellingNotCalculated = 15
 
   };
@@ -5915,12 +7353,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::MaybeUndef; }
 };
 
-class MicroMipsAttr : public InheritableAttr {
+class CLANG_ABI MicroMipsAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_micromips = 0,
     CXX11_gnu_micromips = 1,
-    C2x_gnu_micromips = 2,
+    C23_gnu_micromips = 2,
   SpellingNotCalculated = 15
 
   };
@@ -5944,12 +7382,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::MicroMips; }
 };
 
-class MinSizeAttr : public InheritableAttr {
+class CLANG_ABI MinSizeAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_minsize = 0,
     CXX11_clang_minsize = 1,
-    C2x_clang_minsize = 2,
+    C23_clang_minsize = 2,
   SpellingNotCalculated = 15
 
   };
@@ -5973,14 +7411,14 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::MinSize; }
 };
 
-class MinVectorWidthAttr : public InheritableAttr {
+class CLANG_ABI MinVectorWidthAttr : public InheritableAttr {
 unsigned vectorWidth;
 
 public:
   enum Spelling {
     GNU_min_vector_width = 0,
     CXX11_clang_min_vector_width = 1,
-    C2x_clang_min_vector_width = 2,
+    C23_clang_min_vector_width = 2,
   SpellingNotCalculated = 15
 
   };
@@ -6009,12 +7447,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::MinVectorWidth; }
 };
 
-class Mips16Attr : public InheritableAttr {
+class CLANG_ABI Mips16Attr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_mips16 = 0,
     CXX11_gnu_mips16 = 1,
-    C2x_gnu_mips16 = 2,
+    C23_gnu_mips16 = 2,
   SpellingNotCalculated = 15
 
   };
@@ -6038,7 +7476,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Mips16; }
 };
 
-class MipsInterruptAttr : public InheritableAttr {
+class CLANG_ABI MipsInterruptAttr : public InheritableAttr {
 public:
   enum InterruptType {
     sw0,
@@ -6052,52 +7490,52 @@ public:
     eic
   };
 private:
-  InterruptType interrupt;
+  MipsInterruptAttr::InterruptType interrupt;
 
 public:
   enum Spelling {
     GNU_interrupt = 0,
     CXX11_gnu_interrupt = 1,
-    C2x_gnu_interrupt = 2,
+    C23_gnu_interrupt = 2,
   SpellingNotCalculated = 15
 
   };
 
   // Factory methods
-  static MipsInterruptAttr *CreateImplicit(ASTContext &Ctx, InterruptType Interrupt, const AttributeCommonInfo &CommonInfo);
-  static MipsInterruptAttr *Create(ASTContext &Ctx, InterruptType Interrupt, const AttributeCommonInfo &CommonInfo);
-  static MipsInterruptAttr *CreateImplicit(ASTContext &Ctx, InterruptType Interrupt, SourceRange Range = {}, Spelling S = GNU_interrupt);
-  static MipsInterruptAttr *Create(ASTContext &Ctx, InterruptType Interrupt, SourceRange Range = {}, Spelling S = GNU_interrupt);
+  static MipsInterruptAttr *CreateImplicit(ASTContext &Ctx, MipsInterruptAttr::InterruptType Interrupt, const AttributeCommonInfo &CommonInfo);
+  static MipsInterruptAttr *Create(ASTContext &Ctx, MipsInterruptAttr::InterruptType Interrupt, const AttributeCommonInfo &CommonInfo);
+  static MipsInterruptAttr *CreateImplicit(ASTContext &Ctx, MipsInterruptAttr::InterruptType Interrupt, SourceRange Range = {}, Spelling S = GNU_interrupt);
+  static MipsInterruptAttr *Create(ASTContext &Ctx, MipsInterruptAttr::InterruptType Interrupt, SourceRange Range = {}, Spelling S = GNU_interrupt);
 
   // Constructors
   MipsInterruptAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
-              , InterruptType Interrupt
+              , MipsInterruptAttr::InterruptType Interrupt
              );
 
   MipsInterruptAttr *clone(ASTContext &C) const;
   void printPretty(raw_ostream &OS,
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
-  InterruptType getInterrupt() const {
+  MipsInterruptAttr::InterruptType getInterrupt() const {
     return interrupt;
   }
 
-  static bool ConvertStrToInterruptType(StringRef Val, InterruptType &Out);
-  static const char *ConvertInterruptTypeToStr(InterruptType Val);
+  static bool ConvertStrToInterruptType(StringRef Val, MipsInterruptAttr::InterruptType &Out);
+  static const char *ConvertInterruptTypeToStr(MipsInterruptAttr::InterruptType Val);
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::MipsInterrupt; }
 };
 
-class MipsLongCallAttr : public InheritableAttr {
+class CLANG_ABI MipsLongCallAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_long_call = 0,
     CXX11_gnu_long_call = 1,
-    C2x_gnu_long_call = 2,
+    C23_gnu_long_call = 2,
     GNU_far = 3,
     CXX11_gnu_far = 4,
-    C2x_gnu_far = 5,
+    C23_gnu_far = 5,
   SpellingNotCalculated = 15
 
   };
@@ -6122,15 +7560,15 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::MipsLongCall; }
 };
 
-class MipsShortCallAttr : public InheritableAttr {
+class CLANG_ABI MipsShortCallAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_short_call = 0,
     CXX11_gnu_short_call = 1,
-    C2x_gnu_short_call = 2,
+    C23_gnu_short_call = 2,
     GNU_near = 3,
     CXX11_gnu_near = 4,
-    C2x_gnu_near = 5,
+    C23_gnu_near = 5,
   SpellingNotCalculated = 15
 
   };
@@ -6155,14 +7593,14 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::MipsShortCall; }
 };
 
-class ModeAttr : public Attr {
+class CLANG_ABI ModeAttr : public Attr {
 IdentifierInfo * mode;
 
 public:
   enum Spelling {
     GNU_mode = 0,
     CXX11_gnu_mode = 1,
-    C2x_gnu_mode = 2,
+    C23_gnu_mode = 2,
   SpellingNotCalculated = 15
 
   };
@@ -6191,12 +7629,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Mode; }
 };
 
-class MustTailAttr : public StmtAttr {
+class CLANG_ABI MustTailAttr : public StmtAttr {
 public:
   enum Spelling {
     GNU_musttail = 0,
     CXX11_clang_musttail = 1,
-    C2x_clang_musttail = 2,
+    C23_clang_musttail = 2,
   SpellingNotCalculated = 15
 
   };
@@ -6220,12 +7658,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::MustTail; }
 };
 
-class NSConsumedAttr : public InheritableParamAttr {
+class CLANG_ABI NSConsumedAttr : public InheritableParamAttr {
 public:
   enum Spelling {
     GNU_ns_consumed = 0,
     CXX11_clang_ns_consumed = 1,
-    C2x_clang_ns_consumed = 2,
+    C23_clang_ns_consumed = 2,
   SpellingNotCalculated = 15
 
   };
@@ -6249,12 +7687,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::NSConsumed; }
 };
 
-class NSConsumesSelfAttr : public InheritableAttr {
+class CLANG_ABI NSConsumesSelfAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_ns_consumes_self = 0,
     CXX11_clang_ns_consumes_self = 1,
-    C2x_clang_ns_consumes_self = 2,
+    C23_clang_ns_consumes_self = 2,
   SpellingNotCalculated = 15
 
   };
@@ -6278,26 +7716,26 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::NSConsumesSelf; }
 };
 
-class NSErrorDomainAttr : public InheritableAttr {
-VarDecl * errorDomain;
+class CLANG_ABI NSErrorDomainAttr : public InheritableAttr {
+IdentifierInfo * errorDomain;
 
 public:
   // Factory methods
-  static NSErrorDomainAttr *CreateImplicit(ASTContext &Ctx, VarDecl * ErrorDomain, const AttributeCommonInfo &CommonInfo);
-  static NSErrorDomainAttr *Create(ASTContext &Ctx, VarDecl * ErrorDomain, const AttributeCommonInfo &CommonInfo);
-  static NSErrorDomainAttr *CreateImplicit(ASTContext &Ctx, VarDecl * ErrorDomain, SourceRange Range = {});
-  static NSErrorDomainAttr *Create(ASTContext &Ctx, VarDecl * ErrorDomain, SourceRange Range = {});
+  static NSErrorDomainAttr *CreateImplicit(ASTContext &Ctx, IdentifierInfo * ErrorDomain, const AttributeCommonInfo &CommonInfo);
+  static NSErrorDomainAttr *Create(ASTContext &Ctx, IdentifierInfo * ErrorDomain, const AttributeCommonInfo &CommonInfo);
+  static NSErrorDomainAttr *CreateImplicit(ASTContext &Ctx, IdentifierInfo * ErrorDomain, SourceRange Range = {});
+  static NSErrorDomainAttr *Create(ASTContext &Ctx, IdentifierInfo * ErrorDomain, SourceRange Range = {});
 
   // Constructors
   NSErrorDomainAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
-              , VarDecl * ErrorDomain
+              , IdentifierInfo * ErrorDomain
              );
 
   NSErrorDomainAttr *clone(ASTContext &C) const;
   void printPretty(raw_ostream &OS,
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
-  VarDecl * getErrorDomain() const {
+  IdentifierInfo * getErrorDomain() const {
     return errorDomain;
   }
 
@@ -6306,12 +7744,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::NSErrorDomain; }
 };
 
-class NSReturnsAutoreleasedAttr : public InheritableAttr {
+class CLANG_ABI NSReturnsAutoreleasedAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_ns_returns_autoreleased = 0,
     CXX11_clang_ns_returns_autoreleased = 1,
-    C2x_clang_ns_returns_autoreleased = 2,
+    C23_clang_ns_returns_autoreleased = 2,
   SpellingNotCalculated = 15
 
   };
@@ -6335,12 +7773,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::NSReturnsAutoreleased; }
 };
 
-class NSReturnsNotRetainedAttr : public InheritableAttr {
+class CLANG_ABI NSReturnsNotRetainedAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_ns_returns_not_retained = 0,
     CXX11_clang_ns_returns_not_retained = 1,
-    C2x_clang_ns_returns_not_retained = 2,
+    C23_clang_ns_returns_not_retained = 2,
   SpellingNotCalculated = 15
 
   };
@@ -6364,12 +7802,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::NSReturnsNotRetained; }
 };
 
-class NSReturnsRetainedAttr : public InheritableAttr {
+class CLANG_ABI NSReturnsRetainedAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_ns_returns_retained = 0,
     CXX11_clang_ns_returns_retained = 1,
-    C2x_clang_ns_returns_retained = 2,
+    C23_clang_ns_returns_retained = 2,
   SpellingNotCalculated = 15
 
   };
@@ -6393,12 +7831,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::NSReturnsRetained; }
 };
 
-class NVPTXKernelAttr : public InheritableAttr {
+class CLANG_ABI NVPTXKernelAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_nvptx_kernel = 0,
     CXX11_clang_nvptx_kernel = 1,
-    C2x_clang_nvptx_kernel = 2,
+    C23_clang_nvptx_kernel = 2,
   SpellingNotCalculated = 15
 
   };
@@ -6422,12 +7860,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::NVPTXKernel; }
 };
 
-class NakedAttr : public InheritableAttr {
+class CLANG_ABI NakedAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_naked = 0,
     CXX11_gnu_naked = 1,
-    C2x_gnu_naked = 2,
+    C23_gnu_naked = 2,
     Declspec_naked = 3,
   SpellingNotCalculated = 15
 
@@ -6452,7 +7890,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Naked; }
 };
 
-class NoAliasAttr : public InheritableAttr {
+class CLANG_ABI NoAliasAttr : public InheritableAttr {
 public:
   // Factory methods
   static NoAliasAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
@@ -6473,7 +7911,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::NoAlias; }
 };
 
-class NoBuiltinAttr : public Attr {
+class CLANG_ABI NoBuiltinAttr : public Attr {
   unsigned builtinNames_Size;
   StringRef *builtinNames_;
 
@@ -6481,7 +7919,7 @@ public:
   enum Spelling {
     GNU_no_builtin = 0,
     CXX11_clang_no_builtin = 1,
-    C2x_clang_no_builtin = 2,
+    C23_clang_no_builtin = 2,
   SpellingNotCalculated = 15
 
   };
@@ -6515,12 +7953,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::NoBuiltin; }
 };
 
-class NoCommonAttr : public InheritableAttr {
+class CLANG_ABI NoCommonAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_nocommon = 0,
     CXX11_gnu_nocommon = 1,
-    C2x_gnu_nocommon = 2,
+    C23_gnu_nocommon = 2,
   SpellingNotCalculated = 15
 
   };
@@ -6544,12 +7982,42 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::NoCommon; }
 };
 
-class NoDebugAttr : public InheritableAttr {
+class CLANG_ABI NoConvergentAttr : public InheritableAttr {
+public:
+  enum Spelling {
+    GNU_noconvergent = 0,
+    CXX11_clang_noconvergent = 1,
+    C23_clang_noconvergent = 2,
+    Declspec_noconvergent = 3,
+  SpellingNotCalculated = 15
+
+  };
+
+  // Factory methods
+  static NoConvergentAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static NoConvergentAttr *Create(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static NoConvergentAttr *CreateImplicit(ASTContext &Ctx, SourceRange Range = {}, Spelling S = GNU_noconvergent);
+  static NoConvergentAttr *Create(ASTContext &Ctx, SourceRange Range = {}, Spelling S = GNU_noconvergent);
+
+  // Constructors
+  NoConvergentAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             );
+
+  NoConvergentAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::NoConvergent; }
+};
+
+class CLANG_ABI NoDebugAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_nodebug = 0,
     CXX11_gnu_nodebug = 1,
-    C2x_gnu_nodebug = 2,
+    C23_gnu_nodebug = 2,
   SpellingNotCalculated = 15
 
   };
@@ -6573,12 +8041,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::NoDebug; }
 };
 
-class NoDerefAttr : public TypeAttr {
+class CLANG_ABI NoDerefAttr : public TypeAttr {
 public:
   enum Spelling {
     GNU_noderef = 0,
     CXX11_clang_noderef = 1,
-    C2x_clang_noderef = 2,
+    C23_clang_noderef = 2,
   SpellingNotCalculated = 15
 
   };
@@ -6602,7 +8070,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::NoDeref; }
 };
 
-class NoDestroyAttr : public InheritableAttr {
+class CLANG_ABI NoDestroyAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_no_destroy = 0,
@@ -6630,12 +8098,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::NoDestroy; }
 };
 
-class NoDuplicateAttr : public InheritableAttr {
+class CLANG_ABI NoDuplicateAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_noduplicate = 0,
     CXX11_clang_noduplicate = 1,
-    C2x_clang_noduplicate = 2,
+    C23_clang_noduplicate = 2,
   SpellingNotCalculated = 15
 
   };
@@ -6659,12 +8127,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::NoDuplicate; }
 };
 
-class NoEscapeAttr : public Attr {
+class CLANG_ABI NoEscapeAttr : public Attr {
 public:
   enum Spelling {
     GNU_noescape = 0,
     CXX11_clang_noescape = 1,
-    C2x_clang_noescape = 2,
+    C23_clang_noescape = 2,
   SpellingNotCalculated = 15
 
   };
@@ -6688,16 +8156,18 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::NoEscape; }
 };
 
-class NoInlineAttr : public DeclOrStmtAttr {
+class CLANG_ABI NoInlineAttr : public DeclOrStmtAttr {
 public:
   enum Spelling {
     Keyword_noinline = 0,
     GNU_noinline = 1,
     CXX11_gnu_noinline = 2,
-    C2x_gnu_noinline = 3,
+    C23_gnu_noinline = 3,
     CXX11_clang_noinline = 4,
-    C2x_clang_noinline = 5,
-    Declspec_noinline = 6,
+    C23_clang_noinline = 5,
+    CXX11_msvc_noinline = 6,
+    C23_msvc_noinline = 7,
+    Declspec_noinline = 8,
   SpellingNotCalculated = 15
 
   };
@@ -6716,19 +8186,21 @@ public:
   void printPretty(raw_ostream &OS,
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
-  bool isClangNoInline() const { return getAttributeSpellingListIndex() == 4 ||
-    getAttributeSpellingListIndex() == 5; }
+  bool isStmtNoInline() const { return getAttributeSpellingListIndex() == 4 ||
+    getAttributeSpellingListIndex() == 5 ||
+    getAttributeSpellingListIndex() == 6 ||
+    getAttributeSpellingListIndex() == 7; }
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::NoInline; }
 };
 
-class NoInstrumentFunctionAttr : public InheritableAttr {
+class CLANG_ABI NoInstrumentFunctionAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_no_instrument_function = 0,
     CXX11_gnu_no_instrument_function = 1,
-    C2x_gnu_no_instrument_function = 2,
+    C23_gnu_no_instrument_function = 2,
   SpellingNotCalculated = 15
 
   };
@@ -6752,12 +8224,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::NoInstrumentFunction; }
 };
 
-class NoMergeAttr : public DeclOrStmtAttr {
+class CLANG_ABI NoMergeAttr : public DeclOrStmtAttr {
 public:
   enum Spelling {
     GNU_nomerge = 0,
     CXX11_clang_nomerge = 1,
-    C2x_clang_nomerge = 2,
+    C23_clang_nomerge = 2,
   SpellingNotCalculated = 15
 
   };
@@ -6781,12 +8253,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::NoMerge; }
 };
 
-class NoMicroMipsAttr : public InheritableAttr {
+class CLANG_ABI NoMicroMipsAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_nomicromips = 0,
     CXX11_gnu_nomicromips = 1,
-    C2x_gnu_nomicromips = 2,
+    C23_gnu_nomicromips = 2,
   SpellingNotCalculated = 15
 
   };
@@ -6810,12 +8282,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::NoMicroMips; }
 };
 
-class NoMips16Attr : public InheritableAttr {
+class CLANG_ABI NoMips16Attr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_nomips16 = 0,
     CXX11_gnu_nomips16 = 1,
-    C2x_gnu_nomips16 = 2,
+    C23_gnu_nomips16 = 2,
   SpellingNotCalculated = 15
 
   };
@@ -6839,12 +8311,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::NoMips16; }
 };
 
-class NoProfileFunctionAttr : public InheritableAttr {
+class CLANG_ABI NoProfileFunctionAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_no_profile_instrument_function = 0,
     CXX11_gnu_no_profile_instrument_function = 1,
-    C2x_gnu_no_profile_instrument_function = 2,
+    C23_gnu_no_profile_instrument_function = 2,
   SpellingNotCalculated = 15
 
   };
@@ -6868,12 +8340,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::NoProfileFunction; }
 };
 
-class NoRandomizeLayoutAttr : public InheritableAttr {
+class CLANG_ABI NoRandomizeLayoutAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_no_randomize_layout = 0,
     CXX11_gnu_no_randomize_layout = 1,
-    C2x_gnu_no_randomize_layout = 2,
+    C23_gnu_no_randomize_layout = 2,
   SpellingNotCalculated = 15
 
   };
@@ -6897,12 +8369,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::NoRandomizeLayout; }
 };
 
-class NoReturnAttr : public InheritableAttr {
+class CLANG_ABI NoReturnAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_noreturn = 0,
     CXX11_gnu_noreturn = 1,
-    C2x_gnu_noreturn = 2,
+    C23_gnu_noreturn = 2,
     Declspec_noreturn = 3,
   SpellingNotCalculated = 15
 
@@ -6927,7 +8399,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::NoReturn; }
 };
 
-class NoSanitizeAttr : public InheritableAttr {
+class CLANG_ABI NoSanitizeAttr : public InheritableAttr {
   unsigned sanitizers_Size;
   StringRef *sanitizers_;
 
@@ -6935,7 +8407,7 @@ public:
   enum Spelling {
     GNU_no_sanitize = 0,
     CXX11_clang_no_sanitize = 1,
-    C2x_clang_no_sanitize = 2,
+    C23_clang_no_sanitize = 2,
   SpellingNotCalculated = 15
 
   };
@@ -6983,12 +8455,59 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::NoSanitize; }
 };
 
-class NoSpeculativeLoadHardeningAttr : public InheritableAttr {
+class CLANG_ABI NoSpecializationsAttr : public InheritableAttr {
+unsigned messageLength;
+char *message;
+
+public:
+  enum Spelling {
+    GNU_no_specializations = 0,
+    CXX11_clang_no_specializations = 1,
+  SpellingNotCalculated = 15
+
+  };
+
+  // Factory methods
+  static NoSpecializationsAttr *CreateImplicit(ASTContext &Ctx, llvm::StringRef Message, const AttributeCommonInfo &CommonInfo);
+  static NoSpecializationsAttr *Create(ASTContext &Ctx, llvm::StringRef Message, const AttributeCommonInfo &CommonInfo);
+  static NoSpecializationsAttr *CreateImplicit(ASTContext &Ctx, llvm::StringRef Message, SourceRange Range = {}, Spelling S = GNU_no_specializations);
+  static NoSpecializationsAttr *Create(ASTContext &Ctx, llvm::StringRef Message, SourceRange Range = {}, Spelling S = GNU_no_specializations);
+
+  // Constructors
+  NoSpecializationsAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+              , llvm::StringRef Message
+             );
+  NoSpecializationsAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             );
+
+  NoSpecializationsAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+  llvm::StringRef getMessage() const {
+    return llvm::StringRef(message, messageLength);
+  }
+  unsigned getMessageLength() const {
+    return messageLength;
+  }
+  void setMessage(ASTContext &C, llvm::StringRef S) {
+    messageLength = S.size();
+    this->message = new (C, 1) char [messageLength];
+    if (!S.empty())
+      std::memcpy(this->message, S.data(), messageLength);
+  }
+
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::NoSpecializations; }
+};
+
+class CLANG_ABI NoSpeculativeLoadHardeningAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_no_speculative_load_hardening = 0,
     CXX11_clang_no_speculative_load_hardening = 1,
-    C2x_clang_no_speculative_load_hardening = 2,
+    C23_clang_no_speculative_load_hardening = 2,
   SpellingNotCalculated = 15
 
   };
@@ -7012,12 +8531,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::NoSpeculativeLoadHardening; }
 };
 
-class NoSplitStackAttr : public InheritableAttr {
+class CLANG_ABI NoSplitStackAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_no_split_stack = 0,
     CXX11_gnu_no_split_stack = 1,
-    C2x_gnu_no_split_stack = 2,
+    C23_gnu_no_split_stack = 2,
   SpellingNotCalculated = 15
 
   };
@@ -7041,13 +8560,15 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::NoSplitStack; }
 };
 
-class NoStackProtectorAttr : public InheritableAttr {
+class CLANG_ABI NoStackProtectorAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_no_stack_protector = 0,
     CXX11_clang_no_stack_protector = 1,
-    C2x_clang_no_stack_protector = 2,
-    Declspec_safebuffers = 3,
+    C23_clang_no_stack_protector = 2,
+    CXX11_gnu_no_stack_protector = 3,
+    C23_gnu_no_stack_protector = 4,
+    Declspec_safebuffers = 5,
   SpellingNotCalculated = 15
 
   };
@@ -7072,12 +8593,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::NoStackProtector; }
 };
 
-class NoThreadSafetyAnalysisAttr : public InheritableAttr {
+class CLANG_ABI NoThreadSafetyAnalysisAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_no_thread_safety_analysis = 0,
     CXX11_clang_no_thread_safety_analysis = 1,
-    C2x_clang_no_thread_safety_analysis = 2,
+    C23_clang_no_thread_safety_analysis = 2,
   SpellingNotCalculated = 15
 
   };
@@ -7101,12 +8622,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::NoThreadSafetyAnalysis; }
 };
 
-class NoThrowAttr : public InheritableAttr {
+class CLANG_ABI NoThrowAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_nothrow = 0,
     CXX11_gnu_nothrow = 1,
-    C2x_gnu_nothrow = 2,
+    C23_gnu_nothrow = 2,
     Declspec_nothrow = 3,
   SpellingNotCalculated = 15
 
@@ -7131,13 +8652,41 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::NoThrow; }
 };
 
-class NoUniqueAddressAttr : public InheritableAttr {
+class CLANG_ABI NoTrivialAutoVarInitAttr : public InheritableAttr {
 public:
+  // Factory methods
+  static NoTrivialAutoVarInitAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static NoTrivialAutoVarInitAttr *Create(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static NoTrivialAutoVarInitAttr *CreateImplicit(ASTContext &Ctx, SourceRange Range = {});
+  static NoTrivialAutoVarInitAttr *Create(ASTContext &Ctx, SourceRange Range = {});
+
+  // Constructors
+  NoTrivialAutoVarInitAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             );
+
+  NoTrivialAutoVarInitAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::NoTrivialAutoVarInit; }
+};
+
+class CLANG_ABI NoUniqueAddressAttr : public InheritableAttr {
+public:
+  enum Spelling {
+    CXX11_no_unique_address = 0,
+    CXX11_msvc_no_unique_address = 1,
+  SpellingNotCalculated = 15
+
+  };
+
   // Factory methods
   static NoUniqueAddressAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
   static NoUniqueAddressAttr *Create(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
-  static NoUniqueAddressAttr *CreateImplicit(ASTContext &Ctx, SourceRange Range = {});
-  static NoUniqueAddressAttr *Create(ASTContext &Ctx, SourceRange Range = {});
+  static NoUniqueAddressAttr *CreateImplicit(ASTContext &Ctx, SourceRange Range = {}, Spelling S = CXX11_no_unique_address);
+  static NoUniqueAddressAttr *Create(ASTContext &Ctx, SourceRange Range = {}, Spelling S = CXX11_no_unique_address);
 
   // Constructors
   NoUniqueAddressAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
@@ -7152,12 +8701,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::NoUniqueAddress; }
 };
 
-class NoUwtableAttr : public InheritableAttr {
+class CLANG_ABI NoUwtableAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_nouwtable = 0,
     CXX11_clang_nouwtable = 1,
-    C2x_clang_nouwtable = 2,
+    C23_clang_nouwtable = 2,
   SpellingNotCalculated = 15
 
   };
@@ -7181,7 +8730,83 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::NoUwtable; }
 };
 
-class NonNullAttr : public InheritableParamAttr {
+class CLANG_ABI NonAllocatingAttr : public TypeAttr {
+Expr * cond;
+
+public:
+  enum Spelling {
+    GNU_nonallocating = 0,
+    CXX11_clang_nonallocating = 1,
+    C23_clang_nonallocating = 2,
+  SpellingNotCalculated = 15
+
+  };
+
+  // Factory methods
+  static NonAllocatingAttr *CreateImplicit(ASTContext &Ctx, Expr * Cond, const AttributeCommonInfo &CommonInfo);
+  static NonAllocatingAttr *Create(ASTContext &Ctx, Expr * Cond, const AttributeCommonInfo &CommonInfo);
+  static NonAllocatingAttr *CreateImplicit(ASTContext &Ctx, Expr * Cond, SourceRange Range = {}, Spelling S = GNU_nonallocating);
+  static NonAllocatingAttr *Create(ASTContext &Ctx, Expr * Cond, SourceRange Range = {}, Spelling S = GNU_nonallocating);
+
+  // Constructors
+  NonAllocatingAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+              , Expr * Cond
+             );
+  NonAllocatingAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             );
+
+  NonAllocatingAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+  Expr * getCond() const {
+    return cond;
+  }
+
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::NonAllocating; }
+};
+
+class CLANG_ABI NonBlockingAttr : public TypeAttr {
+Expr * cond;
+
+public:
+  enum Spelling {
+    GNU_nonblocking = 0,
+    CXX11_clang_nonblocking = 1,
+    C23_clang_nonblocking = 2,
+  SpellingNotCalculated = 15
+
+  };
+
+  // Factory methods
+  static NonBlockingAttr *CreateImplicit(ASTContext &Ctx, Expr * Cond, const AttributeCommonInfo &CommonInfo);
+  static NonBlockingAttr *Create(ASTContext &Ctx, Expr * Cond, const AttributeCommonInfo &CommonInfo);
+  static NonBlockingAttr *CreateImplicit(ASTContext &Ctx, Expr * Cond, SourceRange Range = {}, Spelling S = GNU_nonblocking);
+  static NonBlockingAttr *Create(ASTContext &Ctx, Expr * Cond, SourceRange Range = {}, Spelling S = GNU_nonblocking);
+
+  // Constructors
+  NonBlockingAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+              , Expr * Cond
+             );
+  NonBlockingAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             );
+
+  NonBlockingAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+  Expr * getCond() const {
+    return cond;
+  }
+
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::NonBlocking; }
+};
+
+class CLANG_ABI NonNullAttr : public InheritableParamAttr {
   unsigned args_Size;
   ParamIdx *args_;
 
@@ -7189,7 +8814,7 @@ public:
   enum Spelling {
     GNU_nonnull = 0,
     CXX11_gnu_nonnull = 1,
-    C2x_gnu_nonnull = 2,
+    C23_gnu_nonnull = 2,
   SpellingNotCalculated = 15
 
   };
@@ -7231,12 +8856,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::NonNull; }
 };
 
-class NotTailCalledAttr : public InheritableAttr {
+class CLANG_ABI NotTailCalledAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_not_tail_called = 0,
     CXX11_clang_not_tail_called = 1,
-    C2x_clang_not_tail_called = 2,
+    C23_clang_not_tail_called = 2,
   SpellingNotCalculated = 15
 
   };
@@ -7260,7 +8885,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::NotTailCalled; }
 };
 
-class OMPAllocateDeclAttr : public InheritableAttr {
+class CLANG_ABI OMPAllocateDeclAttr : public InheritableAttr {
 public:
   enum AllocatorTypeTy {
     OMPNullMemAlloc,
@@ -7275,7 +8900,7 @@ public:
     OMPUserDefinedMemAlloc
   };
 private:
-  AllocatorTypeTy allocatorType;
+  OMPAllocateDeclAttr::AllocatorTypeTy allocatorType;
 
 Expr * allocator;
 
@@ -7283,14 +8908,14 @@ Expr * alignment;
 
 public:
   // Factory methods
-  static OMPAllocateDeclAttr *CreateImplicit(ASTContext &Ctx, AllocatorTypeTy AllocatorType, Expr * Allocator, Expr * Alignment, const AttributeCommonInfo &CommonInfo);
-  static OMPAllocateDeclAttr *Create(ASTContext &Ctx, AllocatorTypeTy AllocatorType, Expr * Allocator, Expr * Alignment, const AttributeCommonInfo &CommonInfo);
-  static OMPAllocateDeclAttr *CreateImplicit(ASTContext &Ctx, AllocatorTypeTy AllocatorType, Expr * Allocator, Expr * Alignment, SourceRange Range = {});
-  static OMPAllocateDeclAttr *Create(ASTContext &Ctx, AllocatorTypeTy AllocatorType, Expr * Allocator, Expr * Alignment, SourceRange Range = {});
+  static OMPAllocateDeclAttr *CreateImplicit(ASTContext &Ctx, OMPAllocateDeclAttr::AllocatorTypeTy AllocatorType, Expr * Allocator, Expr * Alignment, const AttributeCommonInfo &CommonInfo);
+  static OMPAllocateDeclAttr *Create(ASTContext &Ctx, OMPAllocateDeclAttr::AllocatorTypeTy AllocatorType, Expr * Allocator, Expr * Alignment, const AttributeCommonInfo &CommonInfo);
+  static OMPAllocateDeclAttr *CreateImplicit(ASTContext &Ctx, OMPAllocateDeclAttr::AllocatorTypeTy AllocatorType, Expr * Allocator, Expr * Alignment, SourceRange Range = {});
+  static OMPAllocateDeclAttr *Create(ASTContext &Ctx, OMPAllocateDeclAttr::AllocatorTypeTy AllocatorType, Expr * Allocator, Expr * Alignment, SourceRange Range = {});
 
   // Constructors
   OMPAllocateDeclAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
-              , AllocatorTypeTy AllocatorType
+              , OMPAllocateDeclAttr::AllocatorTypeTy AllocatorType
               , Expr * Allocator
               , Expr * Alignment
              );
@@ -7299,12 +8924,12 @@ public:
   void printPretty(raw_ostream &OS,
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
-  AllocatorTypeTy getAllocatorType() const {
+  OMPAllocateDeclAttr::AllocatorTypeTy getAllocatorType() const {
     return allocatorType;
   }
 
-  static bool ConvertStrToAllocatorTypeTy(StringRef Val, AllocatorTypeTy &Out);
-  static const char *ConvertAllocatorTypeTyToStr(AllocatorTypeTy Val);
+  static bool ConvertStrToAllocatorTypeTy(StringRef Val, OMPAllocateDeclAttr::AllocatorTypeTy &Out);
+  static const char *ConvertAllocatorTypeTyToStr(OMPAllocateDeclAttr::AllocatorTypeTy Val);
   Expr * getAllocator() const {
     return allocator;
   }
@@ -7318,7 +8943,45 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::OMPAllocateDecl; }
 };
 
-class OMPCaptureKindAttr : public Attr {
+class CLANG_ABI OMPAssumeAttr : public InheritableAttr {
+unsigned assumptionLength;
+char *assumption;
+
+public:
+  // Factory methods
+  static OMPAssumeAttr *CreateImplicit(ASTContext &Ctx, llvm::StringRef Assumption, const AttributeCommonInfo &CommonInfo);
+  static OMPAssumeAttr *Create(ASTContext &Ctx, llvm::StringRef Assumption, const AttributeCommonInfo &CommonInfo);
+  static OMPAssumeAttr *CreateImplicit(ASTContext &Ctx, llvm::StringRef Assumption, SourceRange Range = {});
+  static OMPAssumeAttr *Create(ASTContext &Ctx, llvm::StringRef Assumption, SourceRange Range = {});
+
+  // Constructors
+  OMPAssumeAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+              , llvm::StringRef Assumption
+             );
+
+  OMPAssumeAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+  llvm::StringRef getAssumption() const {
+    return llvm::StringRef(assumption, assumptionLength);
+  }
+  unsigned getAssumptionLength() const {
+    return assumptionLength;
+  }
+  void setAssumption(ASTContext &C, llvm::StringRef S) {
+    assumptionLength = S.size();
+    this->assumption = new (C, 1) char [assumptionLength];
+    if (!S.empty())
+      std::memcpy(this->assumption, S.data(), assumptionLength);
+  }
+
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::OMPAssume; }
+};
+
+class CLANG_ABI OMPCaptureKindAttr : public Attr {
 unsigned captureKindVal;
 
 public:
@@ -7350,7 +9013,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::OMPCaptureKind; }
 };
 
-class OMPCaptureNoInitAttr : public InheritableAttr {
+class CLANG_ABI OMPCaptureNoInitAttr : public InheritableAttr {
 public:
   // Factory methods
   static OMPCaptureNoInitAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
@@ -7371,7 +9034,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::OMPCaptureNoInit; }
 };
 
-class OMPDeclareSimdDeclAttr : public Attr {
+class CLANG_ABI OMPDeclareSimdDeclAttr : public Attr {
 public:
   enum BranchStateTy {
     BS_Undefined,
@@ -7379,7 +9042,7 @@ public:
     BS_Notinbranch
   };
 private:
-  BranchStateTy branchState;
+  OMPDeclareSimdDeclAttr::BranchStateTy branchState;
 
 Expr * simdlen;
 
@@ -7403,14 +9066,14 @@ Expr * simdlen;
 
 public:
   // Factory methods
-  static OMPDeclareSimdDeclAttr *CreateImplicit(ASTContext &Ctx, BranchStateTy BranchState, Expr * Simdlen, Expr * *Uniforms, unsigned UniformsSize, Expr * *Aligneds, unsigned AlignedsSize, Expr * *Alignments, unsigned AlignmentsSize, Expr * *Linears, unsigned LinearsSize, unsigned *Modifiers, unsigned ModifiersSize, Expr * *Steps, unsigned StepsSize, const AttributeCommonInfo &CommonInfo);
-  static OMPDeclareSimdDeclAttr *Create(ASTContext &Ctx, BranchStateTy BranchState, Expr * Simdlen, Expr * *Uniforms, unsigned UniformsSize, Expr * *Aligneds, unsigned AlignedsSize, Expr * *Alignments, unsigned AlignmentsSize, Expr * *Linears, unsigned LinearsSize, unsigned *Modifiers, unsigned ModifiersSize, Expr * *Steps, unsigned StepsSize, const AttributeCommonInfo &CommonInfo);
-  static OMPDeclareSimdDeclAttr *CreateImplicit(ASTContext &Ctx, BranchStateTy BranchState, Expr * Simdlen, Expr * *Uniforms, unsigned UniformsSize, Expr * *Aligneds, unsigned AlignedsSize, Expr * *Alignments, unsigned AlignmentsSize, Expr * *Linears, unsigned LinearsSize, unsigned *Modifiers, unsigned ModifiersSize, Expr * *Steps, unsigned StepsSize, SourceRange Range = {});
-  static OMPDeclareSimdDeclAttr *Create(ASTContext &Ctx, BranchStateTy BranchState, Expr * Simdlen, Expr * *Uniforms, unsigned UniformsSize, Expr * *Aligneds, unsigned AlignedsSize, Expr * *Alignments, unsigned AlignmentsSize, Expr * *Linears, unsigned LinearsSize, unsigned *Modifiers, unsigned ModifiersSize, Expr * *Steps, unsigned StepsSize, SourceRange Range = {});
+  static OMPDeclareSimdDeclAttr *CreateImplicit(ASTContext &Ctx, OMPDeclareSimdDeclAttr::BranchStateTy BranchState, Expr * Simdlen, Expr * *Uniforms, unsigned UniformsSize, Expr * *Aligneds, unsigned AlignedsSize, Expr * *Alignments, unsigned AlignmentsSize, Expr * *Linears, unsigned LinearsSize, unsigned *Modifiers, unsigned ModifiersSize, Expr * *Steps, unsigned StepsSize, const AttributeCommonInfo &CommonInfo);
+  static OMPDeclareSimdDeclAttr *Create(ASTContext &Ctx, OMPDeclareSimdDeclAttr::BranchStateTy BranchState, Expr * Simdlen, Expr * *Uniforms, unsigned UniformsSize, Expr * *Aligneds, unsigned AlignedsSize, Expr * *Alignments, unsigned AlignmentsSize, Expr * *Linears, unsigned LinearsSize, unsigned *Modifiers, unsigned ModifiersSize, Expr * *Steps, unsigned StepsSize, const AttributeCommonInfo &CommonInfo);
+  static OMPDeclareSimdDeclAttr *CreateImplicit(ASTContext &Ctx, OMPDeclareSimdDeclAttr::BranchStateTy BranchState, Expr * Simdlen, Expr * *Uniforms, unsigned UniformsSize, Expr * *Aligneds, unsigned AlignedsSize, Expr * *Alignments, unsigned AlignmentsSize, Expr * *Linears, unsigned LinearsSize, unsigned *Modifiers, unsigned ModifiersSize, Expr * *Steps, unsigned StepsSize, SourceRange Range = {});
+  static OMPDeclareSimdDeclAttr *Create(ASTContext &Ctx, OMPDeclareSimdDeclAttr::BranchStateTy BranchState, Expr * Simdlen, Expr * *Uniforms, unsigned UniformsSize, Expr * *Aligneds, unsigned AlignedsSize, Expr * *Alignments, unsigned AlignmentsSize, Expr * *Linears, unsigned LinearsSize, unsigned *Modifiers, unsigned ModifiersSize, Expr * *Steps, unsigned StepsSize, SourceRange Range = {});
 
   // Constructors
   OMPDeclareSimdDeclAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
-              , BranchStateTy BranchState
+              , OMPDeclareSimdDeclAttr::BranchStateTy BranchState
               , Expr * Simdlen
               , Expr * *Uniforms, unsigned UniformsSize
               , Expr * *Aligneds, unsigned AlignedsSize
@@ -7420,7 +9083,7 @@ public:
               , Expr * *Steps, unsigned StepsSize
              );
   OMPDeclareSimdDeclAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
-              , BranchStateTy BranchState
+              , OMPDeclareSimdDeclAttr::BranchStateTy BranchState
               , Expr * Simdlen
              );
 
@@ -7428,12 +9091,12 @@ public:
   void printPretty(raw_ostream &OS,
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
-  BranchStateTy getBranchState() const {
+  OMPDeclareSimdDeclAttr::BranchStateTy getBranchState() const {
     return branchState;
   }
 
-  static bool ConvertStrToBranchStateTy(StringRef Val, BranchStateTy &Out);
-  static const char *ConvertBranchStateTyToStr(BranchStateTy Val);
+  static bool ConvertStrToBranchStateTy(StringRef Val, OMPDeclareSimdDeclAttr::BranchStateTy &Out);
+  static const char *ConvertBranchStateTyToStr(OMPDeclareSimdDeclAttr::BranchStateTy Val);
   Expr * getSimdlen() const {
     return simdlen;
   }
@@ -7488,7 +9151,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::OMPDeclareSimdDecl; }
 };
 
-class OMPDeclareTargetDeclAttr : public InheritableAttr {
+class CLANG_ABI OMPDeclareTargetDeclAttr : public InheritableAttr {
 public:
   enum MapTypeTy {
     MT_To,
@@ -7496,7 +9159,7 @@ public:
     MT_Link
   };
 private:
-  MapTypeTy mapType;
+  OMPDeclareTargetDeclAttr::MapTypeTy mapType;
 
 public:
   enum DevTypeTy {
@@ -7505,7 +9168,7 @@ public:
     DT_Any
   };
 private:
-  DevTypeTy devType;
+  OMPDeclareTargetDeclAttr::DevTypeTy devType;
 
 Expr * indirectExpr;
 
@@ -7515,15 +9178,15 @@ unsigned level;
 
 public:
   // Factory methods
-  static OMPDeclareTargetDeclAttr *CreateImplicit(ASTContext &Ctx, MapTypeTy MapType, DevTypeTy DevType, Expr * IndirectExpr, bool Indirect, unsigned Level, const AttributeCommonInfo &CommonInfo);
-  static OMPDeclareTargetDeclAttr *Create(ASTContext &Ctx, MapTypeTy MapType, DevTypeTy DevType, Expr * IndirectExpr, bool Indirect, unsigned Level, const AttributeCommonInfo &CommonInfo);
-  static OMPDeclareTargetDeclAttr *CreateImplicit(ASTContext &Ctx, MapTypeTy MapType, DevTypeTy DevType, Expr * IndirectExpr, bool Indirect, unsigned Level, SourceRange Range = {});
-  static OMPDeclareTargetDeclAttr *Create(ASTContext &Ctx, MapTypeTy MapType, DevTypeTy DevType, Expr * IndirectExpr, bool Indirect, unsigned Level, SourceRange Range = {});
+  static OMPDeclareTargetDeclAttr *CreateImplicit(ASTContext &Ctx, OMPDeclareTargetDeclAttr::MapTypeTy MapType, OMPDeclareTargetDeclAttr::DevTypeTy DevType, Expr * IndirectExpr, bool Indirect, unsigned Level, const AttributeCommonInfo &CommonInfo);
+  static OMPDeclareTargetDeclAttr *Create(ASTContext &Ctx, OMPDeclareTargetDeclAttr::MapTypeTy MapType, OMPDeclareTargetDeclAttr::DevTypeTy DevType, Expr * IndirectExpr, bool Indirect, unsigned Level, const AttributeCommonInfo &CommonInfo);
+  static OMPDeclareTargetDeclAttr *CreateImplicit(ASTContext &Ctx, OMPDeclareTargetDeclAttr::MapTypeTy MapType, OMPDeclareTargetDeclAttr::DevTypeTy DevType, Expr * IndirectExpr, bool Indirect, unsigned Level, SourceRange Range = {});
+  static OMPDeclareTargetDeclAttr *Create(ASTContext &Ctx, OMPDeclareTargetDeclAttr::MapTypeTy MapType, OMPDeclareTargetDeclAttr::DevTypeTy DevType, Expr * IndirectExpr, bool Indirect, unsigned Level, SourceRange Range = {});
 
   // Constructors
   OMPDeclareTargetDeclAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
-              , MapTypeTy MapType
-              , DevTypeTy DevType
+              , OMPDeclareTargetDeclAttr::MapTypeTy MapType
+              , OMPDeclareTargetDeclAttr::DevTypeTy DevType
               , Expr * IndirectExpr
               , bool Indirect
               , unsigned Level
@@ -7533,18 +9196,18 @@ public:
   void printPretty(raw_ostream &OS,
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
-  MapTypeTy getMapType() const {
+  OMPDeclareTargetDeclAttr::MapTypeTy getMapType() const {
     return mapType;
   }
 
-  static bool ConvertStrToMapTypeTy(StringRef Val, MapTypeTy &Out);
-  static const char *ConvertMapTypeTyToStr(MapTypeTy Val);
-  DevTypeTy getDevType() const {
+  static bool ConvertStrToMapTypeTy(StringRef Val, OMPDeclareTargetDeclAttr::MapTypeTy &Out);
+  static const char *ConvertMapTypeTyToStr(OMPDeclareTargetDeclAttr::MapTypeTy Val);
+  OMPDeclareTargetDeclAttr::DevTypeTy getDevType() const {
     return devType;
   }
 
-  static bool ConvertStrToDevTypeTy(StringRef Val, DevTypeTy &Out);
-  static const char *ConvertDevTypeTyToStr(DevTypeTy Val);
+  static bool ConvertStrToDevTypeTy(StringRef Val, OMPDeclareTargetDeclAttr::DevTypeTy &Out);
+  static const char *ConvertDevTypeTyToStr(OMPDeclareTargetDeclAttr::DevTypeTy Val);
   Expr * getIndirectExpr() const {
     return indirectExpr;
   }
@@ -7569,7 +9232,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::OMPDeclareTargetDecl; }
 };
 
-class OMPDeclareVariantAttr : public InheritableAttr {
+class CLANG_ABI OMPDeclareVariantAttr : public InheritableAttr {
 Expr * variantFuncRef;
 
 OMPTraitInfo * traitInfos;
@@ -7653,7 +9316,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::OMPDeclareVariant; }
 };
 
-class OMPReferencedVarAttr : public Attr {
+class CLANG_ABI OMPReferencedVarAttr : public Attr {
 Expr * ref;
 
 public:
@@ -7681,7 +9344,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::OMPReferencedVar; }
 };
 
-class OMPThreadPrivateDeclAttr : public InheritableAttr {
+class CLANG_ABI OMPThreadPrivateDeclAttr : public InheritableAttr {
 public:
   // Factory methods
   static OMPThreadPrivateDeclAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
@@ -7702,12 +9365,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::OMPThreadPrivateDecl; }
 };
 
-class OSConsumedAttr : public InheritableParamAttr {
+class CLANG_ABI OSConsumedAttr : public InheritableParamAttr {
 public:
   enum Spelling {
     GNU_os_consumed = 0,
     CXX11_clang_os_consumed = 1,
-    C2x_clang_os_consumed = 2,
+    C23_clang_os_consumed = 2,
   SpellingNotCalculated = 15
 
   };
@@ -7731,12 +9394,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::OSConsumed; }
 };
 
-class OSConsumesThisAttr : public InheritableAttr {
+class CLANG_ABI OSConsumesThisAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_os_consumes_this = 0,
     CXX11_clang_os_consumes_this = 1,
-    C2x_clang_os_consumes_this = 2,
+    C23_clang_os_consumes_this = 2,
   SpellingNotCalculated = 15
 
   };
@@ -7760,12 +9423,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::OSConsumesThis; }
 };
 
-class OSReturnsNotRetainedAttr : public InheritableAttr {
+class CLANG_ABI OSReturnsNotRetainedAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_os_returns_not_retained = 0,
     CXX11_clang_os_returns_not_retained = 1,
-    C2x_clang_os_returns_not_retained = 2,
+    C23_clang_os_returns_not_retained = 2,
   SpellingNotCalculated = 15
 
   };
@@ -7789,12 +9452,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::OSReturnsNotRetained; }
 };
 
-class OSReturnsRetainedAttr : public InheritableAttr {
+class CLANG_ABI OSReturnsRetainedAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_os_returns_retained = 0,
     CXX11_clang_os_returns_retained = 1,
-    C2x_clang_os_returns_retained = 2,
+    C23_clang_os_returns_retained = 2,
   SpellingNotCalculated = 15
 
   };
@@ -7818,12 +9481,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::OSReturnsRetained; }
 };
 
-class OSReturnsRetainedOnNonZeroAttr : public InheritableAttr {
+class CLANG_ABI OSReturnsRetainedOnNonZeroAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_os_returns_retained_on_non_zero = 0,
     CXX11_clang_os_returns_retained_on_non_zero = 1,
-    C2x_clang_os_returns_retained_on_non_zero = 2,
+    C23_clang_os_returns_retained_on_non_zero = 2,
   SpellingNotCalculated = 15
 
   };
@@ -7847,12 +9510,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::OSReturnsRetainedOnNonZero; }
 };
 
-class OSReturnsRetainedOnZeroAttr : public InheritableAttr {
+class CLANG_ABI OSReturnsRetainedOnZeroAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_os_returns_retained_on_zero = 0,
     CXX11_clang_os_returns_retained_on_zero = 1,
-    C2x_clang_os_returns_retained_on_zero = 2,
+    C23_clang_os_returns_retained_on_zero = 2,
   SpellingNotCalculated = 15
 
   };
@@ -7876,12 +9539,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::OSReturnsRetainedOnZero; }
 };
 
-class ObjCBoxableAttr : public Attr {
+class CLANG_ABI ObjCBoxableAttr : public Attr {
 public:
   enum Spelling {
     GNU_objc_boxable = 0,
     CXX11_clang_objc_boxable = 1,
-    C2x_clang_objc_boxable = 2,
+    C23_clang_objc_boxable = 2,
   SpellingNotCalculated = 15
 
   };
@@ -7905,14 +9568,14 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCBoxable; }
 };
 
-class ObjCBridgeAttr : public InheritableAttr {
+class CLANG_ABI ObjCBridgeAttr : public InheritableAttr {
 IdentifierInfo * bridgedType;
 
 public:
   enum Spelling {
     GNU_objc_bridge = 0,
     CXX11_clang_objc_bridge = 1,
-    C2x_clang_objc_bridge = 2,
+    C23_clang_objc_bridge = 2,
   SpellingNotCalculated = 15
 
   };
@@ -7941,14 +9604,14 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCBridge; }
 };
 
-class ObjCBridgeMutableAttr : public InheritableAttr {
+class CLANG_ABI ObjCBridgeMutableAttr : public InheritableAttr {
 IdentifierInfo * bridgedType;
 
 public:
   enum Spelling {
     GNU_objc_bridge_mutable = 0,
     CXX11_clang_objc_bridge_mutable = 1,
-    C2x_clang_objc_bridge_mutable = 2,
+    C23_clang_objc_bridge_mutable = 2,
   SpellingNotCalculated = 15
 
   };
@@ -7977,7 +9640,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCBridgeMutable; }
 };
 
-class ObjCBridgeRelatedAttr : public InheritableAttr {
+class CLANG_ABI ObjCBridgeRelatedAttr : public InheritableAttr {
 IdentifierInfo * relatedClass;
 
 IdentifierInfo * classMethod;
@@ -7988,7 +9651,7 @@ public:
   enum Spelling {
     GNU_objc_bridge_related = 0,
     CXX11_clang_objc_bridge_related = 1,
-    C2x_clang_objc_bridge_related = 2,
+    C23_clang_objc_bridge_related = 2,
   SpellingNotCalculated = 15
 
   };
@@ -8027,12 +9690,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCBridgeRelated; }
 };
 
-class ObjCClassStubAttr : public Attr {
+class CLANG_ABI ObjCClassStubAttr : public Attr {
 public:
   enum Spelling {
     GNU_objc_class_stub = 0,
     CXX11_clang_objc_class_stub = 1,
-    C2x_clang_objc_class_stub = 2,
+    C23_clang_objc_class_stub = 2,
   SpellingNotCalculated = 15
 
   };
@@ -8056,12 +9719,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCClassStub; }
 };
 
-class ObjCDesignatedInitializerAttr : public Attr {
+class CLANG_ABI ObjCDesignatedInitializerAttr : public Attr {
 public:
   enum Spelling {
     GNU_objc_designated_initializer = 0,
     CXX11_clang_objc_designated_initializer = 1,
-    C2x_clang_objc_designated_initializer = 2,
+    C23_clang_objc_designated_initializer = 2,
   SpellingNotCalculated = 15
 
   };
@@ -8085,12 +9748,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCDesignatedInitializer; }
 };
 
-class ObjCDirectAttr : public Attr {
+class CLANG_ABI ObjCDirectAttr : public Attr {
 public:
   enum Spelling {
     GNU_objc_direct = 0,
     CXX11_clang_objc_direct = 1,
-    C2x_clang_objc_direct = 2,
+    C23_clang_objc_direct = 2,
   SpellingNotCalculated = 15
 
   };
@@ -8114,12 +9777,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCDirect; }
 };
 
-class ObjCDirectMembersAttr : public Attr {
+class CLANG_ABI ObjCDirectMembersAttr : public Attr {
 public:
   enum Spelling {
     GNU_objc_direct_members = 0,
     CXX11_clang_objc_direct_members = 1,
-    C2x_clang_objc_direct_members = 2,
+    C23_clang_objc_direct_members = 2,
   SpellingNotCalculated = 15
 
   };
@@ -8143,12 +9806,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCDirectMembers; }
 };
 
-class ObjCExceptionAttr : public InheritableAttr {
+class CLANG_ABI ObjCExceptionAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_objc_exception = 0,
     CXX11_clang_objc_exception = 1,
-    C2x_clang_objc_exception = 2,
+    C23_clang_objc_exception = 2,
   SpellingNotCalculated = 15
 
   };
@@ -8172,12 +9835,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCException; }
 };
 
-class ObjCExplicitProtocolImplAttr : public InheritableAttr {
+class CLANG_ABI ObjCExplicitProtocolImplAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_objc_protocol_requires_explicit_implementation = 0,
     CXX11_clang_objc_protocol_requires_explicit_implementation = 1,
-    C2x_clang_objc_protocol_requires_explicit_implementation = 2,
+    C23_clang_objc_protocol_requires_explicit_implementation = 2,
   SpellingNotCalculated = 15
 
   };
@@ -8201,12 +9864,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCExplicitProtocolImpl; }
 };
 
-class ObjCExternallyRetainedAttr : public InheritableAttr {
+class CLANG_ABI ObjCExternallyRetainedAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_objc_externally_retained = 0,
     CXX11_clang_objc_externally_retained = 1,
-    C2x_clang_objc_externally_retained = 2,
+    C23_clang_objc_externally_retained = 2,
   SpellingNotCalculated = 15
 
   };
@@ -8230,14 +9893,14 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCExternallyRetained; }
 };
 
-class ObjCGCAttr : public TypeAttr {
+class CLANG_ABI ObjCGCAttr : public TypeAttr {
 IdentifierInfo * kind;
 
 public:
   enum Spelling {
     GNU_objc_gc = 0,
     CXX11_clang_objc_gc = 1,
-    C2x_clang_objc_gc = 2,
+    C23_clang_objc_gc = 2,
   SpellingNotCalculated = 15
 
   };
@@ -8266,12 +9929,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCGC; }
 };
 
-class ObjCIndependentClassAttr : public InheritableAttr {
+class CLANG_ABI ObjCIndependentClassAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_objc_independent_class = 0,
     CXX11_clang_objc_independent_class = 1,
-    C2x_clang_objc_independent_class = 2,
+    C23_clang_objc_independent_class = 2,
   SpellingNotCalculated = 15
 
   };
@@ -8295,7 +9958,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCIndependentClass; }
 };
 
-class ObjCInertUnsafeUnretainedAttr : public TypeAttr {
+class CLANG_ABI ObjCInertUnsafeUnretainedAttr : public TypeAttr {
 public:
   // Factory methods
   static ObjCInertUnsafeUnretainedAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
@@ -8316,7 +9979,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCInertUnsafeUnretained; }
 };
 
-class ObjCKindOfAttr : public TypeAttr {
+class CLANG_ABI ObjCKindOfAttr : public TypeAttr {
 public:
   // Factory methods
   static ObjCKindOfAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
@@ -8337,7 +10000,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCKindOf; }
 };
 
-class ObjCMethodFamilyAttr : public InheritableAttr {
+class CLANG_ABI ObjCMethodFamilyAttr : public InheritableAttr {
 public:
   enum FamilyKind {
     OMF_None,
@@ -8348,49 +10011,49 @@ public:
     OMF_new
   };
 private:
-  FamilyKind family;
+  ObjCMethodFamilyAttr::FamilyKind family;
 
 public:
   enum Spelling {
     GNU_objc_method_family = 0,
     CXX11_clang_objc_method_family = 1,
-    C2x_clang_objc_method_family = 2,
+    C23_clang_objc_method_family = 2,
   SpellingNotCalculated = 15
 
   };
 
   // Factory methods
-  static ObjCMethodFamilyAttr *CreateImplicit(ASTContext &Ctx, FamilyKind Family, const AttributeCommonInfo &CommonInfo);
-  static ObjCMethodFamilyAttr *Create(ASTContext &Ctx, FamilyKind Family, const AttributeCommonInfo &CommonInfo);
-  static ObjCMethodFamilyAttr *CreateImplicit(ASTContext &Ctx, FamilyKind Family, SourceRange Range = {}, Spelling S = GNU_objc_method_family);
-  static ObjCMethodFamilyAttr *Create(ASTContext &Ctx, FamilyKind Family, SourceRange Range = {}, Spelling S = GNU_objc_method_family);
+  static ObjCMethodFamilyAttr *CreateImplicit(ASTContext &Ctx, ObjCMethodFamilyAttr::FamilyKind Family, const AttributeCommonInfo &CommonInfo);
+  static ObjCMethodFamilyAttr *Create(ASTContext &Ctx, ObjCMethodFamilyAttr::FamilyKind Family, const AttributeCommonInfo &CommonInfo);
+  static ObjCMethodFamilyAttr *CreateImplicit(ASTContext &Ctx, ObjCMethodFamilyAttr::FamilyKind Family, SourceRange Range = {}, Spelling S = GNU_objc_method_family);
+  static ObjCMethodFamilyAttr *Create(ASTContext &Ctx, ObjCMethodFamilyAttr::FamilyKind Family, SourceRange Range = {}, Spelling S = GNU_objc_method_family);
 
   // Constructors
   ObjCMethodFamilyAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
-              , FamilyKind Family
+              , ObjCMethodFamilyAttr::FamilyKind Family
              );
 
   ObjCMethodFamilyAttr *clone(ASTContext &C) const;
   void printPretty(raw_ostream &OS,
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
-  FamilyKind getFamily() const {
+  ObjCMethodFamilyAttr::FamilyKind getFamily() const {
     return family;
   }
 
-  static bool ConvertStrToFamilyKind(StringRef Val, FamilyKind &Out);
-  static const char *ConvertFamilyKindToStr(FamilyKind Val);
+  static bool ConvertStrToFamilyKind(StringRef Val, ObjCMethodFamilyAttr::FamilyKind &Out);
+  static const char *ConvertFamilyKindToStr(ObjCMethodFamilyAttr::FamilyKind Val);
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCMethodFamily; }
 };
 
-class ObjCNSObjectAttr : public InheritableAttr {
+class CLANG_ABI ObjCNSObjectAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_NSObject = 0,
     CXX11_clang_NSObject = 1,
-    C2x_clang_NSObject = 2,
+    C23_clang_NSObject = 2,
   SpellingNotCalculated = 15
 
   };
@@ -8414,12 +10077,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCNSObject; }
 };
 
-class ObjCNonLazyClassAttr : public Attr {
+class CLANG_ABI ObjCNonLazyClassAttr : public Attr {
 public:
   enum Spelling {
     GNU_objc_nonlazy_class = 0,
     CXX11_clang_objc_nonlazy_class = 1,
-    C2x_clang_objc_nonlazy_class = 2,
+    C23_clang_objc_nonlazy_class = 2,
   SpellingNotCalculated = 15
 
   };
@@ -8443,12 +10106,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCNonLazyClass; }
 };
 
-class ObjCNonRuntimeProtocolAttr : public Attr {
+class CLANG_ABI ObjCNonRuntimeProtocolAttr : public Attr {
 public:
   enum Spelling {
     GNU_objc_non_runtime_protocol = 0,
     CXX11_clang_objc_non_runtime_protocol = 1,
-    C2x_clang_objc_non_runtime_protocol = 2,
+    C23_clang_objc_non_runtime_protocol = 2,
   SpellingNotCalculated = 15
 
   };
@@ -8472,14 +10135,14 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCNonRuntimeProtocol; }
 };
 
-class ObjCOwnershipAttr : public InheritableAttr {
+class CLANG_ABI ObjCOwnershipAttr : public InheritableAttr {
 IdentifierInfo * kind;
 
 public:
   enum Spelling {
     GNU_objc_ownership = 0,
     CXX11_clang_objc_ownership = 1,
-    C2x_clang_objc_ownership = 2,
+    C23_clang_objc_ownership = 2,
   SpellingNotCalculated = 15
 
   };
@@ -8508,12 +10171,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCOwnership; }
 };
 
-class ObjCPreciseLifetimeAttr : public InheritableAttr {
+class CLANG_ABI ObjCPreciseLifetimeAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_objc_precise_lifetime = 0,
     CXX11_clang_objc_precise_lifetime = 1,
-    C2x_clang_objc_precise_lifetime = 2,
+    C23_clang_objc_precise_lifetime = 2,
   SpellingNotCalculated = 15
 
   };
@@ -8537,12 +10200,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCPreciseLifetime; }
 };
 
-class ObjCRequiresPropertyDefsAttr : public InheritableAttr {
+class CLANG_ABI ObjCRequiresPropertyDefsAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_objc_requires_property_definitions = 0,
     CXX11_clang_objc_requires_property_definitions = 1,
-    C2x_clang_objc_requires_property_definitions = 2,
+    C23_clang_objc_requires_property_definitions = 2,
   SpellingNotCalculated = 15
 
   };
@@ -8566,12 +10229,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCRequiresPropertyDefs; }
 };
 
-class ObjCRequiresSuperAttr : public InheritableAttr {
+class CLANG_ABI ObjCRequiresSuperAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_objc_requires_super = 0,
     CXX11_clang_objc_requires_super = 1,
-    C2x_clang_objc_requires_super = 2,
+    C23_clang_objc_requires_super = 2,
   SpellingNotCalculated = 15
 
   };
@@ -8595,12 +10258,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCRequiresSuper; }
 };
 
-class ObjCReturnsInnerPointerAttr : public InheritableAttr {
+class CLANG_ABI ObjCReturnsInnerPointerAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_objc_returns_inner_pointer = 0,
     CXX11_clang_objc_returns_inner_pointer = 1,
-    C2x_clang_objc_returns_inner_pointer = 2,
+    C23_clang_objc_returns_inner_pointer = 2,
   SpellingNotCalculated = 15
 
   };
@@ -8624,12 +10287,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCReturnsInnerPointer; }
 };
 
-class ObjCRootClassAttr : public InheritableAttr {
+class CLANG_ABI ObjCRootClassAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_objc_root_class = 0,
     CXX11_clang_objc_root_class = 1,
-    C2x_clang_objc_root_class = 2,
+    C23_clang_objc_root_class = 2,
   SpellingNotCalculated = 15
 
   };
@@ -8653,7 +10316,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCRootClass; }
 };
 
-class ObjCRuntimeNameAttr : public Attr {
+class CLANG_ABI ObjCRuntimeNameAttr : public Attr {
 unsigned metadataNameLength;
 char *metadataName;
 
@@ -8661,7 +10324,7 @@ public:
   enum Spelling {
     GNU_objc_runtime_name = 0,
     CXX11_clang_objc_runtime_name = 1,
-    C2x_clang_objc_runtime_name = 2,
+    C23_clang_objc_runtime_name = 2,
   SpellingNotCalculated = 15
 
   };
@@ -8699,12 +10362,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCRuntimeName; }
 };
 
-class ObjCRuntimeVisibleAttr : public Attr {
+class CLANG_ABI ObjCRuntimeVisibleAttr : public Attr {
 public:
   enum Spelling {
     GNU_objc_runtime_visible = 0,
     CXX11_clang_objc_runtime_visible = 1,
-    C2x_clang_objc_runtime_visible = 2,
+    C23_clang_objc_runtime_visible = 2,
   SpellingNotCalculated = 15
 
   };
@@ -8728,12 +10391,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCRuntimeVisible; }
 };
 
-class ObjCSubclassingRestrictedAttr : public InheritableAttr {
+class CLANG_ABI ObjCSubclassingRestrictedAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_objc_subclassing_restricted = 0,
     CXX11_clang_objc_subclassing_restricted = 1,
-    C2x_clang_objc_subclassing_restricted = 2,
+    C23_clang_objc_subclassing_restricted = 2,
   SpellingNotCalculated = 15
 
   };
@@ -8757,7 +10420,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::ObjCSubclassingRestricted; }
 };
 
-class OpenCLAccessAttr : public Attr {
+class CLANG_ABI OpenCLAccessAttr : public Attr {
 public:
   enum Spelling {
     Keyword_read_only = 0,
@@ -8793,13 +10456,13 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::OpenCLAccess; }
 };
 
-class OpenCLConstantAddressSpaceAttr : public TypeAttr {
+class CLANG_ABI OpenCLConstantAddressSpaceAttr : public TypeAttr {
 public:
   enum Spelling {
     Keyword_constant = 0,
     GNU_opencl_constant = 2,
     CXX11_clang_opencl_constant = 3,
-    C2x_clang_opencl_constant = 4,
+    C23_clang_opencl_constant = 4,
   SpellingNotCalculated = 15
 
   };
@@ -8824,13 +10487,13 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::OpenCLConstantAddressSpace; }
 };
 
-class OpenCLGenericAddressSpaceAttr : public TypeAttr {
+class CLANG_ABI OpenCLGenericAddressSpaceAttr : public TypeAttr {
 public:
   enum Spelling {
     Keyword_generic = 0,
     GNU_opencl_generic = 2,
     CXX11_clang_opencl_generic = 3,
-    C2x_clang_opencl_generic = 4,
+    C23_clang_opencl_generic = 4,
   SpellingNotCalculated = 15
 
   };
@@ -8855,13 +10518,13 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::OpenCLGenericAddressSpace; }
 };
 
-class OpenCLGlobalAddressSpaceAttr : public TypeAttr {
+class CLANG_ABI OpenCLGlobalAddressSpaceAttr : public TypeAttr {
 public:
   enum Spelling {
     Keyword_global = 0,
     GNU_opencl_global = 2,
     CXX11_clang_opencl_global = 3,
-    C2x_clang_opencl_global = 4,
+    C23_clang_opencl_global = 4,
   SpellingNotCalculated = 15
 
   };
@@ -8886,12 +10549,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::OpenCLGlobalAddressSpace; }
 };
 
-class OpenCLGlobalDeviceAddressSpaceAttr : public TypeAttr {
+class CLANG_ABI OpenCLGlobalDeviceAddressSpaceAttr : public TypeAttr {
 public:
   enum Spelling {
     GNU_opencl_global_device = 0,
     CXX11_clang_opencl_global_device = 1,
-    C2x_clang_opencl_global_device = 2,
+    C23_clang_opencl_global_device = 2,
   SpellingNotCalculated = 15
 
   };
@@ -8915,12 +10578,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::OpenCLGlobalDeviceAddressSpace; }
 };
 
-class OpenCLGlobalHostAddressSpaceAttr : public TypeAttr {
+class CLANG_ABI OpenCLGlobalHostAddressSpaceAttr : public TypeAttr {
 public:
   enum Spelling {
     GNU_opencl_global_host = 0,
     CXX11_clang_opencl_global_host = 1,
-    C2x_clang_opencl_global_host = 2,
+    C23_clang_opencl_global_host = 2,
   SpellingNotCalculated = 15
 
   };
@@ -8944,7 +10607,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::OpenCLGlobalHostAddressSpace; }
 };
 
-class OpenCLIntelReqdSubGroupSizeAttr : public InheritableAttr {
+class CLANG_ABI OpenCLIntelReqdSubGroupSizeAttr : public InheritableAttr {
 unsigned subGroupSize;
 
 public:
@@ -8972,7 +10635,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::OpenCLIntelReqdSubGroupSize; }
 };
 
-class OpenCLKernelAttr : public InheritableAttr {
+class CLANG_ABI OpenCLKernelAttr : public InheritableAttr {
 public:
   enum Spelling {
     Keyword_kernel = 0,
@@ -8999,13 +10662,13 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::OpenCLKernel; }
 };
 
-class OpenCLLocalAddressSpaceAttr : public TypeAttr {
+class CLANG_ABI OpenCLLocalAddressSpaceAttr : public TypeAttr {
 public:
   enum Spelling {
     Keyword_local = 0,
     GNU_opencl_local = 2,
     CXX11_clang_opencl_local = 3,
-    C2x_clang_opencl_local = 4,
+    C23_clang_opencl_local = 4,
   SpellingNotCalculated = 15
 
   };
@@ -9030,13 +10693,13 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::OpenCLLocalAddressSpace; }
 };
 
-class OpenCLPrivateAddressSpaceAttr : public TypeAttr {
+class CLANG_ABI OpenCLPrivateAddressSpaceAttr : public TypeAttr {
 public:
   enum Spelling {
     Keyword_private = 0,
     GNU_opencl_private = 2,
     CXX11_clang_opencl_private = 3,
-    C2x_clang_opencl_private = 4,
+    C23_clang_opencl_private = 4,
   SpellingNotCalculated = 15
 
   };
@@ -9061,7 +10724,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::OpenCLPrivateAddressSpace; }
 };
 
-class OpenCLUnrollHintAttr : public StmtAttr {
+class CLANG_ABI OpenCLUnrollHintAttr : public StmtAttr {
 unsigned unrollHint;
 
 public:
@@ -9091,12 +10754,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::OpenCLUnrollHint; }
 };
 
-class OptimizeNoneAttr : public InheritableAttr {
+class CLANG_ABI OptimizeNoneAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_optnone = 0,
     CXX11_clang_optnone = 1,
-    C2x_clang_optnone = 2,
+    C23_clang_optnone = 2,
   SpellingNotCalculated = 15
 
   };
@@ -9120,12 +10783,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::OptimizeNone; }
 };
 
-class OverloadableAttr : public Attr {
+class CLANG_ABI OverloadableAttr : public Attr {
 public:
   enum Spelling {
     GNU_overloadable = 0,
     CXX11_clang_overloadable = 1,
-    C2x_clang_overloadable = 2,
+    C23_clang_overloadable = 2,
   SpellingNotCalculated = 15
 
   };
@@ -9149,7 +10812,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Overloadable; }
 };
 
-class OverrideAttr : public InheritableAttr {
+class CLANG_ABI OverrideAttr : public InheritableAttr {
 public:
   // Factory methods
   static OverrideAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
@@ -9170,7 +10833,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Override; }
 };
 
-class OwnerAttr : public InheritableAttr {
+class CLANG_ABI OwnerAttr : public InheritableAttr {
 TypeSourceInfo * derefType;
 
 public:
@@ -9202,7 +10865,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Owner; }
 };
 
-class OwnershipAttr : public InheritableAttr {
+class CLANG_ABI OwnershipAttr : public InheritableAttr {
 IdentifierInfo * module;
 
   unsigned args_Size;
@@ -9212,13 +10875,13 @@ public:
   enum Spelling {
     GNU_ownership_holds = 0,
     CXX11_clang_ownership_holds = 1,
-    C2x_clang_ownership_holds = 2,
+    C23_clang_ownership_holds = 2,
     GNU_ownership_returns = 3,
     CXX11_clang_ownership_returns = 4,
-    C2x_clang_ownership_returns = 5,
+    C23_clang_ownership_returns = 5,
     GNU_ownership_takes = 6,
     CXX11_clang_ownership_takes = 7,
-    C2x_clang_ownership_takes = 8,
+    C23_clang_ownership_takes = 8,
   SpellingNotCalculated = 15
 
   };
@@ -9275,12 +10938,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Ownership; }
 };
 
-class PackedAttr : public InheritableAttr {
+class CLANG_ABI PackedAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_packed = 0,
     CXX11_gnu_packed = 1,
-    C2x_gnu_packed = 2,
+    C23_gnu_packed = 2,
   SpellingNotCalculated = 15
 
   };
@@ -9304,7 +10967,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Packed; }
 };
 
-class ParamTypestateAttr : public InheritableAttr {
+class CLANG_ABI ParamTypestateAttr : public InheritableAttr {
 public:
   enum ConsumedState {
     Unknown,
@@ -9312,7 +10975,7 @@ public:
     Unconsumed
   };
 private:
-  ConsumedState paramState;
+  ParamTypestateAttr::ConsumedState paramState;
 
 public:
   enum Spelling {
@@ -9323,37 +10986,37 @@ public:
   };
 
   // Factory methods
-  static ParamTypestateAttr *CreateImplicit(ASTContext &Ctx, ConsumedState ParamState, const AttributeCommonInfo &CommonInfo);
-  static ParamTypestateAttr *Create(ASTContext &Ctx, ConsumedState ParamState, const AttributeCommonInfo &CommonInfo);
-  static ParamTypestateAttr *CreateImplicit(ASTContext &Ctx, ConsumedState ParamState, SourceRange Range = {}, Spelling S = GNU_param_typestate);
-  static ParamTypestateAttr *Create(ASTContext &Ctx, ConsumedState ParamState, SourceRange Range = {}, Spelling S = GNU_param_typestate);
+  static ParamTypestateAttr *CreateImplicit(ASTContext &Ctx, ParamTypestateAttr::ConsumedState ParamState, const AttributeCommonInfo &CommonInfo);
+  static ParamTypestateAttr *Create(ASTContext &Ctx, ParamTypestateAttr::ConsumedState ParamState, const AttributeCommonInfo &CommonInfo);
+  static ParamTypestateAttr *CreateImplicit(ASTContext &Ctx, ParamTypestateAttr::ConsumedState ParamState, SourceRange Range = {}, Spelling S = GNU_param_typestate);
+  static ParamTypestateAttr *Create(ASTContext &Ctx, ParamTypestateAttr::ConsumedState ParamState, SourceRange Range = {}, Spelling S = GNU_param_typestate);
 
   // Constructors
   ParamTypestateAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
-              , ConsumedState ParamState
+              , ParamTypestateAttr::ConsumedState ParamState
              );
 
   ParamTypestateAttr *clone(ASTContext &C) const;
   void printPretty(raw_ostream &OS,
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
-  ConsumedState getParamState() const {
+  ParamTypestateAttr::ConsumedState getParamState() const {
     return paramState;
   }
 
-  static bool ConvertStrToConsumedState(StringRef Val, ConsumedState &Out);
-  static const char *ConvertConsumedStateToStr(ConsumedState Val);
+  static bool ConvertStrToConsumedState(StringRef Val, ParamTypestateAttr::ConsumedState &Out);
+  static const char *ConvertConsumedStateToStr(ParamTypestateAttr::ConsumedState Val);
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ParamTypestate; }
 };
 
-class PascalAttr : public InheritableAttr {
+class CLANG_ABI PascalAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_pascal = 0,
     CXX11_clang_pascal = 1,
-    C2x_clang_pascal = 2,
+    C23_clang_pascal = 2,
     Keyword_pascal = 3,
   SpellingNotCalculated = 15
 
@@ -9378,17 +11041,17 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Pascal; }
 };
 
-class PassObjectSizeAttr : public InheritableParamAttr {
+class CLANG_ABI PassObjectSizeAttr : public InheritableParamAttr {
 int type;
 
 public:
   enum Spelling {
     GNU_pass_object_size = 0,
     CXX11_clang_pass_object_size = 1,
-    C2x_clang_pass_object_size = 2,
+    C23_clang_pass_object_size = 2,
     GNU_pass_dynamic_object_size = 3,
     CXX11_clang_pass_dynamic_object_size = 4,
-    C2x_clang_pass_dynamic_object_size = 5,
+    C23_clang_pass_dynamic_object_size = 5,
   SpellingNotCalculated = 15
 
   };
@@ -9421,7 +11084,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::PassObjectSize; }
 };
 
-class PatchableFunctionEntryAttr : public InheritableAttr {
+class CLANG_ABI PatchableFunctionEntryAttr : public InheritableAttr {
 unsigned count;
 
 int offset;
@@ -9430,7 +11093,7 @@ public:
   enum Spelling {
     GNU_patchable_function_entry = 0,
     CXX11_gnu_patchable_function_entry = 1,
-    C2x_gnu_patchable_function_entry = 2,
+    C23_gnu_patchable_function_entry = 2,
   SpellingNotCalculated = 15
 
   };
@@ -9469,51 +11132,51 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::PatchableFunctionEntry; }
 };
 
-class PcsAttr : public InheritableAttr {
+class CLANG_ABI PcsAttr : public InheritableAttr {
 public:
   enum PCSType {
     AAPCS,
     AAPCS_VFP
   };
 private:
-  PCSType pCS;
+  PcsAttr::PCSType pCS;
 
 public:
   enum Spelling {
     GNU_pcs = 0,
     CXX11_gnu_pcs = 1,
-    C2x_gnu_pcs = 2,
+    C23_gnu_pcs = 2,
   SpellingNotCalculated = 15
 
   };
 
   // Factory methods
-  static PcsAttr *CreateImplicit(ASTContext &Ctx, PCSType PCS, const AttributeCommonInfo &CommonInfo);
-  static PcsAttr *Create(ASTContext &Ctx, PCSType PCS, const AttributeCommonInfo &CommonInfo);
-  static PcsAttr *CreateImplicit(ASTContext &Ctx, PCSType PCS, SourceRange Range = {}, Spelling S = GNU_pcs);
-  static PcsAttr *Create(ASTContext &Ctx, PCSType PCS, SourceRange Range = {}, Spelling S = GNU_pcs);
+  static PcsAttr *CreateImplicit(ASTContext &Ctx, PcsAttr::PCSType PCS, const AttributeCommonInfo &CommonInfo);
+  static PcsAttr *Create(ASTContext &Ctx, PcsAttr::PCSType PCS, const AttributeCommonInfo &CommonInfo);
+  static PcsAttr *CreateImplicit(ASTContext &Ctx, PcsAttr::PCSType PCS, SourceRange Range = {}, Spelling S = GNU_pcs);
+  static PcsAttr *Create(ASTContext &Ctx, PcsAttr::PCSType PCS, SourceRange Range = {}, Spelling S = GNU_pcs);
 
   // Constructors
   PcsAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
-              , PCSType PCS
+              , PcsAttr::PCSType PCS
              );
 
   PcsAttr *clone(ASTContext &C) const;
   void printPretty(raw_ostream &OS,
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
-  PCSType getPCS() const {
+  PcsAttr::PCSType getPCS() const {
     return pCS;
   }
 
-  static bool ConvertStrToPCSType(StringRef Val, PCSType &Out);
-  static const char *ConvertPCSTypeToStr(PCSType Val);
+  static bool ConvertStrToPCSType(StringRef Val, PcsAttr::PCSType &Out);
+  static const char *ConvertPCSTypeToStr(PcsAttr::PCSType Val);
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Pcs; }
 };
 
-class PointerAttr : public InheritableAttr {
+class CLANG_ABI PointerAttr : public InheritableAttr {
 TypeSourceInfo * derefType;
 
 public:
@@ -9545,7 +11208,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Pointer; }
 };
 
-class PragmaClangBSSSectionAttr : public InheritableAttr {
+class CLANG_ABI PragmaClangBSSSectionAttr : public InheritableAttr {
 unsigned nameLength;
 char *name;
 
@@ -9583,7 +11246,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::PragmaClangBSSSection; }
 };
 
-class PragmaClangDataSectionAttr : public InheritableAttr {
+class CLANG_ABI PragmaClangDataSectionAttr : public InheritableAttr {
 unsigned nameLength;
 char *name;
 
@@ -9621,7 +11284,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::PragmaClangDataSection; }
 };
 
-class PragmaClangRelroSectionAttr : public InheritableAttr {
+class CLANG_ABI PragmaClangRelroSectionAttr : public InheritableAttr {
 unsigned nameLength;
 char *name;
 
@@ -9659,7 +11322,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::PragmaClangRelroSection; }
 };
 
-class PragmaClangRodataSectionAttr : public InheritableAttr {
+class CLANG_ABI PragmaClangRodataSectionAttr : public InheritableAttr {
 unsigned nameLength;
 char *name;
 
@@ -9697,7 +11360,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::PragmaClangRodataSection; }
 };
 
-class PragmaClangTextSectionAttr : public InheritableAttr {
+class CLANG_ABI PragmaClangTextSectionAttr : public InheritableAttr {
 unsigned nameLength;
 char *name;
 
@@ -9735,7 +11398,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::PragmaClangTextSection; }
 };
 
-class PreferredNameAttr : public InheritableAttr {
+class CLANG_ABI PreferredNameAttr : public InheritableAttr {
 TypeSourceInfo * typedefType;
 
 public:
@@ -9772,12 +11435,52 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::PreferredName; }
 };
 
-class PreserveAllAttr : public InheritableAttr {
+class CLANG_ABI PreferredTypeAttr : public InheritableAttr {
+TypeSourceInfo * type;
+
+public:
+  enum Spelling {
+    GNU_preferred_type = 0,
+    CXX11_clang_preferred_type = 1,
+    C23_clang_preferred_type = 2,
+  SpellingNotCalculated = 15
+
+  };
+
+  // Factory methods
+  static PreferredTypeAttr *CreateImplicit(ASTContext &Ctx, TypeSourceInfo * Type, const AttributeCommonInfo &CommonInfo);
+  static PreferredTypeAttr *Create(ASTContext &Ctx, TypeSourceInfo * Type, const AttributeCommonInfo &CommonInfo);
+  static PreferredTypeAttr *CreateImplicit(ASTContext &Ctx, TypeSourceInfo * Type, SourceRange Range = {}, Spelling S = GNU_preferred_type);
+  static PreferredTypeAttr *Create(ASTContext &Ctx, TypeSourceInfo * Type, SourceRange Range = {}, Spelling S = GNU_preferred_type);
+
+  // Constructors
+  PreferredTypeAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+              , TypeSourceInfo * Type
+             );
+  PreferredTypeAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             );
+
+  PreferredTypeAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+  QualType getType() const {
+    return type->getType();
+  }  TypeSourceInfo * getTypeLoc() const {
+    return type;
+  }
+
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::PreferredType; }
+};
+
+class CLANG_ABI PreserveAllAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_preserve_all = 0,
     CXX11_clang_preserve_all = 1,
-    C2x_clang_preserve_all = 2,
+    C23_clang_preserve_all = 2,
   SpellingNotCalculated = 15
 
   };
@@ -9801,12 +11504,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::PreserveAll; }
 };
 
-class PreserveMostAttr : public InheritableAttr {
+class CLANG_ABI PreserveMostAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_preserve_most = 0,
     CXX11_clang_preserve_most = 1,
-    C2x_clang_preserve_most = 2,
+    C23_clang_preserve_most = 2,
   SpellingNotCalculated = 15
 
   };
@@ -9830,7 +11533,36 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::PreserveMost; }
 };
 
-class PtGuardedByAttr : public InheritableAttr {
+class CLANG_ABI PreserveNoneAttr : public InheritableAttr {
+public:
+  enum Spelling {
+    GNU_preserve_none = 0,
+    CXX11_clang_preserve_none = 1,
+    C23_clang_preserve_none = 2,
+  SpellingNotCalculated = 15
+
+  };
+
+  // Factory methods
+  static PreserveNoneAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static PreserveNoneAttr *Create(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static PreserveNoneAttr *CreateImplicit(ASTContext &Ctx, SourceRange Range = {}, Spelling S = GNU_preserve_none);
+  static PreserveNoneAttr *Create(ASTContext &Ctx, SourceRange Range = {}, Spelling S = GNU_preserve_none);
+
+  // Constructors
+  PreserveNoneAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             );
+
+  PreserveNoneAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::PreserveNone; }
+};
+
+class CLANG_ABI PtGuardedByAttr : public InheritableAttr {
 Expr * arg;
 
 public:
@@ -9858,7 +11590,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::PtGuardedBy; }
 };
 
-class PtGuardedVarAttr : public InheritableAttr {
+class CLANG_ABI PtGuardedVarAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_pt_guarded_var = 0,
@@ -9886,7 +11618,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::PtGuardedVar; }
 };
 
-class Ptr32Attr : public TypeAttr {
+class CLANG_ABI Ptr32Attr : public TypeAttr {
 public:
   // Factory methods
   static Ptr32Attr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
@@ -9907,7 +11639,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Ptr32; }
 };
 
-class Ptr64Attr : public TypeAttr {
+class CLANG_ABI Ptr64Attr : public TypeAttr {
 public:
   // Factory methods
   static Ptr64Attr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
@@ -9928,12 +11660,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Ptr64; }
 };
 
-class PureAttr : public InheritableAttr {
+class CLANG_ABI PureAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_pure = 0,
     CXX11_gnu_pure = 1,
-    C2x_gnu_pure = 2,
+    C23_gnu_pure = 2,
   SpellingNotCalculated = 15
 
   };
@@ -9957,33 +11689,33 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Pure; }
 };
 
-class RISCVInterruptAttr : public InheritableAttr {
+class CLANG_ABI RISCVInterruptAttr : public InheritableAttr {
 public:
   enum InterruptType {
     supervisor,
     machine
   };
 private:
-  InterruptType interrupt;
+  RISCVInterruptAttr::InterruptType interrupt;
 
 public:
   enum Spelling {
     GNU_interrupt = 0,
     CXX11_gnu_interrupt = 1,
-    C2x_gnu_interrupt = 2,
+    C23_gnu_interrupt = 2,
   SpellingNotCalculated = 15
 
   };
 
   // Factory methods
-  static RISCVInterruptAttr *CreateImplicit(ASTContext &Ctx, InterruptType Interrupt, const AttributeCommonInfo &CommonInfo);
-  static RISCVInterruptAttr *Create(ASTContext &Ctx, InterruptType Interrupt, const AttributeCommonInfo &CommonInfo);
-  static RISCVInterruptAttr *CreateImplicit(ASTContext &Ctx, InterruptType Interrupt, SourceRange Range = {}, Spelling S = GNU_interrupt);
-  static RISCVInterruptAttr *Create(ASTContext &Ctx, InterruptType Interrupt, SourceRange Range = {}, Spelling S = GNU_interrupt);
+  static RISCVInterruptAttr *CreateImplicit(ASTContext &Ctx, RISCVInterruptAttr::InterruptType Interrupt, const AttributeCommonInfo &CommonInfo);
+  static RISCVInterruptAttr *Create(ASTContext &Ctx, RISCVInterruptAttr::InterruptType Interrupt, const AttributeCommonInfo &CommonInfo);
+  static RISCVInterruptAttr *CreateImplicit(ASTContext &Ctx, RISCVInterruptAttr::InterruptType Interrupt, SourceRange Range = {}, Spelling S = GNU_interrupt);
+  static RISCVInterruptAttr *Create(ASTContext &Ctx, RISCVInterruptAttr::InterruptType Interrupt, SourceRange Range = {}, Spelling S = GNU_interrupt);
 
   // Constructors
   RISCVInterruptAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
-              , InterruptType Interrupt
+              , RISCVInterruptAttr::InterruptType Interrupt
              );
   RISCVInterruptAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
              );
@@ -9992,23 +11724,55 @@ public:
   void printPretty(raw_ostream &OS,
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
-  InterruptType getInterrupt() const {
+  RISCVInterruptAttr::InterruptType getInterrupt() const {
     return interrupt;
   }
 
-  static bool ConvertStrToInterruptType(StringRef Val, InterruptType &Out);
-  static const char *ConvertInterruptTypeToStr(InterruptType Val);
+  static bool ConvertStrToInterruptType(StringRef Val, RISCVInterruptAttr::InterruptType &Out);
+  static const char *ConvertInterruptTypeToStr(RISCVInterruptAttr::InterruptType Val);
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::RISCVInterrupt; }
 };
 
-class RandomizeLayoutAttr : public InheritableAttr {
+class CLANG_ABI RISCVVectorCCAttr : public InheritableAttr {
+public:
+  enum Spelling {
+    CXX11_riscv_vector_cc = 0,
+    C23_riscv_vector_cc = 1,
+    GNU_riscv_vector_cc = 2,
+    CXX11_clang_riscv_vector_cc = 3,
+    C23_clang_riscv_vector_cc = 4,
+  SpellingNotCalculated = 15
+
+  };
+
+  // Factory methods
+  static RISCVVectorCCAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static RISCVVectorCCAttr *Create(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static RISCVVectorCCAttr *CreateImplicit(ASTContext &Ctx, SourceRange Range = {}, Spelling S = CXX11_riscv_vector_cc);
+  static RISCVVectorCCAttr *Create(ASTContext &Ctx, SourceRange Range = {}, Spelling S = CXX11_riscv_vector_cc);
+
+  // Constructors
+  RISCVVectorCCAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             );
+
+  RISCVVectorCCAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+  Spelling getSemanticSpelling() const;
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::RISCVVectorCC; }
+};
+
+class CLANG_ABI RandomizeLayoutAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_randomize_layout = 0,
     CXX11_gnu_randomize_layout = 1,
-    C2x_gnu_randomize_layout = 2,
+    C23_gnu_randomize_layout = 2,
   SpellingNotCalculated = 15
 
   };
@@ -10032,12 +11796,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::RandomizeLayout; }
 };
 
-class ReadOnlyPlacementAttr : public InheritableAttr {
+class CLANG_ABI ReadOnlyPlacementAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_enforce_read_only_placement = 0,
     CXX11_clang_enforce_read_only_placement = 1,
-    C2x_clang_enforce_read_only_placement = 2,
+    C23_clang_enforce_read_only_placement = 2,
   SpellingNotCalculated = 15
 
   };
@@ -10061,12 +11825,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::ReadOnlyPlacement; }
 };
 
-class RegCallAttr : public InheritableAttr {
+class CLANG_ABI RegCallAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_regcall = 0,
     CXX11_gnu_regcall = 1,
-    C2x_gnu_regcall = 2,
+    C23_gnu_regcall = 2,
     Keyword_regcall = 3,
   SpellingNotCalculated = 15
 
@@ -10091,7 +11855,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::RegCall; }
 };
 
-class ReinitializesAttr : public InheritableAttr {
+class CLANG_ABI ReinitializesAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_reinitializes = 0,
@@ -10119,7 +11883,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Reinitializes; }
 };
 
-class ReleaseCapabilityAttr : public InheritableAttr {
+class CLANG_ABI ReleaseCapabilityAttr : public InheritableAttr {
   unsigned args_Size;
   Expr * *args_;
 
@@ -10173,7 +11937,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::ReleaseCapability; }
 };
 
-class ReleaseHandleAttr : public InheritableParamAttr {
+class CLANG_ABI ReleaseHandleAttr : public InheritableParamAttr {
 unsigned handleTypeLength;
 char *handleType;
 
@@ -10181,7 +11945,7 @@ public:
   enum Spelling {
     GNU_release_handle = 0,
     CXX11_clang_release_handle = 1,
-    C2x_clang_release_handle = 2,
+    C23_clang_release_handle = 2,
   SpellingNotCalculated = 15
 
   };
@@ -10219,28 +11983,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::ReleaseHandle; }
 };
 
-class RenderScriptKernelAttr : public Attr {
-public:
-  // Factory methods
-  static RenderScriptKernelAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
-  static RenderScriptKernelAttr *Create(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
-  static RenderScriptKernelAttr *CreateImplicit(ASTContext &Ctx, SourceRange Range = {});
-  static RenderScriptKernelAttr *Create(ASTContext &Ctx, SourceRange Range = {});
-
-  // Constructors
-  RenderScriptKernelAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
-             );
-
-  RenderScriptKernelAttr *clone(ASTContext &C) const;
-  void printPretty(raw_ostream &OS,
-                   const PrintingPolicy &Policy) const;
-  const char *getSpelling() const;
-
-
-  static bool classof(const Attr *A) { return A->getKind() == attr::RenderScriptKernel; }
-};
-
-class ReqdWorkGroupSizeAttr : public InheritableAttr {
+class CLANG_ABI ReqdWorkGroupSizeAttr : public InheritableAttr {
 unsigned xDim;
 
 unsigned yDim;
@@ -10282,7 +12025,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::ReqdWorkGroupSize; }
 };
 
-class RequiresCapabilityAttr : public InheritableAttr {
+class CLANG_ABI RequiresCapabilityAttr : public InheritableAttr {
   unsigned args_Size;
   Expr * *args_;
 
@@ -10334,13 +12077,13 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::RequiresCapability; }
 };
 
-class RestrictAttr : public InheritableAttr {
+class CLANG_ABI RestrictAttr : public InheritableAttr {
 public:
   enum Spelling {
     Declspec_restrict = 0,
     GNU_malloc = 1,
     CXX11_gnu_malloc = 2,
-    C2x_gnu_malloc = 3,
+    C23_gnu_malloc = 3,
   SpellingNotCalculated = 15
 
   };
@@ -10365,12 +12108,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Restrict; }
 };
 
-class RetainAttr : public InheritableAttr {
+class CLANG_ABI RetainAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_retain = 0,
     CXX11_gnu_retain = 1,
-    C2x_gnu_retain = 2,
+    C23_gnu_retain = 2,
   SpellingNotCalculated = 15
 
   };
@@ -10394,7 +12137,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Retain; }
 };
 
-class ReturnTypestateAttr : public InheritableAttr {
+class CLANG_ABI ReturnTypestateAttr : public InheritableAttr {
 public:
   enum ConsumedState {
     Unknown,
@@ -10402,7 +12145,7 @@ public:
     Unconsumed
   };
 private:
-  ConsumedState state;
+  ReturnTypestateAttr::ConsumedState state;
 
 public:
   enum Spelling {
@@ -10413,37 +12156,37 @@ public:
   };
 
   // Factory methods
-  static ReturnTypestateAttr *CreateImplicit(ASTContext &Ctx, ConsumedState State, const AttributeCommonInfo &CommonInfo);
-  static ReturnTypestateAttr *Create(ASTContext &Ctx, ConsumedState State, const AttributeCommonInfo &CommonInfo);
-  static ReturnTypestateAttr *CreateImplicit(ASTContext &Ctx, ConsumedState State, SourceRange Range = {}, Spelling S = GNU_return_typestate);
-  static ReturnTypestateAttr *Create(ASTContext &Ctx, ConsumedState State, SourceRange Range = {}, Spelling S = GNU_return_typestate);
+  static ReturnTypestateAttr *CreateImplicit(ASTContext &Ctx, ReturnTypestateAttr::ConsumedState State, const AttributeCommonInfo &CommonInfo);
+  static ReturnTypestateAttr *Create(ASTContext &Ctx, ReturnTypestateAttr::ConsumedState State, const AttributeCommonInfo &CommonInfo);
+  static ReturnTypestateAttr *CreateImplicit(ASTContext &Ctx, ReturnTypestateAttr::ConsumedState State, SourceRange Range = {}, Spelling S = GNU_return_typestate);
+  static ReturnTypestateAttr *Create(ASTContext &Ctx, ReturnTypestateAttr::ConsumedState State, SourceRange Range = {}, Spelling S = GNU_return_typestate);
 
   // Constructors
   ReturnTypestateAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
-              , ConsumedState State
+              , ReturnTypestateAttr::ConsumedState State
              );
 
   ReturnTypestateAttr *clone(ASTContext &C) const;
   void printPretty(raw_ostream &OS,
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
-  ConsumedState getState() const {
+  ReturnTypestateAttr::ConsumedState getState() const {
     return state;
   }
 
-  static bool ConvertStrToConsumedState(StringRef Val, ConsumedState &Out);
-  static const char *ConvertConsumedStateToStr(ConsumedState Val);
+  static bool ConvertStrToConsumedState(StringRef Val, ReturnTypestateAttr::ConsumedState &Out);
+  static const char *ConvertConsumedStateToStr(ReturnTypestateAttr::ConsumedState Val);
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ReturnTypestate; }
 };
 
-class ReturnsNonNullAttr : public InheritableAttr {
+class CLANG_ABI ReturnsNonNullAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_returns_nonnull = 0,
     CXX11_gnu_returns_nonnull = 1,
-    C2x_gnu_returns_nonnull = 2,
+    C23_gnu_returns_nonnull = 2,
   SpellingNotCalculated = 15
 
   };
@@ -10467,12 +12210,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::ReturnsNonNull; }
 };
 
-class ReturnsTwiceAttr : public InheritableAttr {
+class CLANG_ABI ReturnsTwiceAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_returns_twice = 0,
     CXX11_gnu_returns_twice = 1,
-    C2x_gnu_returns_twice = 2,
+    C23_gnu_returns_twice = 2,
   SpellingNotCalculated = 15
 
   };
@@ -10496,7 +12239,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::ReturnsTwice; }
 };
 
-class SPtrAttr : public TypeAttr {
+class CLANG_ABI SPtrAttr : public TypeAttr {
 public:
   // Factory methods
   static SPtrAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
@@ -10517,12 +12260,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::SPtr; }
 };
 
-class SYCLKernelAttr : public InheritableAttr {
+class CLANG_ABI SYCLKernelAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_sycl_kernel = 0,
     CXX11_clang_sycl_kernel = 1,
-    C2x_clang_sycl_kernel = 2,
+    C23_clang_sycl_kernel = 2,
   SpellingNotCalculated = 15
 
   };
@@ -10546,12 +12289,69 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::SYCLKernel; }
 };
 
-class SYCLSpecialClassAttr : public InheritableAttr {
+class CLANG_ABI SYCLKernelEntryPointAttr : public InheritableAttr {
+TypeSourceInfo * kernelName;
+
+bool invalid;
+
+public:
+  enum Spelling {
+    GNU_sycl_kernel_entry_point = 0,
+    CXX11_clang_sycl_kernel_entry_point = 1,
+    C23_clang_sycl_kernel_entry_point = 2,
+  SpellingNotCalculated = 15
+
+  };
+
+  // Factory methods
+  static SYCLKernelEntryPointAttr *CreateImplicit(ASTContext &Ctx, TypeSourceInfo * KernelName, bool Invalid, const AttributeCommonInfo &CommonInfo);
+  static SYCLKernelEntryPointAttr *Create(ASTContext &Ctx, TypeSourceInfo * KernelName, bool Invalid, const AttributeCommonInfo &CommonInfo);
+  static SYCLKernelEntryPointAttr *CreateImplicit(ASTContext &Ctx, TypeSourceInfo * KernelName, bool Invalid, SourceRange Range = {}, Spelling S = GNU_sycl_kernel_entry_point);
+  static SYCLKernelEntryPointAttr *Create(ASTContext &Ctx, TypeSourceInfo * KernelName, bool Invalid, SourceRange Range = {}, Spelling S = GNU_sycl_kernel_entry_point);
+  static SYCLKernelEntryPointAttr *CreateImplicit(ASTContext &Ctx, TypeSourceInfo * KernelName, const AttributeCommonInfo &CommonInfo);
+  static SYCLKernelEntryPointAttr *Create(ASTContext &Ctx, TypeSourceInfo * KernelName, const AttributeCommonInfo &CommonInfo);
+  static SYCLKernelEntryPointAttr *CreateImplicit(ASTContext &Ctx, TypeSourceInfo * KernelName, SourceRange Range = {}, Spelling S = GNU_sycl_kernel_entry_point);
+  static SYCLKernelEntryPointAttr *Create(ASTContext &Ctx, TypeSourceInfo * KernelName, SourceRange Range = {}, Spelling S = GNU_sycl_kernel_entry_point);
+
+  // Constructors
+  SYCLKernelEntryPointAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+              , TypeSourceInfo * KernelName
+              , bool Invalid
+             );
+  SYCLKernelEntryPointAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+              , TypeSourceInfo * KernelName
+             );
+
+  SYCLKernelEntryPointAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+  QualType getKernelName() const {
+    return kernelName->getType();
+  }  TypeSourceInfo * getKernelNameLoc() const {
+    return kernelName;
+  }
+
+  bool getInvalid() const {
+    return invalid;
+  }
+
+  static const bool DefaultInvalid = false;
+
+
+    void setInvalidAttr() { invalid = true; }
+    bool isInvalidAttr() const { return invalid; }
+  
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::SYCLKernelEntryPoint; }
+};
+
+class CLANG_ABI SYCLSpecialClassAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_sycl_special_class = 0,
     CXX11_clang_sycl_special_class = 1,
-    C2x_clang_sycl_special_class = 2,
+    C23_clang_sycl_special_class = 2,
   SpellingNotCalculated = 15
 
   };
@@ -10575,7 +12375,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::SYCLSpecialClass; }
 };
 
-class ScopedLockableAttr : public InheritableAttr {
+class CLANG_ABI ScopedLockableAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_scoped_lockable = 0,
@@ -10603,7 +12403,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::ScopedLockable; }
 };
 
-class SectionAttr : public InheritableAttr {
+class CLANG_ABI SectionAttr : public InheritableAttr {
 unsigned nameLength;
 char *name;
 
@@ -10611,7 +12411,7 @@ public:
   enum Spelling {
     GNU_section = 0,
     CXX11_gnu_section = 1,
-    C2x_gnu_section = 2,
+    C23_gnu_section = 2,
     Declspec_allocate = 3,
   SpellingNotCalculated = 15
 
@@ -10651,13 +12451,13 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Section; }
 };
 
-class SelectAnyAttr : public InheritableAttr {
+class CLANG_ABI SelectAnyAttr : public InheritableAttr {
 public:
   enum Spelling {
     Declspec_selectany = 0,
     GNU_selectany = 1,
     CXX11_gnu_selectany = 2,
-    C2x_gnu_selectany = 3,
+    C23_gnu_selectany = 3,
   SpellingNotCalculated = 15
 
   };
@@ -10681,7 +12481,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::SelectAny; }
 };
 
-class SentinelAttr : public InheritableAttr {
+class CLANG_ABI SentinelAttr : public InheritableAttr {
 int sentinel;
 
 int nullPos;
@@ -10690,7 +12490,7 @@ public:
   enum Spelling {
     GNU_sentinel = 0,
     CXX11_gnu_sentinel = 1,
-    C2x_gnu_sentinel = 2,
+    C23_gnu_sentinel = 2,
   SpellingNotCalculated = 15
 
   };
@@ -10730,7 +12530,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Sentinel; }
 };
 
-class SetTypestateAttr : public InheritableAttr {
+class CLANG_ABI SetTypestateAttr : public InheritableAttr {
 public:
   enum ConsumedState {
     Unknown,
@@ -10738,7 +12538,7 @@ public:
     Unconsumed
   };
 private:
-  ConsumedState newState;
+  SetTypestateAttr::ConsumedState newState;
 
 public:
   enum Spelling {
@@ -10749,32 +12549,32 @@ public:
   };
 
   // Factory methods
-  static SetTypestateAttr *CreateImplicit(ASTContext &Ctx, ConsumedState NewState, const AttributeCommonInfo &CommonInfo);
-  static SetTypestateAttr *Create(ASTContext &Ctx, ConsumedState NewState, const AttributeCommonInfo &CommonInfo);
-  static SetTypestateAttr *CreateImplicit(ASTContext &Ctx, ConsumedState NewState, SourceRange Range = {}, Spelling S = GNU_set_typestate);
-  static SetTypestateAttr *Create(ASTContext &Ctx, ConsumedState NewState, SourceRange Range = {}, Spelling S = GNU_set_typestate);
+  static SetTypestateAttr *CreateImplicit(ASTContext &Ctx, SetTypestateAttr::ConsumedState NewState, const AttributeCommonInfo &CommonInfo);
+  static SetTypestateAttr *Create(ASTContext &Ctx, SetTypestateAttr::ConsumedState NewState, const AttributeCommonInfo &CommonInfo);
+  static SetTypestateAttr *CreateImplicit(ASTContext &Ctx, SetTypestateAttr::ConsumedState NewState, SourceRange Range = {}, Spelling S = GNU_set_typestate);
+  static SetTypestateAttr *Create(ASTContext &Ctx, SetTypestateAttr::ConsumedState NewState, SourceRange Range = {}, Spelling S = GNU_set_typestate);
 
   // Constructors
   SetTypestateAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
-              , ConsumedState NewState
+              , SetTypestateAttr::ConsumedState NewState
              );
 
   SetTypestateAttr *clone(ASTContext &C) const;
   void printPretty(raw_ostream &OS,
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
-  ConsumedState getNewState() const {
+  SetTypestateAttr::ConsumedState getNewState() const {
     return newState;
   }
 
-  static bool ConvertStrToConsumedState(StringRef Val, ConsumedState &Out);
-  static const char *ConvertConsumedStateToStr(ConsumedState Val);
+  static bool ConvertStrToConsumedState(StringRef Val, SetTypestateAttr::ConsumedState &Out);
+  static const char *ConvertConsumedStateToStr(SetTypestateAttr::ConsumedState Val);
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::SetTypestate; }
 };
 
-class SharedTrylockFunctionAttr : public InheritableAttr {
+class CLANG_ABI SharedTrylockFunctionAttr : public InheritableAttr {
 Expr * successValue;
 
   unsigned args_Size;
@@ -10816,12 +12616,104 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::SharedTrylockFunction; }
 };
 
-class SpeculativeLoadHardeningAttr : public InheritableAttr {
+class CLANG_ABI SizedByAttr : public InheritableAttr {
+Expr * size;
+
+int nestedLevel;
+
+public:
+  enum Spelling {
+    GNU_sized_by = 0,
+    CXX11_clang_sized_by = 1,
+    C23_clang_sized_by = 2,
+  SpellingNotCalculated = 15
+
+  };
+
+  // Factory methods
+  static SizedByAttr *CreateImplicit(ASTContext &Ctx, Expr * Size, int NestedLevel, const AttributeCommonInfo &CommonInfo);
+  static SizedByAttr *Create(ASTContext &Ctx, Expr * Size, int NestedLevel, const AttributeCommonInfo &CommonInfo);
+  static SizedByAttr *CreateImplicit(ASTContext &Ctx, Expr * Size, int NestedLevel, SourceRange Range = {}, Spelling S = GNU_sized_by);
+  static SizedByAttr *Create(ASTContext &Ctx, Expr * Size, int NestedLevel, SourceRange Range = {}, Spelling S = GNU_sized_by);
+
+  // Constructors
+  SizedByAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+              , Expr * Size
+              , int NestedLevel
+             );
+  SizedByAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+              , Expr * Size
+             );
+
+  SizedByAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+  Expr * getSize() const {
+    return size;
+  }
+
+  int getNestedLevel() const {
+    return nestedLevel;
+  }
+
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::SizedBy; }
+};
+
+class CLANG_ABI SizedByOrNullAttr : public InheritableAttr {
+Expr * size;
+
+int nestedLevel;
+
+public:
+  enum Spelling {
+    GNU_sized_by_or_null = 0,
+    CXX11_clang_sized_by_or_null = 1,
+    C23_clang_sized_by_or_null = 2,
+  SpellingNotCalculated = 15
+
+  };
+
+  // Factory methods
+  static SizedByOrNullAttr *CreateImplicit(ASTContext &Ctx, Expr * Size, int NestedLevel, const AttributeCommonInfo &CommonInfo);
+  static SizedByOrNullAttr *Create(ASTContext &Ctx, Expr * Size, int NestedLevel, const AttributeCommonInfo &CommonInfo);
+  static SizedByOrNullAttr *CreateImplicit(ASTContext &Ctx, Expr * Size, int NestedLevel, SourceRange Range = {}, Spelling S = GNU_sized_by_or_null);
+  static SizedByOrNullAttr *Create(ASTContext &Ctx, Expr * Size, int NestedLevel, SourceRange Range = {}, Spelling S = GNU_sized_by_or_null);
+
+  // Constructors
+  SizedByOrNullAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+              , Expr * Size
+              , int NestedLevel
+             );
+  SizedByOrNullAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+              , Expr * Size
+             );
+
+  SizedByOrNullAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+  Expr * getSize() const {
+    return size;
+  }
+
+  int getNestedLevel() const {
+    return nestedLevel;
+  }
+
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::SizedByOrNull; }
+};
+
+class CLANG_ABI SpeculativeLoadHardeningAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_speculative_load_hardening = 0,
     CXX11_clang_speculative_load_hardening = 1,
-    C2x_clang_speculative_load_hardening = 2,
+    C23_clang_speculative_load_hardening = 2,
   SpellingNotCalculated = 15
 
   };
@@ -10845,7 +12737,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::SpeculativeLoadHardening; }
 };
 
-class StandaloneDebugAttr : public InheritableAttr {
+class CLANG_ABI StandaloneDebugAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_standalone_debug = 0,
@@ -10873,12 +12765,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::StandaloneDebug; }
 };
 
-class StdCallAttr : public InheritableAttr {
+class CLANG_ABI StdCallAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_stdcall = 0,
     CXX11_gnu_stdcall = 1,
-    C2x_gnu_stdcall = 2,
+    C23_gnu_stdcall = 2,
     Keyword_stdcall = 3,
   SpellingNotCalculated = 15
 
@@ -10903,7 +12795,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::StdCall; }
 };
 
-class StrictFPAttr : public InheritableAttr {
+class CLANG_ABI StrictFPAttr : public InheritableAttr {
 public:
   // Factory methods
   static StrictFPAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
@@ -10924,7 +12816,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::StrictFP; }
 };
 
-class StrictGuardStackCheckAttr : public InheritableAttr {
+class CLANG_ABI StrictGuardStackCheckAttr : public InheritableAttr {
 public:
   // Factory methods
   static StrictGuardStackCheckAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
@@ -10945,16 +12837,25 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::StrictGuardStackCheck; }
 };
 
-class SuppressAttr : public StmtAttr {
+class CLANG_ABI SuppressAttr : public DeclOrStmtAttr {
   unsigned diagnosticIdentifiers_Size;
   StringRef *diagnosticIdentifiers_;
 
 public:
+  enum Spelling {
+    CXX11_gsl_suppress = 0,
+    GNU_suppress = 1,
+    CXX11_clang_suppress = 2,
+    C23_clang_suppress = 3,
+  SpellingNotCalculated = 15
+
+  };
+
   // Factory methods
   static SuppressAttr *CreateImplicit(ASTContext &Ctx, StringRef *DiagnosticIdentifiers, unsigned DiagnosticIdentifiersSize, const AttributeCommonInfo &CommonInfo);
   static SuppressAttr *Create(ASTContext &Ctx, StringRef *DiagnosticIdentifiers, unsigned DiagnosticIdentifiersSize, const AttributeCommonInfo &CommonInfo);
-  static SuppressAttr *CreateImplicit(ASTContext &Ctx, StringRef *DiagnosticIdentifiers, unsigned DiagnosticIdentifiersSize, SourceRange Range = {});
-  static SuppressAttr *Create(ASTContext &Ctx, StringRef *DiagnosticIdentifiers, unsigned DiagnosticIdentifiersSize, SourceRange Range = {});
+  static SuppressAttr *CreateImplicit(ASTContext &Ctx, StringRef *DiagnosticIdentifiers, unsigned DiagnosticIdentifiersSize, SourceRange Range = {}, Spelling S = CXX11_gsl_suppress);
+  static SuppressAttr *Create(ASTContext &Ctx, StringRef *DiagnosticIdentifiers, unsigned DiagnosticIdentifiersSize, SourceRange Range = {}, Spelling S = CXX11_gsl_suppress);
 
   // Constructors
   SuppressAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
@@ -10967,6 +12868,7 @@ public:
   void printPretty(raw_ostream &OS,
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
+  bool isGSL() const { return getAttributeSpellingListIndex() == 0; }
   typedef StringRef* diagnosticIdentifiers_iterator;
   diagnosticIdentifiers_iterator diagnosticIdentifiers_begin() const { return diagnosticIdentifiers_; }
   diagnosticIdentifiers_iterator diagnosticIdentifiers_end() const { return diagnosticIdentifiers_ + diagnosticIdentifiers_Size; }
@@ -10979,7 +12881,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Suppress; }
 };
 
-class SwiftAsyncAttr : public InheritableAttr {
+class CLANG_ABI SwiftAsyncAttr : public InheritableAttr {
 public:
   enum Kind {
     None,
@@ -10987,7 +12889,7 @@ public:
     NotSwiftPrivate
   };
 private:
-  Kind kind;
+  SwiftAsyncAttr::Kind kind;
 
 ParamIdx completionHandlerIndex;
 
@@ -10995,36 +12897,36 @@ public:
   enum Spelling {
     GNU_swift_async = 0,
     CXX11_clang_swift_async = 1,
-    C2x_clang_swift_async = 2,
+    C23_clang_swift_async = 2,
   SpellingNotCalculated = 15
 
   };
 
   // Factory methods
-  static SwiftAsyncAttr *CreateImplicit(ASTContext &Ctx, Kind Kind, ParamIdx CompletionHandlerIndex, const AttributeCommonInfo &CommonInfo);
-  static SwiftAsyncAttr *Create(ASTContext &Ctx, Kind Kind, ParamIdx CompletionHandlerIndex, const AttributeCommonInfo &CommonInfo);
-  static SwiftAsyncAttr *CreateImplicit(ASTContext &Ctx, Kind Kind, ParamIdx CompletionHandlerIndex, SourceRange Range = {}, Spelling S = GNU_swift_async);
-  static SwiftAsyncAttr *Create(ASTContext &Ctx, Kind Kind, ParamIdx CompletionHandlerIndex, SourceRange Range = {}, Spelling S = GNU_swift_async);
+  static SwiftAsyncAttr *CreateImplicit(ASTContext &Ctx, SwiftAsyncAttr::Kind Kind, ParamIdx CompletionHandlerIndex, const AttributeCommonInfo &CommonInfo);
+  static SwiftAsyncAttr *Create(ASTContext &Ctx, SwiftAsyncAttr::Kind Kind, ParamIdx CompletionHandlerIndex, const AttributeCommonInfo &CommonInfo);
+  static SwiftAsyncAttr *CreateImplicit(ASTContext &Ctx, SwiftAsyncAttr::Kind Kind, ParamIdx CompletionHandlerIndex, SourceRange Range = {}, Spelling S = GNU_swift_async);
+  static SwiftAsyncAttr *Create(ASTContext &Ctx, SwiftAsyncAttr::Kind Kind, ParamIdx CompletionHandlerIndex, SourceRange Range = {}, Spelling S = GNU_swift_async);
 
   // Constructors
   SwiftAsyncAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
-              , Kind Kind
+              , SwiftAsyncAttr::Kind Kind
               , ParamIdx CompletionHandlerIndex
              );
   SwiftAsyncAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
-              , Kind Kind
+              , SwiftAsyncAttr::Kind Kind
              );
 
   SwiftAsyncAttr *clone(ASTContext &C) const;
   void printPretty(raw_ostream &OS,
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
-  Kind getKind() const {
+  SwiftAsyncAttr::Kind getKind() const {
     return kind;
   }
 
-  static bool ConvertStrToKind(StringRef Val, Kind &Out);
-  static const char *ConvertKindToStr(Kind Val);
+  static bool ConvertStrToKind(StringRef Val, SwiftAsyncAttr::Kind &Out);
+  static const char *ConvertKindToStr(SwiftAsyncAttr::Kind Val);
   ParamIdx getCompletionHandlerIndex() const {
     return completionHandlerIndex;
   }
@@ -11034,12 +12936,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::SwiftAsync; }
 };
 
-class SwiftAsyncCallAttr : public InheritableAttr {
+class CLANG_ABI SwiftAsyncCallAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_swiftasynccall = 0,
     CXX11_clang_swiftasynccall = 1,
-    C2x_clang_swiftasynccall = 2,
+    C23_clang_swiftasynccall = 2,
   SpellingNotCalculated = 15
 
   };
@@ -11063,12 +12965,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::SwiftAsyncCall; }
 };
 
-class SwiftAsyncContextAttr : public ParameterABIAttr {
+class CLANG_ABI SwiftAsyncContextAttr : public ParameterABIAttr {
 public:
   enum Spelling {
     GNU_swift_async_context = 0,
     CXX11_clang_swift_async_context = 1,
-    C2x_clang_swift_async_context = 2,
+    C23_clang_swift_async_context = 2,
   SpellingNotCalculated = 15
 
   };
@@ -11092,7 +12994,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::SwiftAsyncContext; }
 };
 
-class SwiftAsyncErrorAttr : public InheritableAttr {
+class CLANG_ABI SwiftAsyncErrorAttr : public InheritableAttr {
 public:
   enum ConventionKind {
     None,
@@ -11101,7 +13003,7 @@ public:
     NonZeroArgument
   };
 private:
-  ConventionKind convention;
+  SwiftAsyncErrorAttr::ConventionKind convention;
 
 unsigned handlerParamIdx;
 
@@ -11109,36 +13011,36 @@ public:
   enum Spelling {
     GNU_swift_async_error = 0,
     CXX11_clang_swift_async_error = 1,
-    C2x_clang_swift_async_error = 2,
+    C23_clang_swift_async_error = 2,
   SpellingNotCalculated = 15
 
   };
 
   // Factory methods
-  static SwiftAsyncErrorAttr *CreateImplicit(ASTContext &Ctx, ConventionKind Convention, unsigned HandlerParamIdx, const AttributeCommonInfo &CommonInfo);
-  static SwiftAsyncErrorAttr *Create(ASTContext &Ctx, ConventionKind Convention, unsigned HandlerParamIdx, const AttributeCommonInfo &CommonInfo);
-  static SwiftAsyncErrorAttr *CreateImplicit(ASTContext &Ctx, ConventionKind Convention, unsigned HandlerParamIdx, SourceRange Range = {}, Spelling S = GNU_swift_async_error);
-  static SwiftAsyncErrorAttr *Create(ASTContext &Ctx, ConventionKind Convention, unsigned HandlerParamIdx, SourceRange Range = {}, Spelling S = GNU_swift_async_error);
+  static SwiftAsyncErrorAttr *CreateImplicit(ASTContext &Ctx, SwiftAsyncErrorAttr::ConventionKind Convention, unsigned HandlerParamIdx, const AttributeCommonInfo &CommonInfo);
+  static SwiftAsyncErrorAttr *Create(ASTContext &Ctx, SwiftAsyncErrorAttr::ConventionKind Convention, unsigned HandlerParamIdx, const AttributeCommonInfo &CommonInfo);
+  static SwiftAsyncErrorAttr *CreateImplicit(ASTContext &Ctx, SwiftAsyncErrorAttr::ConventionKind Convention, unsigned HandlerParamIdx, SourceRange Range = {}, Spelling S = GNU_swift_async_error);
+  static SwiftAsyncErrorAttr *Create(ASTContext &Ctx, SwiftAsyncErrorAttr::ConventionKind Convention, unsigned HandlerParamIdx, SourceRange Range = {}, Spelling S = GNU_swift_async_error);
 
   // Constructors
   SwiftAsyncErrorAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
-              , ConventionKind Convention
+              , SwiftAsyncErrorAttr::ConventionKind Convention
               , unsigned HandlerParamIdx
              );
   SwiftAsyncErrorAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
-              , ConventionKind Convention
+              , SwiftAsyncErrorAttr::ConventionKind Convention
              );
 
   SwiftAsyncErrorAttr *clone(ASTContext &C) const;
   void printPretty(raw_ostream &OS,
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
-  ConventionKind getConvention() const {
+  SwiftAsyncErrorAttr::ConventionKind getConvention() const {
     return convention;
   }
 
-  static bool ConvertStrToConventionKind(StringRef Val, ConventionKind &Out);
-  static const char *ConvertConventionKindToStr(ConventionKind Val);
+  static bool ConvertStrToConventionKind(StringRef Val, SwiftAsyncErrorAttr::ConventionKind &Out);
+  static const char *ConvertConventionKindToStr(SwiftAsyncErrorAttr::ConventionKind Val);
   unsigned getHandlerParamIdx() const {
     return handlerParamIdx;
   }
@@ -11148,7 +13050,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::SwiftAsyncError; }
 };
 
-class SwiftAsyncNameAttr : public InheritableAttr {
+class CLANG_ABI SwiftAsyncNameAttr : public InheritableAttr {
 unsigned nameLength;
 char *name;
 
@@ -11186,7 +13088,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::SwiftAsyncName; }
 };
 
-class SwiftAttrAttr : public InheritableAttr {
+class CLANG_ABI SwiftAttrAttr : public InheritableAttr {
 unsigned attributeLength;
 char *attribute;
 
@@ -11224,7 +13126,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::SwiftAttr; }
 };
 
-class SwiftBridgeAttr : public InheritableAttr {
+class CLANG_ABI SwiftBridgeAttr : public InheritableAttr {
 unsigned swiftTypeLength;
 char *swiftType;
 
@@ -11262,7 +13164,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::SwiftBridge; }
 };
 
-class SwiftBridgedTypedefAttr : public InheritableAttr {
+class CLANG_ABI SwiftBridgedTypedefAttr : public InheritableAttr {
 public:
   // Factory methods
   static SwiftBridgedTypedefAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
@@ -11283,12 +13185,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::SwiftBridgedTypedef; }
 };
 
-class SwiftCallAttr : public InheritableAttr {
+class CLANG_ABI SwiftCallAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_swiftcall = 0,
     CXX11_clang_swiftcall = 1,
-    C2x_clang_swiftcall = 2,
+    C23_clang_swiftcall = 2,
   SpellingNotCalculated = 15
 
   };
@@ -11312,12 +13214,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::SwiftCall; }
 };
 
-class SwiftContextAttr : public ParameterABIAttr {
+class CLANG_ABI SwiftContextAttr : public ParameterABIAttr {
 public:
   enum Spelling {
     GNU_swift_context = 0,
     CXX11_clang_swift_context = 1,
-    C2x_clang_swift_context = 2,
+    C23_clang_swift_context = 2,
   SpellingNotCalculated = 15
 
   };
@@ -11341,7 +13243,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::SwiftContext; }
 };
 
-class SwiftErrorAttr : public InheritableAttr {
+class CLANG_ABI SwiftErrorAttr : public InheritableAttr {
 public:
   enum ConventionKind {
     None,
@@ -11351,41 +13253,41 @@ public:
     NonZeroResult
   };
 private:
-  ConventionKind convention;
+  SwiftErrorAttr::ConventionKind convention;
 
 public:
   // Factory methods
-  static SwiftErrorAttr *CreateImplicit(ASTContext &Ctx, ConventionKind Convention, const AttributeCommonInfo &CommonInfo);
-  static SwiftErrorAttr *Create(ASTContext &Ctx, ConventionKind Convention, const AttributeCommonInfo &CommonInfo);
-  static SwiftErrorAttr *CreateImplicit(ASTContext &Ctx, ConventionKind Convention, SourceRange Range = {});
-  static SwiftErrorAttr *Create(ASTContext &Ctx, ConventionKind Convention, SourceRange Range = {});
+  static SwiftErrorAttr *CreateImplicit(ASTContext &Ctx, SwiftErrorAttr::ConventionKind Convention, const AttributeCommonInfo &CommonInfo);
+  static SwiftErrorAttr *Create(ASTContext &Ctx, SwiftErrorAttr::ConventionKind Convention, const AttributeCommonInfo &CommonInfo);
+  static SwiftErrorAttr *CreateImplicit(ASTContext &Ctx, SwiftErrorAttr::ConventionKind Convention, SourceRange Range = {});
+  static SwiftErrorAttr *Create(ASTContext &Ctx, SwiftErrorAttr::ConventionKind Convention, SourceRange Range = {});
 
   // Constructors
   SwiftErrorAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
-              , ConventionKind Convention
+              , SwiftErrorAttr::ConventionKind Convention
              );
 
   SwiftErrorAttr *clone(ASTContext &C) const;
   void printPretty(raw_ostream &OS,
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
-  ConventionKind getConvention() const {
+  SwiftErrorAttr::ConventionKind getConvention() const {
     return convention;
   }
 
-  static bool ConvertStrToConventionKind(StringRef Val, ConventionKind &Out);
-  static const char *ConvertConventionKindToStr(ConventionKind Val);
+  static bool ConvertStrToConventionKind(StringRef Val, SwiftErrorAttr::ConventionKind &Out);
+  static const char *ConvertConventionKindToStr(SwiftErrorAttr::ConventionKind Val);
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::SwiftError; }
 };
 
-class SwiftErrorResultAttr : public ParameterABIAttr {
+class CLANG_ABI SwiftErrorResultAttr : public ParameterABIAttr {
 public:
   enum Spelling {
     GNU_swift_error_result = 0,
     CXX11_clang_swift_error_result = 1,
-    C2x_clang_swift_error_result = 2,
+    C23_clang_swift_error_result = 2,
   SpellingNotCalculated = 15
 
   };
@@ -11409,12 +13311,54 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::SwiftErrorResult; }
 };
 
-class SwiftIndirectResultAttr : public ParameterABIAttr {
+class CLANG_ABI SwiftImportAsNonGenericAttr : public InheritableAttr {
+public:
+  // Factory methods
+  static SwiftImportAsNonGenericAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static SwiftImportAsNonGenericAttr *Create(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static SwiftImportAsNonGenericAttr *CreateImplicit(ASTContext &Ctx, SourceRange Range = {});
+  static SwiftImportAsNonGenericAttr *Create(ASTContext &Ctx, SourceRange Range = {});
+
+  // Constructors
+  SwiftImportAsNonGenericAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             );
+
+  SwiftImportAsNonGenericAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::SwiftImportAsNonGeneric; }
+};
+
+class CLANG_ABI SwiftImportPropertyAsAccessorsAttr : public InheritableAttr {
+public:
+  // Factory methods
+  static SwiftImportPropertyAsAccessorsAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static SwiftImportPropertyAsAccessorsAttr *Create(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
+  static SwiftImportPropertyAsAccessorsAttr *CreateImplicit(ASTContext &Ctx, SourceRange Range = {});
+  static SwiftImportPropertyAsAccessorsAttr *Create(ASTContext &Ctx, SourceRange Range = {});
+
+  // Constructors
+  SwiftImportPropertyAsAccessorsAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+             );
+
+  SwiftImportPropertyAsAccessorsAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::SwiftImportPropertyAsAccessors; }
+};
+
+class CLANG_ABI SwiftIndirectResultAttr : public ParameterABIAttr {
 public:
   enum Spelling {
     GNU_swift_indirect_result = 0,
     CXX11_clang_swift_indirect_result = 1,
-    C2x_clang_swift_indirect_result = 2,
+    C23_clang_swift_indirect_result = 2,
   SpellingNotCalculated = 15
 
   };
@@ -11438,7 +13382,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::SwiftIndirectResult; }
 };
 
-class SwiftNameAttr : public InheritableAttr {
+class CLANG_ABI SwiftNameAttr : public InheritableAttr {
 unsigned nameLength;
 char *name;
 
@@ -11476,14 +13420,14 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::SwiftName; }
 };
 
-class SwiftNewTypeAttr : public InheritableAttr {
+class CLANG_ABI SwiftNewTypeAttr : public InheritableAttr {
 public:
   enum NewtypeKind {
     NK_Struct,
     NK_Enum
   };
 private:
-  NewtypeKind newtypeKind;
+  SwiftNewTypeAttr::NewtypeKind newtypeKind;
 
 public:
   enum Spelling {
@@ -11494,14 +13438,14 @@ public:
   };
 
   // Factory methods
-  static SwiftNewTypeAttr *CreateImplicit(ASTContext &Ctx, NewtypeKind NewtypeKind, const AttributeCommonInfo &CommonInfo);
-  static SwiftNewTypeAttr *Create(ASTContext &Ctx, NewtypeKind NewtypeKind, const AttributeCommonInfo &CommonInfo);
-  static SwiftNewTypeAttr *CreateImplicit(ASTContext &Ctx, NewtypeKind NewtypeKind, SourceRange Range = {}, Spelling S = GNU_swift_newtype);
-  static SwiftNewTypeAttr *Create(ASTContext &Ctx, NewtypeKind NewtypeKind, SourceRange Range = {}, Spelling S = GNU_swift_newtype);
+  static SwiftNewTypeAttr *CreateImplicit(ASTContext &Ctx, SwiftNewTypeAttr::NewtypeKind NewtypeKind, const AttributeCommonInfo &CommonInfo);
+  static SwiftNewTypeAttr *Create(ASTContext &Ctx, SwiftNewTypeAttr::NewtypeKind NewtypeKind, const AttributeCommonInfo &CommonInfo);
+  static SwiftNewTypeAttr *CreateImplicit(ASTContext &Ctx, SwiftNewTypeAttr::NewtypeKind NewtypeKind, SourceRange Range = {}, Spelling S = GNU_swift_newtype);
+  static SwiftNewTypeAttr *Create(ASTContext &Ctx, SwiftNewTypeAttr::NewtypeKind NewtypeKind, SourceRange Range = {}, Spelling S = GNU_swift_newtype);
 
   // Constructors
   SwiftNewTypeAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
-              , NewtypeKind NewtypeKind
+              , SwiftNewTypeAttr::NewtypeKind NewtypeKind
              );
 
   SwiftNewTypeAttr *clone(ASTContext &C) const;
@@ -11509,18 +13453,18 @@ public:
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
   Spelling getSemanticSpelling() const;
-  NewtypeKind getNewtypeKind() const {
+  SwiftNewTypeAttr::NewtypeKind getNewtypeKind() const {
     return newtypeKind;
   }
 
-  static bool ConvertStrToNewtypeKind(StringRef Val, NewtypeKind &Out);
-  static const char *ConvertNewtypeKindToStr(NewtypeKind Val);
+  static bool ConvertStrToNewtypeKind(StringRef Val, SwiftNewTypeAttr::NewtypeKind &Out);
+  static const char *ConvertNewtypeKindToStr(SwiftNewTypeAttr::NewtypeKind Val);
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::SwiftNewType; }
 };
 
-class SwiftObjCMembersAttr : public Attr {
+class CLANG_ABI SwiftObjCMembersAttr : public Attr {
 public:
   // Factory methods
   static SwiftObjCMembersAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
@@ -11541,7 +13485,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::SwiftObjCMembers; }
 };
 
-class SwiftPrivateAttr : public InheritableAttr {
+class CLANG_ABI SwiftPrivateAttr : public InheritableAttr {
 public:
   // Factory methods
   static SwiftPrivateAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
@@ -11562,12 +13506,108 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::SwiftPrivate; }
 };
 
-class SysVABIAttr : public InheritableAttr {
+class CLANG_ABI SwiftVersionedAdditionAttr : public Attr {
+VersionTuple version;
+
+
+Attr * additionalAttr;
+
+bool isReplacedByActive;
+
+public:
+  // Factory methods
+  static SwiftVersionedAdditionAttr *CreateImplicit(ASTContext &Ctx, VersionTuple Version, Attr * AdditionalAttr, bool IsReplacedByActive, const AttributeCommonInfo &CommonInfo);
+  static SwiftVersionedAdditionAttr *Create(ASTContext &Ctx, VersionTuple Version, Attr * AdditionalAttr, bool IsReplacedByActive, const AttributeCommonInfo &CommonInfo);
+  static SwiftVersionedAdditionAttr *CreateImplicit(ASTContext &Ctx, VersionTuple Version, Attr * AdditionalAttr, bool IsReplacedByActive, SourceRange Range = {});
+  static SwiftVersionedAdditionAttr *Create(ASTContext &Ctx, VersionTuple Version, Attr * AdditionalAttr, bool IsReplacedByActive, SourceRange Range = {});
+
+  // Constructors
+  SwiftVersionedAdditionAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+              , VersionTuple Version
+              , Attr * AdditionalAttr
+              , bool IsReplacedByActive
+             );
+
+  SwiftVersionedAdditionAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+  VersionTuple getVersion() const {
+    return version;
+  }
+  void setVersion(ASTContext &C, VersionTuple V) {
+    version = V;
+  }
+
+  Attr * getAdditionalAttr() const {
+    return additionalAttr;
+  }
+
+  bool getIsReplacedByActive() const {
+    return isReplacedByActive;
+  }
+
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::SwiftVersionedAddition; }
+};
+
+class CLANG_ABI SwiftVersionedRemovalAttr : public Attr {
+VersionTuple version;
+
+
+unsigned rawKind;
+
+bool isReplacedByActive;
+
+public:
+  // Factory methods
+  static SwiftVersionedRemovalAttr *CreateImplicit(ASTContext &Ctx, VersionTuple Version, unsigned RawKind, bool IsReplacedByActive, const AttributeCommonInfo &CommonInfo);
+  static SwiftVersionedRemovalAttr *Create(ASTContext &Ctx, VersionTuple Version, unsigned RawKind, bool IsReplacedByActive, const AttributeCommonInfo &CommonInfo);
+  static SwiftVersionedRemovalAttr *CreateImplicit(ASTContext &Ctx, VersionTuple Version, unsigned RawKind, bool IsReplacedByActive, SourceRange Range = {});
+  static SwiftVersionedRemovalAttr *Create(ASTContext &Ctx, VersionTuple Version, unsigned RawKind, bool IsReplacedByActive, SourceRange Range = {});
+
+  // Constructors
+  SwiftVersionedRemovalAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+              , VersionTuple Version
+              , unsigned RawKind
+              , bool IsReplacedByActive
+             );
+
+  SwiftVersionedRemovalAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+  VersionTuple getVersion() const {
+    return version;
+  }
+  void setVersion(ASTContext &C, VersionTuple V) {
+    version = V;
+  }
+
+  unsigned getRawKind() const {
+    return rawKind;
+  }
+
+  bool getIsReplacedByActive() const {
+    return isReplacedByActive;
+  }
+
+
+    attr::Kind getAttrKindToRemove() const {
+      return static_cast<attr::Kind>(getRawKind());
+    }
+  
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::SwiftVersionedRemoval; }
+};
+
+class CLANG_ABI SysVABIAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_sysv_abi = 0,
     CXX11_gnu_sysv_abi = 1,
-    C2x_gnu_sysv_abi = 2,
+    C23_gnu_sysv_abi = 2,
   SpellingNotCalculated = 15
 
   };
@@ -11591,7 +13631,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::SysVABI; }
 };
 
-class TLSModelAttr : public InheritableAttr {
+class CLANG_ABI TLSModelAttr : public InheritableAttr {
 unsigned modelLength;
 char *model;
 
@@ -11599,7 +13639,7 @@ public:
   enum Spelling {
     GNU_tls_model = 0,
     CXX11_gnu_tls_model = 1,
-    C2x_gnu_tls_model = 2,
+    C23_gnu_tls_model = 2,
   SpellingNotCalculated = 15
 
   };
@@ -11637,7 +13677,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::TLSModel; }
 };
 
-class TargetAttr : public InheritableAttr {
+class CLANG_ABI TargetAttr : public InheritableAttr {
 unsigned featuresStrLength;
 char *featuresStr;
 
@@ -11645,7 +13685,7 @@ public:
   enum Spelling {
     GNU_target = 0,
     CXX11_gnu_target = 1,
-    C2x_gnu_target = 2,
+    C23_gnu_target = 2,
   SpellingNotCalculated = 15
 
   };
@@ -11679,35 +13719,30 @@ public:
   }
 
 
-    StringRef getArchitecture() const {
+    std::optional<StringRef> getX86Architecture() const {
       StringRef Features = getFeaturesStr();
-      if (Features == "default") return {};
-
-      SmallVector<StringRef, 1> AttrFeatures;
-      Features.split(AttrFeatures, ",");
-
-      for (auto &Feature : AttrFeatures) {
+      SmallVector<StringRef, 4> AttrFeatures;
+      Features.split(AttrFeatures, ',');
+      for (StringRef Feature : AttrFeatures) {
         Feature = Feature.trim();
-        if (Feature.startswith("arch="))
+        if (Feature.starts_with("arch="))
           return Feature.drop_front(sizeof("arch=") - 1);
       }
-      return "";
+      return std::nullopt;
     }
 
     // Gets the list of features as simple string-refs with no +/- or 'no-'.
     // Only adds the items to 'Out' that are additions.
-    void getAddedFeatures(llvm::SmallVectorImpl<StringRef> &Out) const {
+    void getX86AddedFeatures(llvm::SmallVectorImpl<StringRef> &Out) const {
+      if (isDefaultVersion())
+        return;
       StringRef Features = getFeaturesStr();
-      if (Features == "default") return;
-
-      SmallVector<StringRef, 1> AttrFeatures;
-      Features.split(AttrFeatures, ",");
-
+      SmallVector<StringRef, 4> AttrFeatures;
+      Features.split(AttrFeatures, ',');
       for (auto &Feature : AttrFeatures) {
         Feature = Feature.trim();
-
-        if (!Feature.startswith("no-") && !Feature.startswith("arch=") &&
-            !Feature.startswith("fpmath=") && !Feature.startswith("tune="))
+        if (!Feature.starts_with("no-") && !Feature.starts_with("arch=") &&
+            !Feature.starts_with("fpmath=") && !Feature.starts_with("tune="))
           Out.push_back(Feature);
       }
     }
@@ -11718,7 +13753,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Target; }
 };
 
-class TargetClonesAttr : public InheritableAttr {
+class CLANG_ABI TargetClonesAttr : public InheritableAttr {
   unsigned featuresStrs_Size;
   StringRef *featuresStrs_;
 
@@ -11726,7 +13761,7 @@ public:
   enum Spelling {
     GNU_target_clones = 0,
     CXX11_gnu_target_clones = 1,
-    C2x_gnu_target_clones = 2,
+    C23_gnu_target_clones = 2,
   SpellingNotCalculated = 15
 
   };
@@ -11759,6 +13794,40 @@ public:
     StringRef getFeatureStr(unsigned Index) const {
       return *(featuresStrs_begin() + Index);
     }
+
+    bool isDefaultVersion(unsigned Index) const {
+      return getFeatureStr(Index) == "default";
+    }
+
+    void getFeatures(llvm::SmallVectorImpl<StringRef> &Out,
+                     unsigned Index, char Delim = '+') const {
+      if (isDefaultVersion(Index))
+        return;
+      StringRef Features = getFeatureStr(Index);
+      SmallVector<StringRef, 4> AttrFeatures;
+      Features.split(AttrFeatures, Delim);
+      for (StringRef Feature : AttrFeatures) {
+        Feature = Feature.trim();
+        Out.push_back(Feature);
+      }
+    }
+
+    std::optional<StringRef> getX86Architecture(unsigned Index) const {
+      StringRef Feature = getFeatureStr(Index);
+      if (Feature.starts_with("arch="))
+        return Feature.drop_front(sizeof("arch=") - 1);
+      return std::nullopt;
+    }
+
+    void getX86Feature(llvm::SmallVectorImpl<StringRef> &Out,
+                       unsigned Index) const {
+      if (isDefaultVersion(Index))
+        return;
+      if (getX86Architecture(Index))
+        return;
+      Out.push_back(getFeatureStr(Index));
+    }
+
     // Given an index into the 'featuresStrs' sequence, compute a unique
     // ID to be used with function name mangling for the associated variant.
     // This mapping is necessary due to a requirement that the mangling ID
@@ -11790,7 +13859,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::TargetClones; }
 };
 
-class TargetVersionAttr : public InheritableAttr {
+class CLANG_ABI TargetVersionAttr : public InheritableAttr {
 unsigned namesStrLength;
 char *namesStr;
 
@@ -11798,7 +13867,7 @@ public:
   enum Spelling {
     GNU_target_version = 0,
     CXX11_gnu_target_version = 1,
-    C2x_gnu_target_version = 2,
+    C23_gnu_target_version = 2,
   SpellingNotCalculated = 15
 
   };
@@ -11833,17 +13902,17 @@ public:
 
 
     StringRef getName() const { return getNamesStr().trim(); }
-    bool isDefaultVersion() const {
-      return getName() == "default";
-    }
-    void getFeatures(llvm::SmallVectorImpl<StringRef> &Out) const {
-      if (isDefaultVersion()) return;
+
+    bool isDefaultVersion() const { return getName() == "default"; }
+
+    void getFeatures(llvm::SmallVectorImpl<StringRef> &Out,
+                     char Delim = '+') const {
+      if (isDefaultVersion())
+        return;
       StringRef Features = getName();
-
-      SmallVector<StringRef, 8> AttrFeatures;
-      Features.split(AttrFeatures, "+");
-
-      for (auto &Feature : AttrFeatures) {
+      SmallVector<StringRef, 4> AttrFeatures;
+      Features.split(AttrFeatures, Delim);
+      for (StringRef Feature : AttrFeatures) {
         Feature = Feature.trim();
         Out.push_back(Feature);
       }
@@ -11853,14 +13922,14 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::TargetVersion; }
 };
 
-class TestTypestateAttr : public InheritableAttr {
+class CLANG_ABI TestTypestateAttr : public InheritableAttr {
 public:
   enum ConsumedState {
     Consumed,
     Unconsumed
   };
 private:
-  ConsumedState testState;
+  TestTypestateAttr::ConsumedState testState;
 
 public:
   enum Spelling {
@@ -11871,37 +13940,37 @@ public:
   };
 
   // Factory methods
-  static TestTypestateAttr *CreateImplicit(ASTContext &Ctx, ConsumedState TestState, const AttributeCommonInfo &CommonInfo);
-  static TestTypestateAttr *Create(ASTContext &Ctx, ConsumedState TestState, const AttributeCommonInfo &CommonInfo);
-  static TestTypestateAttr *CreateImplicit(ASTContext &Ctx, ConsumedState TestState, SourceRange Range = {}, Spelling S = GNU_test_typestate);
-  static TestTypestateAttr *Create(ASTContext &Ctx, ConsumedState TestState, SourceRange Range = {}, Spelling S = GNU_test_typestate);
+  static TestTypestateAttr *CreateImplicit(ASTContext &Ctx, TestTypestateAttr::ConsumedState TestState, const AttributeCommonInfo &CommonInfo);
+  static TestTypestateAttr *Create(ASTContext &Ctx, TestTypestateAttr::ConsumedState TestState, const AttributeCommonInfo &CommonInfo);
+  static TestTypestateAttr *CreateImplicit(ASTContext &Ctx, TestTypestateAttr::ConsumedState TestState, SourceRange Range = {}, Spelling S = GNU_test_typestate);
+  static TestTypestateAttr *Create(ASTContext &Ctx, TestTypestateAttr::ConsumedState TestState, SourceRange Range = {}, Spelling S = GNU_test_typestate);
 
   // Constructors
   TestTypestateAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
-              , ConsumedState TestState
+              , TestTypestateAttr::ConsumedState TestState
              );
 
   TestTypestateAttr *clone(ASTContext &C) const;
   void printPretty(raw_ostream &OS,
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
-  ConsumedState getTestState() const {
+  TestTypestateAttr::ConsumedState getTestState() const {
     return testState;
   }
 
-  static bool ConvertStrToConsumedState(StringRef Val, ConsumedState &Out);
-  static const char *ConvertConsumedStateToStr(ConsumedState Val);
+  static bool ConvertStrToConsumedState(StringRef Val, TestTypestateAttr::ConsumedState &Out);
+  static const char *ConvertConsumedStateToStr(TestTypestateAttr::ConsumedState Val);
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::TestTypestate; }
 };
 
-class ThisCallAttr : public InheritableAttr {
+class CLANG_ABI ThisCallAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_thiscall = 0,
     CXX11_gnu_thiscall = 1,
-    C2x_gnu_thiscall = 2,
+    C23_gnu_thiscall = 2,
     Keyword_thiscall = 3,
   SpellingNotCalculated = 15
 
@@ -11926,7 +13995,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::ThisCall; }
 };
 
-class ThreadAttr : public Attr {
+class CLANG_ABI ThreadAttr : public Attr {
 public:
   // Factory methods
   static ThreadAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
@@ -11947,12 +14016,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Thread; }
 };
 
-class TransparentUnionAttr : public InheritableAttr {
+class CLANG_ABI TransparentUnionAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_transparent_union = 0,
     CXX11_gnu_transparent_union = 1,
-    C2x_gnu_transparent_union = 2,
+    C23_gnu_transparent_union = 2,
   SpellingNotCalculated = 15
 
   };
@@ -11976,7 +14045,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::TransparentUnion; }
 };
 
-class TrivialABIAttr : public InheritableAttr {
+class CLANG_ABI TrivialABIAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_trivial_abi = 0,
@@ -12004,7 +14073,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::TrivialABI; }
 };
 
-class TryAcquireCapabilityAttr : public InheritableAttr {
+class CLANG_ABI TryAcquireCapabilityAttr : public InheritableAttr {
 Expr * successValue;
 
   unsigned args_Size;
@@ -12058,7 +14127,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::TryAcquireCapability; }
 };
 
-class TypeNonNullAttr : public TypeAttr {
+class CLANG_ABI TypeNonNullAttr : public TypeAttr {
 public:
   // Factory methods
   static TypeNonNullAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
@@ -12079,7 +14148,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::TypeNonNull; }
 };
 
-class TypeNullUnspecifiedAttr : public TypeAttr {
+class CLANG_ABI TypeNullUnspecifiedAttr : public TypeAttr {
 public:
   // Factory methods
   static TypeNullUnspecifiedAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
@@ -12100,7 +14169,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::TypeNullUnspecified; }
 };
 
-class TypeNullableAttr : public TypeAttr {
+class CLANG_ABI TypeNullableAttr : public InheritableAttr {
 public:
   // Factory methods
   static TypeNullableAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
@@ -12121,7 +14190,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::TypeNullable; }
 };
 
-class TypeNullableResultAttr : public TypeAttr {
+class CLANG_ABI TypeNullableResultAttr : public TypeAttr {
 public:
   // Factory methods
   static TypeNullableResultAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
@@ -12142,7 +14211,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::TypeNullableResult; }
 };
 
-class TypeTagForDatatypeAttr : public InheritableAttr {
+class CLANG_ABI TypeTagForDatatypeAttr : public InheritableAttr {
 IdentifierInfo * argumentKind;
 
 TypeSourceInfo * matchingCType;
@@ -12155,7 +14224,7 @@ public:
   enum Spelling {
     GNU_type_tag_for_datatype = 0,
     CXX11_clang_type_tag_for_datatype = 1,
-    C2x_clang_type_tag_for_datatype = 2,
+    C23_clang_type_tag_for_datatype = 2,
   SpellingNotCalculated = 15
 
   };
@@ -12201,7 +14270,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::TypeTagForDatatype; }
 };
 
-class TypeVisibilityAttr : public InheritableAttr {
+class CLANG_ABI TypeVisibilityAttr : public InheritableAttr {
 public:
   enum VisibilityType {
     Default,
@@ -12209,44 +14278,44 @@ public:
     Protected
   };
 private:
-  VisibilityType visibility;
+  TypeVisibilityAttr::VisibilityType visibility;
 
 public:
   enum Spelling {
     GNU_type_visibility = 0,
     CXX11_clang_type_visibility = 1,
-    C2x_clang_type_visibility = 2,
+    C23_clang_type_visibility = 2,
   SpellingNotCalculated = 15
 
   };
 
   // Factory methods
-  static TypeVisibilityAttr *CreateImplicit(ASTContext &Ctx, VisibilityType Visibility, const AttributeCommonInfo &CommonInfo);
-  static TypeVisibilityAttr *Create(ASTContext &Ctx, VisibilityType Visibility, const AttributeCommonInfo &CommonInfo);
-  static TypeVisibilityAttr *CreateImplicit(ASTContext &Ctx, VisibilityType Visibility, SourceRange Range = {}, Spelling S = GNU_type_visibility);
-  static TypeVisibilityAttr *Create(ASTContext &Ctx, VisibilityType Visibility, SourceRange Range = {}, Spelling S = GNU_type_visibility);
+  static TypeVisibilityAttr *CreateImplicit(ASTContext &Ctx, TypeVisibilityAttr::VisibilityType Visibility, const AttributeCommonInfo &CommonInfo);
+  static TypeVisibilityAttr *Create(ASTContext &Ctx, TypeVisibilityAttr::VisibilityType Visibility, const AttributeCommonInfo &CommonInfo);
+  static TypeVisibilityAttr *CreateImplicit(ASTContext &Ctx, TypeVisibilityAttr::VisibilityType Visibility, SourceRange Range = {}, Spelling S = GNU_type_visibility);
+  static TypeVisibilityAttr *Create(ASTContext &Ctx, TypeVisibilityAttr::VisibilityType Visibility, SourceRange Range = {}, Spelling S = GNU_type_visibility);
 
   // Constructors
   TypeVisibilityAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
-              , VisibilityType Visibility
+              , TypeVisibilityAttr::VisibilityType Visibility
              );
 
   TypeVisibilityAttr *clone(ASTContext &C) const;
   void printPretty(raw_ostream &OS,
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
-  VisibilityType getVisibility() const {
+  TypeVisibilityAttr::VisibilityType getVisibility() const {
     return visibility;
   }
 
-  static bool ConvertStrToVisibilityType(StringRef Val, VisibilityType &Out);
-  static const char *ConvertVisibilityTypeToStr(VisibilityType Val);
+  static bool ConvertStrToVisibilityType(StringRef Val, TypeVisibilityAttr::VisibilityType &Out);
+  static const char *ConvertVisibilityTypeToStr(TypeVisibilityAttr::VisibilityType Val);
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::TypeVisibility; }
 };
 
-class UPtrAttr : public TypeAttr {
+class CLANG_ABI UPtrAttr : public TypeAttr {
 public:
   // Factory methods
   static UPtrAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
@@ -12267,7 +14336,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::UPtr; }
 };
 
-class UnavailableAttr : public InheritableAttr {
+class CLANG_ABI UnavailableAttr : public InheritableAttr {
 unsigned messageLength;
 char *message;
 
@@ -12281,22 +14350,22 @@ public:
     IR_ARCFieldWithOwnership
   };
 private:
-  ImplicitReason implicitReason;
+  UnavailableAttr::ImplicitReason implicitReason;
 
 public:
   enum Spelling {
     GNU_unavailable = 0,
     CXX11_clang_unavailable = 1,
-    C2x_clang_unavailable = 2,
+    C23_clang_unavailable = 2,
   SpellingNotCalculated = 15
 
   };
 
   // Factory methods
-  static UnavailableAttr *CreateImplicit(ASTContext &Ctx, llvm::StringRef Message, ImplicitReason ImplicitReason, const AttributeCommonInfo &CommonInfo);
-  static UnavailableAttr *Create(ASTContext &Ctx, llvm::StringRef Message, ImplicitReason ImplicitReason, const AttributeCommonInfo &CommonInfo);
-  static UnavailableAttr *CreateImplicit(ASTContext &Ctx, llvm::StringRef Message, ImplicitReason ImplicitReason, SourceRange Range = {}, Spelling S = GNU_unavailable);
-  static UnavailableAttr *Create(ASTContext &Ctx, llvm::StringRef Message, ImplicitReason ImplicitReason, SourceRange Range = {}, Spelling S = GNU_unavailable);
+  static UnavailableAttr *CreateImplicit(ASTContext &Ctx, llvm::StringRef Message, UnavailableAttr::ImplicitReason ImplicitReason, const AttributeCommonInfo &CommonInfo);
+  static UnavailableAttr *Create(ASTContext &Ctx, llvm::StringRef Message, UnavailableAttr::ImplicitReason ImplicitReason, const AttributeCommonInfo &CommonInfo);
+  static UnavailableAttr *CreateImplicit(ASTContext &Ctx, llvm::StringRef Message, UnavailableAttr::ImplicitReason ImplicitReason, SourceRange Range = {}, Spelling S = GNU_unavailable);
+  static UnavailableAttr *Create(ASTContext &Ctx, llvm::StringRef Message, UnavailableAttr::ImplicitReason ImplicitReason, SourceRange Range = {}, Spelling S = GNU_unavailable);
   static UnavailableAttr *CreateImplicit(ASTContext &Ctx, llvm::StringRef Message, const AttributeCommonInfo &CommonInfo);
   static UnavailableAttr *Create(ASTContext &Ctx, llvm::StringRef Message, const AttributeCommonInfo &CommonInfo);
   static UnavailableAttr *CreateImplicit(ASTContext &Ctx, llvm::StringRef Message, SourceRange Range = {}, Spelling S = GNU_unavailable);
@@ -12305,7 +14374,7 @@ public:
   // Constructors
   UnavailableAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
               , llvm::StringRef Message
-              , ImplicitReason ImplicitReason
+              , UnavailableAttr::ImplicitReason ImplicitReason
              );
   UnavailableAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
               , llvm::StringRef Message
@@ -12330,7 +14399,7 @@ public:
       std::memcpy(this->message, S.data(), messageLength);
   }
 
-  ImplicitReason getImplicitReason() const {
+  UnavailableAttr::ImplicitReason getImplicitReason() const {
     return implicitReason;
   }
 
@@ -12339,7 +14408,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Unavailable; }
 };
 
-class UninitializedAttr : public InheritableAttr {
+class CLANG_ABI UninitializedAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_uninitialized = 0,
@@ -12367,11 +14436,11 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Uninitialized; }
 };
 
-class UnlikelyAttr : public StmtAttr {
+class CLANG_ABI UnlikelyAttr : public StmtAttr {
 public:
   enum Spelling {
     CXX11_unlikely = 0,
-    C2x_clang_unlikely = 1,
+    C23_clang_unlikely = 1,
   SpellingNotCalculated = 15
 
   };
@@ -12395,12 +14464,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Unlikely; }
 };
 
-class UnsafeBufferUsageAttr : public InheritableAttr {
+class CLANG_ABI UnsafeBufferUsageAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_unsafe_buffer_usage = 0,
     CXX11_clang_unsafe_buffer_usage = 1,
-    C2x_clang_unsafe_buffer_usage = 2,
+    C23_clang_unsafe_buffer_usage = 2,
   SpellingNotCalculated = 15
 
   };
@@ -12424,14 +14493,14 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::UnsafeBufferUsage; }
 };
 
-class UnusedAttr : public InheritableAttr {
+class CLANG_ABI UnusedAttr : public InheritableAttr {
 public:
   enum Spelling {
     CXX11_maybe_unused = 0,
     GNU_unused = 1,
     CXX11_gnu_unused = 2,
-    C2x_gnu_unused = 3,
-    C2x_maybe_unused = 4,
+    C23_gnu_unused = 3,
+    C23_maybe_unused = 4,
   SpellingNotCalculated = 15
 
   };
@@ -12456,7 +14525,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Unused; }
 };
 
-class UseHandleAttr : public InheritableParamAttr {
+class CLANG_ABI UseHandleAttr : public InheritableParamAttr {
 unsigned handleTypeLength;
 char *handleType;
 
@@ -12464,7 +14533,7 @@ public:
   enum Spelling {
     GNU_use_handle = 0,
     CXX11_clang_use_handle = 1,
-    C2x_clang_use_handle = 2,
+    C23_clang_use_handle = 2,
   SpellingNotCalculated = 15
 
   };
@@ -12502,12 +14571,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::UseHandle; }
 };
 
-class UsedAttr : public InheritableAttr {
+class CLANG_ABI UsedAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_used = 0,
     CXX11_gnu_used = 1,
-    C2x_gnu_used = 2,
+    C23_gnu_used = 2,
   SpellingNotCalculated = 15
 
   };
@@ -12531,7 +14600,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Used; }
 };
 
-class UsingIfExistsAttr : public InheritableAttr {
+class CLANG_ABI UsingIfExistsAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_using_if_exists = 0,
@@ -12559,7 +14628,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::UsingIfExists; }
 };
 
-class UuidAttr : public InheritableAttr {
+class CLANG_ABI UuidAttr : public InheritableAttr {
 unsigned guidLength;
 char *guid;
 
@@ -12618,7 +14687,98 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Uuid; }
 };
 
-class VecReturnAttr : public InheritableAttr {
+class CLANG_ABI VTablePointerAuthenticationAttr : public InheritableAttr {
+public:
+  enum VPtrAuthKeyType {
+    DefaultKey,
+    NoKey,
+    ProcessDependent,
+    ProcessIndependent
+  };
+private:
+  VTablePointerAuthenticationAttr::VPtrAuthKeyType key;
+
+public:
+  enum AddressDiscriminationMode {
+    DefaultAddressDiscrimination,
+    NoAddressDiscrimination,
+    AddressDiscrimination
+  };
+private:
+  VTablePointerAuthenticationAttr::AddressDiscriminationMode addressDiscrimination;
+
+public:
+  enum ExtraDiscrimination {
+    DefaultExtraDiscrimination,
+    NoExtraDiscrimination,
+    TypeDiscrimination,
+    CustomDiscrimination
+  };
+private:
+  VTablePointerAuthenticationAttr::ExtraDiscrimination extraDiscrimination;
+
+int customDiscriminationValue;
+
+public:
+  enum Spelling {
+    GNU_ptrauth_vtable_pointer = 0,
+    CXX11_clang_ptrauth_vtable_pointer = 1,
+    C23_clang_ptrauth_vtable_pointer = 2,
+  SpellingNotCalculated = 15
+
+  };
+
+  // Factory methods
+  static VTablePointerAuthenticationAttr *CreateImplicit(ASTContext &Ctx, VTablePointerAuthenticationAttr::VPtrAuthKeyType Key, VTablePointerAuthenticationAttr::AddressDiscriminationMode AddressDiscrimination, VTablePointerAuthenticationAttr::ExtraDiscrimination ExtraDiscrimination, int CustomDiscriminationValue, const AttributeCommonInfo &CommonInfo);
+  static VTablePointerAuthenticationAttr *Create(ASTContext &Ctx, VTablePointerAuthenticationAttr::VPtrAuthKeyType Key, VTablePointerAuthenticationAttr::AddressDiscriminationMode AddressDiscrimination, VTablePointerAuthenticationAttr::ExtraDiscrimination ExtraDiscrimination, int CustomDiscriminationValue, const AttributeCommonInfo &CommonInfo);
+  static VTablePointerAuthenticationAttr *CreateImplicit(ASTContext &Ctx, VTablePointerAuthenticationAttr::VPtrAuthKeyType Key, VTablePointerAuthenticationAttr::AddressDiscriminationMode AddressDiscrimination, VTablePointerAuthenticationAttr::ExtraDiscrimination ExtraDiscrimination, int CustomDiscriminationValue, SourceRange Range = {}, Spelling S = GNU_ptrauth_vtable_pointer);
+  static VTablePointerAuthenticationAttr *Create(ASTContext &Ctx, VTablePointerAuthenticationAttr::VPtrAuthKeyType Key, VTablePointerAuthenticationAttr::AddressDiscriminationMode AddressDiscrimination, VTablePointerAuthenticationAttr::ExtraDiscrimination ExtraDiscrimination, int CustomDiscriminationValue, SourceRange Range = {}, Spelling S = GNU_ptrauth_vtable_pointer);
+
+  // Constructors
+  VTablePointerAuthenticationAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+              , VTablePointerAuthenticationAttr::VPtrAuthKeyType Key
+              , VTablePointerAuthenticationAttr::AddressDiscriminationMode AddressDiscrimination
+              , VTablePointerAuthenticationAttr::ExtraDiscrimination ExtraDiscrimination
+              , int CustomDiscriminationValue
+             );
+  VTablePointerAuthenticationAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
+              , VTablePointerAuthenticationAttr::VPtrAuthKeyType Key
+              , VTablePointerAuthenticationAttr::AddressDiscriminationMode AddressDiscrimination
+              , VTablePointerAuthenticationAttr::ExtraDiscrimination ExtraDiscrimination
+             );
+
+  VTablePointerAuthenticationAttr *clone(ASTContext &C) const;
+  void printPretty(raw_ostream &OS,
+                   const PrintingPolicy &Policy) const;
+  const char *getSpelling() const;
+  VTablePointerAuthenticationAttr::VPtrAuthKeyType getKey() const {
+    return key;
+  }
+
+  static bool ConvertStrToVPtrAuthKeyType(StringRef Val, VTablePointerAuthenticationAttr::VPtrAuthKeyType &Out);
+  static const char *ConvertVPtrAuthKeyTypeToStr(VTablePointerAuthenticationAttr::VPtrAuthKeyType Val);
+  VTablePointerAuthenticationAttr::AddressDiscriminationMode getAddressDiscrimination() const {
+    return addressDiscrimination;
+  }
+
+  static bool ConvertStrToAddressDiscriminationMode(StringRef Val, VTablePointerAuthenticationAttr::AddressDiscriminationMode &Out);
+  static const char *ConvertAddressDiscriminationModeToStr(VTablePointerAuthenticationAttr::AddressDiscriminationMode Val);
+  VTablePointerAuthenticationAttr::ExtraDiscrimination getExtraDiscrimination() const {
+    return extraDiscrimination;
+  }
+
+  static bool ConvertStrToExtraDiscrimination(StringRef Val, VTablePointerAuthenticationAttr::ExtraDiscrimination &Out);
+  static const char *ConvertExtraDiscriminationToStr(VTablePointerAuthenticationAttr::ExtraDiscrimination Val);
+  int getCustomDiscriminationValue() const {
+    return customDiscriminationValue;
+  }
+
+
+
+  static bool classof(const Attr *A) { return A->getKind() == attr::VTablePointerAuthentication; }
+};
+
+class CLANG_ABI VecReturnAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_vecreturn = 0,
@@ -12646,7 +14806,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::VecReturn; }
 };
 
-class VecTypeHintAttr : public InheritableAttr {
+class CLANG_ABI VecTypeHintAttr : public InheritableAttr {
 TypeSourceInfo * typeHint;
 
 public:
@@ -12676,12 +14836,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::VecTypeHint; }
 };
 
-class VectorCallAttr : public InheritableAttr {
+class CLANG_ABI VectorCallAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_vectorcall = 0,
     CXX11_clang_vectorcall = 1,
-    C2x_clang_vectorcall = 2,
+    C23_clang_vectorcall = 2,
     Keyword_vectorcall = 3,
   SpellingNotCalculated = 15
 
@@ -12706,7 +14866,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::VectorCall; }
 };
 
-class VisibilityAttr : public InheritableAttr {
+class CLANG_ABI VisibilityAttr : public InheritableAttr {
 public:
   enum VisibilityType {
     Default,
@@ -12714,49 +14874,49 @@ public:
     Protected
   };
 private:
-  VisibilityType visibility;
+  VisibilityAttr::VisibilityType visibility;
 
 public:
   enum Spelling {
     GNU_visibility = 0,
     CXX11_gnu_visibility = 1,
-    C2x_gnu_visibility = 2,
+    C23_gnu_visibility = 2,
   SpellingNotCalculated = 15
 
   };
 
   // Factory methods
-  static VisibilityAttr *CreateImplicit(ASTContext &Ctx, VisibilityType Visibility, const AttributeCommonInfo &CommonInfo);
-  static VisibilityAttr *Create(ASTContext &Ctx, VisibilityType Visibility, const AttributeCommonInfo &CommonInfo);
-  static VisibilityAttr *CreateImplicit(ASTContext &Ctx, VisibilityType Visibility, SourceRange Range = {}, Spelling S = GNU_visibility);
-  static VisibilityAttr *Create(ASTContext &Ctx, VisibilityType Visibility, SourceRange Range = {}, Spelling S = GNU_visibility);
+  static VisibilityAttr *CreateImplicit(ASTContext &Ctx, VisibilityAttr::VisibilityType Visibility, const AttributeCommonInfo &CommonInfo);
+  static VisibilityAttr *Create(ASTContext &Ctx, VisibilityAttr::VisibilityType Visibility, const AttributeCommonInfo &CommonInfo);
+  static VisibilityAttr *CreateImplicit(ASTContext &Ctx, VisibilityAttr::VisibilityType Visibility, SourceRange Range = {}, Spelling S = GNU_visibility);
+  static VisibilityAttr *Create(ASTContext &Ctx, VisibilityAttr::VisibilityType Visibility, SourceRange Range = {}, Spelling S = GNU_visibility);
 
   // Constructors
   VisibilityAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
-              , VisibilityType Visibility
+              , VisibilityAttr::VisibilityType Visibility
              );
 
   VisibilityAttr *clone(ASTContext &C) const;
   void printPretty(raw_ostream &OS,
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
-  VisibilityType getVisibility() const {
+  VisibilityAttr::VisibilityType getVisibility() const {
     return visibility;
   }
 
-  static bool ConvertStrToVisibilityType(StringRef Val, VisibilityType &Out);
-  static const char *ConvertVisibilityTypeToStr(VisibilityType Val);
+  static bool ConvertStrToVisibilityType(StringRef Val, VisibilityAttr::VisibilityType &Out);
+  static const char *ConvertVisibilityTypeToStr(VisibilityAttr::VisibilityType Val);
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::Visibility; }
 };
 
-class WarnUnusedAttr : public InheritableAttr {
+class CLANG_ABI WarnUnusedAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_warn_unused = 0,
     CXX11_gnu_warn_unused = 1,
-    C2x_gnu_warn_unused = 2,
+    C23_gnu_warn_unused = 2,
   SpellingNotCalculated = 15
 
   };
@@ -12780,18 +14940,18 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::WarnUnused; }
 };
 
-class WarnUnusedResultAttr : public InheritableAttr {
+class CLANG_ABI WarnUnusedResultAttr : public InheritableAttr {
 unsigned messageLength;
 char *message;
 
 public:
   enum Spelling {
     CXX11_nodiscard = 0,
-    C2x_nodiscard = 1,
+    C23_nodiscard = 1,
     CXX11_clang_warn_unused_result = 2,
     GNU_warn_unused_result = 3,
     CXX11_gnu_warn_unused_result = 4,
-    C2x_gnu_warn_unused_result = 5,
+    C23_gnu_warn_unused_result = 5,
   SpellingNotCalculated = 15
 
   };
@@ -12838,12 +14998,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::WarnUnusedResult; }
 };
 
-class WeakAttr : public InheritableAttr {
+class CLANG_ABI WeakAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_weak = 0,
     CXX11_gnu_weak = 1,
-    C2x_gnu_weak = 2,
+    C23_gnu_weak = 2,
   SpellingNotCalculated = 15
 
   };
@@ -12867,12 +15027,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::Weak; }
 };
 
-class WeakImportAttr : public InheritableAttr {
+class CLANG_ABI WeakImportAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_weak_import = 0,
     CXX11_clang_weak_import = 1,
-    C2x_clang_weak_import = 2,
+    C23_clang_weak_import = 2,
   SpellingNotCalculated = 15
 
   };
@@ -12896,7 +15056,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::WeakImport; }
 };
 
-class WeakRefAttr : public InheritableAttr {
+class CLANG_ABI WeakRefAttr : public InheritableAttr {
 unsigned aliaseeLength;
 char *aliasee;
 
@@ -12904,7 +15064,7 @@ public:
   enum Spelling {
     GNU_weakref = 0,
     CXX11_gnu_weakref = 1,
-    C2x_gnu_weakref = 2,
+    C23_gnu_weakref = 2,
   SpellingNotCalculated = 15
 
   };
@@ -12944,7 +15104,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::WeakRef; }
 };
 
-class WebAssemblyExportNameAttr : public InheritableAttr {
+class CLANG_ABI WebAssemblyExportNameAttr : public InheritableAttr {
 unsigned exportNameLength;
 char *exportName;
 
@@ -12952,7 +15112,7 @@ public:
   enum Spelling {
     GNU_export_name = 0,
     CXX11_clang_export_name = 1,
-    C2x_clang_export_name = 2,
+    C23_clang_export_name = 2,
   SpellingNotCalculated = 15
 
   };
@@ -12990,7 +15150,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::WebAssemblyExportName; }
 };
 
-class WebAssemblyFuncrefAttr : public TypeAttr {
+class CLANG_ABI WebAssemblyFuncrefAttr : public TypeAttr {
 public:
   // Factory methods
   static WebAssemblyFuncrefAttr *CreateImplicit(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo);
@@ -13011,7 +15171,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::WebAssemblyFuncref; }
 };
 
-class WebAssemblyImportModuleAttr : public InheritableAttr {
+class CLANG_ABI WebAssemblyImportModuleAttr : public InheritableAttr {
 unsigned importModuleLength;
 char *importModule;
 
@@ -13019,7 +15179,7 @@ public:
   enum Spelling {
     GNU_import_module = 0,
     CXX11_clang_import_module = 1,
-    C2x_clang_import_module = 2,
+    C23_clang_import_module = 2,
   SpellingNotCalculated = 15
 
   };
@@ -13057,7 +15217,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::WebAssemblyImportModule; }
 };
 
-class WebAssemblyImportNameAttr : public InheritableAttr {
+class CLANG_ABI WebAssemblyImportNameAttr : public InheritableAttr {
 unsigned importNameLength;
 char *importName;
 
@@ -13065,7 +15225,7 @@ public:
   enum Spelling {
     GNU_import_name = 0,
     CXX11_clang_import_name = 1,
-    C2x_clang_import_name = 2,
+    C23_clang_import_name = 2,
   SpellingNotCalculated = 15
 
   };
@@ -13103,7 +15263,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::WebAssemblyImportName; }
 };
 
-class WorkGroupSizeHintAttr : public InheritableAttr {
+class CLANG_ABI WorkGroupSizeHintAttr : public InheritableAttr {
 unsigned xDim;
 
 unsigned yDim;
@@ -13145,12 +15305,12 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::WorkGroupSizeHint; }
 };
 
-class X86ForceAlignArgPointerAttr : public InheritableAttr {
+class CLANG_ABI X86ForceAlignArgPointerAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_force_align_arg_pointer = 0,
     CXX11_gnu_force_align_arg_pointer = 1,
-    C2x_gnu_force_align_arg_pointer = 2,
+    C23_gnu_force_align_arg_pointer = 2,
   SpellingNotCalculated = 15
 
   };
@@ -13174,15 +15334,15 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::X86ForceAlignArgPointer; }
 };
 
-class XRayInstrumentAttr : public InheritableAttr {
+class CLANG_ABI XRayInstrumentAttr : public InheritableAttr {
 public:
   enum Spelling {
     GNU_xray_always_instrument = 0,
     CXX11_clang_xray_always_instrument = 1,
-    C2x_clang_xray_always_instrument = 2,
+    C23_clang_xray_always_instrument = 2,
     GNU_xray_never_instrument = 3,
     CXX11_clang_xray_never_instrument = 4,
-    C2x_clang_xray_never_instrument = 5,
+    C23_clang_xray_never_instrument = 5,
   SpellingNotCalculated = 15
 
   };
@@ -13213,14 +15373,14 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::XRayInstrument; }
 };
 
-class XRayLogArgsAttr : public InheritableAttr {
+class CLANG_ABI XRayLogArgsAttr : public InheritableAttr {
 unsigned argumentCount;
 
 public:
   enum Spelling {
     GNU_xray_log_args = 0,
     CXX11_clang_xray_log_args = 1,
-    C2x_clang_xray_log_args = 2,
+    C23_clang_xray_log_args = 2,
   SpellingNotCalculated = 15
 
   };
@@ -13249,7 +15409,7 @@ public:
   static bool classof(const Attr *A) { return A->getKind() == attr::XRayLogArgs; }
 };
 
-class ZeroCallUsedRegsAttr : public InheritableAttr {
+class CLANG_ABI ZeroCallUsedRegsAttr : public InheritableAttr {
 public:
   enum ZeroCallUsedRegsKind {
     Skip,
@@ -13263,38 +15423,38 @@ public:
     All
   };
 private:
-  ZeroCallUsedRegsKind zeroCallUsedRegs;
+  ZeroCallUsedRegsAttr::ZeroCallUsedRegsKind zeroCallUsedRegs;
 
 public:
   enum Spelling {
     GNU_zero_call_used_regs = 0,
     CXX11_gnu_zero_call_used_regs = 1,
-    C2x_gnu_zero_call_used_regs = 2,
+    C23_gnu_zero_call_used_regs = 2,
   SpellingNotCalculated = 15
 
   };
 
   // Factory methods
-  static ZeroCallUsedRegsAttr *CreateImplicit(ASTContext &Ctx, ZeroCallUsedRegsKind ZeroCallUsedRegs, const AttributeCommonInfo &CommonInfo);
-  static ZeroCallUsedRegsAttr *Create(ASTContext &Ctx, ZeroCallUsedRegsKind ZeroCallUsedRegs, const AttributeCommonInfo &CommonInfo);
-  static ZeroCallUsedRegsAttr *CreateImplicit(ASTContext &Ctx, ZeroCallUsedRegsKind ZeroCallUsedRegs, SourceRange Range = {}, Spelling S = GNU_zero_call_used_regs);
-  static ZeroCallUsedRegsAttr *Create(ASTContext &Ctx, ZeroCallUsedRegsKind ZeroCallUsedRegs, SourceRange Range = {}, Spelling S = GNU_zero_call_used_regs);
+  static ZeroCallUsedRegsAttr *CreateImplicit(ASTContext &Ctx, ZeroCallUsedRegsAttr::ZeroCallUsedRegsKind ZeroCallUsedRegs, const AttributeCommonInfo &CommonInfo);
+  static ZeroCallUsedRegsAttr *Create(ASTContext &Ctx, ZeroCallUsedRegsAttr::ZeroCallUsedRegsKind ZeroCallUsedRegs, const AttributeCommonInfo &CommonInfo);
+  static ZeroCallUsedRegsAttr *CreateImplicit(ASTContext &Ctx, ZeroCallUsedRegsAttr::ZeroCallUsedRegsKind ZeroCallUsedRegs, SourceRange Range = {}, Spelling S = GNU_zero_call_used_regs);
+  static ZeroCallUsedRegsAttr *Create(ASTContext &Ctx, ZeroCallUsedRegsAttr::ZeroCallUsedRegsKind ZeroCallUsedRegs, SourceRange Range = {}, Spelling S = GNU_zero_call_used_regs);
 
   // Constructors
   ZeroCallUsedRegsAttr(ASTContext &Ctx, const AttributeCommonInfo &CommonInfo
-              , ZeroCallUsedRegsKind ZeroCallUsedRegs
+              , ZeroCallUsedRegsAttr::ZeroCallUsedRegsKind ZeroCallUsedRegs
              );
 
   ZeroCallUsedRegsAttr *clone(ASTContext &C) const;
   void printPretty(raw_ostream &OS,
                    const PrintingPolicy &Policy) const;
   const char *getSpelling() const;
-  ZeroCallUsedRegsKind getZeroCallUsedRegs() const {
+  ZeroCallUsedRegsAttr::ZeroCallUsedRegsKind getZeroCallUsedRegs() const {
     return zeroCallUsedRegs;
   }
 
-  static bool ConvertStrToZeroCallUsedRegsKind(StringRef Val, ZeroCallUsedRegsKind &Out);
-  static const char *ConvertZeroCallUsedRegsKindToStr(ZeroCallUsedRegsKind Val);
+  static bool ConvertStrToZeroCallUsedRegsKind(StringRef Val, ZeroCallUsedRegsAttr::ZeroCallUsedRegsKind &Out);
+  static const char *ConvertZeroCallUsedRegsKindToStr(ZeroCallUsedRegsAttr::ZeroCallUsedRegsKind Val);
 
 
   static bool classof(const Attr *A) { return A->getKind() == attr::ZeroCallUsedRegs; }

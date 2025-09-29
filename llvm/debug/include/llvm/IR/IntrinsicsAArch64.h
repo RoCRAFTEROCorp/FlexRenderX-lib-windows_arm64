@@ -8,13 +8,12 @@
 
 #ifndef LLVM_IR_INTRINSIC_AARCH64_ENUMS_H
 #define LLVM_IR_INTRINSIC_AARCH64_ENUMS_H
-
-namespace llvm {
-namespace Intrinsic {
+namespace llvm::Intrinsic {
 enum AARCH64Intrinsics : unsigned {
-// Enum values for intrinsics
-    aarch64_addg = 428,                              // llvm.aarch64.addg
+// Enum values for intrinsics.
+    aarch64_addg = 489,                              // llvm.aarch64.addg
     aarch64_break,                             // llvm.aarch64.break
+    aarch64_chkfeat,                           // llvm.aarch64.chkfeat
     aarch64_clrex,                             // llvm.aarch64.clrex
     aarch64_cls,                               // llvm.aarch64.cls
     aarch64_cls64,                             // llvm.aarch64.cls64
@@ -66,9 +65,13 @@ enum AARCH64Intrinsics : unsigned {
     aarch64_frint32z,                          // llvm.aarch64.frint32z
     aarch64_frint64x,                          // llvm.aarch64.frint64x
     aarch64_frint64z,                          // llvm.aarch64.frint64z
+    aarch64_gcspopm,                           // llvm.aarch64.gcspopm
+    aarch64_gcsss,                             // llvm.aarch64.gcsss
     aarch64_get_fpcr,                          // llvm.aarch64.get.fpcr
+    aarch64_get_fpsr,                          // llvm.aarch64.get.fpsr
     aarch64_gmi,                               // llvm.aarch64.gmi
     aarch64_hint,                              // llvm.aarch64.hint
+    aarch64_hlt,                               // llvm.aarch64.hlt
     aarch64_irg,                               // llvm.aarch64.irg
     aarch64_irg_sp,                            // llvm.aarch64.irg.sp
     aarch64_isb,                               // llvm.aarch64.isb
@@ -82,9 +85,6 @@ enum AARCH64Intrinsics : unsigned {
     aarch64_neon_abs,                          // llvm.aarch64.neon.abs
     aarch64_neon_addhn,                        // llvm.aarch64.neon.addhn
     aarch64_neon_addp,                         // llvm.aarch64.neon.addp
-    aarch64_neon_bfcvt,                        // llvm.aarch64.neon.bfcvt
-    aarch64_neon_bfcvtn,                       // llvm.aarch64.neon.bfcvtn
-    aarch64_neon_bfcvtn2,                      // llvm.aarch64.neon.bfcvtn2
     aarch64_neon_bfdot,                        // llvm.aarch64.neon.bfdot
     aarch64_neon_bfmlalb,                      // llvm.aarch64.neon.bfmlalb
     aarch64_neon_bfmlalt,                      // llvm.aarch64.neon.bfmlalt
@@ -95,6 +95,8 @@ enum AARCH64Intrinsics : unsigned {
     aarch64_neon_facgt,                        // llvm.aarch64.neon.facgt
     aarch64_neon_faddp,                        // llvm.aarch64.neon.faddp
     aarch64_neon_faddv,                        // llvm.aarch64.neon.faddv
+    aarch64_neon_famax,                        // llvm.aarch64.neon.famax
+    aarch64_neon_famin,                        // llvm.aarch64.neon.famin
     aarch64_neon_fcvtas,                       // llvm.aarch64.neon.fcvtas
     aarch64_neon_fcvtau,                       // llvm.aarch64.neon.fcvtau
     aarch64_neon_fcvtms,                       // llvm.aarch64.neon.fcvtms
@@ -123,6 +125,27 @@ enum AARCH64Intrinsics : unsigned {
     aarch64_neon_fmlsl,                        // llvm.aarch64.neon.fmlsl
     aarch64_neon_fmlsl2,                       // llvm.aarch64.neon.fmlsl2
     aarch64_neon_fmulx,                        // llvm.aarch64.neon.fmulx
+    aarch64_neon_fp8_cvtl1,                    // llvm.aarch64.neon.fp8.cvtl1
+    aarch64_neon_fp8_cvtl2,                    // llvm.aarch64.neon.fp8.cvtl2
+    aarch64_neon_fp8_fcvtn,                    // llvm.aarch64.neon.fp8.fcvtn
+    aarch64_neon_fp8_fcvtn2,                   // llvm.aarch64.neon.fp8.fcvtn2
+    aarch64_neon_fp8_fdot2,                    // llvm.aarch64.neon.fp8.fdot2
+    aarch64_neon_fp8_fdot2_lane,               // llvm.aarch64.neon.fp8.fdot2.lane
+    aarch64_neon_fp8_fdot4,                    // llvm.aarch64.neon.fp8.fdot4
+    aarch64_neon_fp8_fdot4_lane,               // llvm.aarch64.neon.fp8.fdot4.lane
+    aarch64_neon_fp8_fmlalb,                   // llvm.aarch64.neon.fp8.fmlalb
+    aarch64_neon_fp8_fmlalb_lane,              // llvm.aarch64.neon.fp8.fmlalb.lane
+    aarch64_neon_fp8_fmlallbb,                 // llvm.aarch64.neon.fp8.fmlallbb
+    aarch64_neon_fp8_fmlallbb_lane,            // llvm.aarch64.neon.fp8.fmlallbb.lane
+    aarch64_neon_fp8_fmlallbt,                 // llvm.aarch64.neon.fp8.fmlallbt
+    aarch64_neon_fp8_fmlallbt_lane,            // llvm.aarch64.neon.fp8.fmlallbt.lane
+    aarch64_neon_fp8_fmlalltb,                 // llvm.aarch64.neon.fp8.fmlalltb
+    aarch64_neon_fp8_fmlalltb_lane,            // llvm.aarch64.neon.fp8.fmlalltb.lane
+    aarch64_neon_fp8_fmlalltt,                 // llvm.aarch64.neon.fp8.fmlalltt
+    aarch64_neon_fp8_fmlalltt_lane,            // llvm.aarch64.neon.fp8.fmlalltt.lane
+    aarch64_neon_fp8_fmlalt,                   // llvm.aarch64.neon.fp8.fmlalt
+    aarch64_neon_fp8_fmlalt_lane,              // llvm.aarch64.neon.fp8.fmlalt.lane
+    aarch64_neon_fp8_fscale,                   // llvm.aarch64.neon.fp8.fscale
     aarch64_neon_frecpe,                       // llvm.aarch64.neon.frecpe
     aarch64_neon_frecps,                       // llvm.aarch64.neon.frecps
     aarch64_neon_frecpx,                       // llvm.aarch64.neon.frecpx
@@ -259,6 +282,12 @@ enum AARCH64Intrinsics : unsigned {
     aarch64_neon_vcvtfxs2fp,                   // llvm.aarch64.neon.vcvtfxs2fp
     aarch64_neon_vcvtfxu2fp,                   // llvm.aarch64.neon.vcvtfxu2fp
     aarch64_neon_vcvthf2fp,                    // llvm.aarch64.neon.vcvthf2fp
+    aarch64_neon_vluti2_lane,                  // llvm.aarch64.neon.vluti2.lane
+    aarch64_neon_vluti2_laneq,                 // llvm.aarch64.neon.vluti2.laneq
+    aarch64_neon_vluti4q_lane,                 // llvm.aarch64.neon.vluti4q.lane
+    aarch64_neon_vluti4q_lane_x2,              // llvm.aarch64.neon.vluti4q.lane.x2
+    aarch64_neon_vluti4q_laneq,                // llvm.aarch64.neon.vluti4q.laneq
+    aarch64_neon_vluti4q_laneq_x2,             // llvm.aarch64.neon.vluti4q.laneq.x2
     aarch64_neon_vsli,                         // llvm.aarch64.neon.vsli
     aarch64_neon_vsri,                         // llvm.aarch64.neon.vsri
     aarch64_prefetch,                          // llvm.aarch64.prefetch
@@ -266,6 +295,8 @@ enum AARCH64Intrinsics : unsigned {
     aarch64_rndrrs,                            // llvm.aarch64.rndrrs
     aarch64_sdiv,                              // llvm.aarch64.sdiv
     aarch64_set_fpcr,                          // llvm.aarch64.set.fpcr
+    aarch64_set_fpmr,                          // llvm.aarch64.set.fpmr
+    aarch64_set_fpsr,                          // llvm.aarch64.set.fpsr
     aarch64_settag,                            // llvm.aarch64.settag
     aarch64_settag_zero,                       // llvm.aarch64.settag.zero
     aarch64_sisd_fabd,                         // llvm.aarch64.sisd.fabd
@@ -274,6 +305,8 @@ enum AARCH64Intrinsics : unsigned {
     aarch64_sme_add_write_single_za_vg1x4,     // llvm.aarch64.sme.add.write.single.za.vg1x4
     aarch64_sme_add_write_za_vg1x2,            // llvm.aarch64.sme.add.write.za.vg1x2
     aarch64_sme_add_write_za_vg1x4,            // llvm.aarch64.sme.add.write.za.vg1x4
+    aarch64_sme_add_za16_vg1x2,                // llvm.aarch64.sme.add.za16.vg1x2
+    aarch64_sme_add_za16_vg1x4,                // llvm.aarch64.sme.add.za16.vg1x4
     aarch64_sme_add_za32_vg1x2,                // llvm.aarch64.sme.add.za32.vg1x2
     aarch64_sme_add_za32_vg1x4,                // llvm.aarch64.sme.add.za32.vg1x4
     aarch64_sme_add_za64_vg1x2,                // llvm.aarch64.sme.add.za64.vg1x2
@@ -286,6 +319,10 @@ enum AARCH64Intrinsics : unsigned {
     aarch64_sme_cntsd,                         // llvm.aarch64.sme.cntsd
     aarch64_sme_cntsh,                         // llvm.aarch64.sme.cntsh
     aarch64_sme_cntsw,                         // llvm.aarch64.sme.cntsw
+    aarch64_sme_famax_x2,                      // llvm.aarch64.sme.famax.x2
+    aarch64_sme_famax_x4,                      // llvm.aarch64.sme.famax.x4
+    aarch64_sme_famin_x2,                      // llvm.aarch64.sme.famin.x2
+    aarch64_sme_famin_x4,                      // llvm.aarch64.sme.famin.x4
     aarch64_sme_fdot_lane_za32_vg1x2,          // llvm.aarch64.sme.fdot.lane.za32.vg1x2
     aarch64_sme_fdot_lane_za32_vg1x4,          // llvm.aarch64.sme.fdot.lane.za32.vg1x4
     aarch64_sme_fdot_single_za32_vg1x2,        // llvm.aarch64.sme.fdot.single.za32.vg1x2
@@ -320,8 +357,46 @@ enum AARCH64Intrinsics : unsigned {
     aarch64_sme_fmlsl_single_vg2x4,            // llvm.aarch64.sme.fmlsl.single.vg2x4
     aarch64_sme_fmlsl_vg2x2,                   // llvm.aarch64.sme.fmlsl.vg2x2
     aarch64_sme_fmlsl_vg2x4,                   // llvm.aarch64.sme.fmlsl.vg2x4
+    aarch64_sme_fp8_fdot_lane_za16_vg1x2,      // llvm.aarch64.sme.fp8.fdot.lane.za16.vg1x2
+    aarch64_sme_fp8_fdot_lane_za16_vg1x4,      // llvm.aarch64.sme.fp8.fdot.lane.za16.vg1x4
+    aarch64_sme_fp8_fdot_lane_za32_vg1x2,      // llvm.aarch64.sme.fp8.fdot.lane.za32.vg1x2
+    aarch64_sme_fp8_fdot_lane_za32_vg1x4,      // llvm.aarch64.sme.fp8.fdot.lane.za32.vg1x4
+    aarch64_sme_fp8_fdot_multi_za16_vg1x2,     // llvm.aarch64.sme.fp8.fdot.multi.za16.vg1x2
+    aarch64_sme_fp8_fdot_multi_za16_vg1x4,     // llvm.aarch64.sme.fp8.fdot.multi.za16.vg1x4
+    aarch64_sme_fp8_fdot_multi_za32_vg1x2,     // llvm.aarch64.sme.fp8.fdot.multi.za32.vg1x2
+    aarch64_sme_fp8_fdot_multi_za32_vg1x4,     // llvm.aarch64.sme.fp8.fdot.multi.za32.vg1x4
+    aarch64_sme_fp8_fdot_single_za16_vg1x2,    // llvm.aarch64.sme.fp8.fdot.single.za16.vg1x2
+    aarch64_sme_fp8_fdot_single_za16_vg1x4,    // llvm.aarch64.sme.fp8.fdot.single.za16.vg1x4
+    aarch64_sme_fp8_fdot_single_za32_vg1x2,    // llvm.aarch64.sme.fp8.fdot.single.za32.vg1x2
+    aarch64_sme_fp8_fdot_single_za32_vg1x4,    // llvm.aarch64.sme.fp8.fdot.single.za32.vg1x4
+    aarch64_sme_fp8_fmlal_lane_za16_vg2x1,     // llvm.aarch64.sme.fp8.fmlal.lane.za16.vg2x1
+    aarch64_sme_fp8_fmlal_lane_za16_vg2x2,     // llvm.aarch64.sme.fp8.fmlal.lane.za16.vg2x2
+    aarch64_sme_fp8_fmlal_lane_za16_vg2x4,     // llvm.aarch64.sme.fp8.fmlal.lane.za16.vg2x4
+    aarch64_sme_fp8_fmlal_multi_za16_vg2x2,    // llvm.aarch64.sme.fp8.fmlal.multi.za16.vg2x2
+    aarch64_sme_fp8_fmlal_multi_za16_vg2x4,    // llvm.aarch64.sme.fp8.fmlal.multi.za16.vg2x4
+    aarch64_sme_fp8_fmlal_single_za16_vg2x1,   // llvm.aarch64.sme.fp8.fmlal.single.za16.vg2x1
+    aarch64_sme_fp8_fmlal_single_za16_vg2x2,   // llvm.aarch64.sme.fp8.fmlal.single.za16.vg2x2
+    aarch64_sme_fp8_fmlal_single_za16_vg2x4,   // llvm.aarch64.sme.fp8.fmlal.single.za16.vg2x4
+    aarch64_sme_fp8_fmlall_lane_za32_vg4x1,    // llvm.aarch64.sme.fp8.fmlall.lane.za32.vg4x1
+    aarch64_sme_fp8_fmlall_lane_za32_vg4x2,    // llvm.aarch64.sme.fp8.fmlall.lane.za32.vg4x2
+    aarch64_sme_fp8_fmlall_lane_za32_vg4x4,    // llvm.aarch64.sme.fp8.fmlall.lane.za32.vg4x4
+    aarch64_sme_fp8_fmlall_multi_za32_vg4x2,   // llvm.aarch64.sme.fp8.fmlall.multi.za32.vg4x2
+    aarch64_sme_fp8_fmlall_multi_za32_vg4x4,   // llvm.aarch64.sme.fp8.fmlall.multi.za32.vg4x4
+    aarch64_sme_fp8_fmlall_single_za32_vg4x1,  // llvm.aarch64.sme.fp8.fmlall.single.za32.vg4x1
+    aarch64_sme_fp8_fmlall_single_za32_vg4x2,  // llvm.aarch64.sme.fp8.fmlall.single.za32.vg4x2
+    aarch64_sme_fp8_fmlall_single_za32_vg4x4,  // llvm.aarch64.sme.fp8.fmlall.single.za32.vg4x4
+    aarch64_sme_fp8_fmopa_za16,                // llvm.aarch64.sme.fp8.fmopa.za16
+    aarch64_sme_fp8_fmopa_za32,                // llvm.aarch64.sme.fp8.fmopa.za32
+    aarch64_sme_fp8_fvdot_lane_za16_vg1x2,     // llvm.aarch64.sme.fp8.fvdot.lane.za16.vg1x2
+    aarch64_sme_fp8_fvdotb_lane_za32_vg1x4,    // llvm.aarch64.sme.fp8.fvdotb.lane.za32.vg1x4
+    aarch64_sme_fp8_fvdott_lane_za32_vg1x4,    // llvm.aarch64.sme.fp8.fvdott.lane.za32.vg1x4
+    aarch64_sme_fp8_scale_single_x2,           // llvm.aarch64.sme.fp8.scale.single.x2
+    aarch64_sme_fp8_scale_single_x4,           // llvm.aarch64.sme.fp8.scale.single.x4
+    aarch64_sme_fp8_scale_x2,                  // llvm.aarch64.sme.fp8.scale.x2
+    aarch64_sme_fp8_scale_x4,                  // llvm.aarch64.sme.fp8.scale.x4
     aarch64_sme_fvdot_lane_za32_vg1x2,         // llvm.aarch64.sme.fvdot.lane.za32.vg1x2
     aarch64_sme_get_tpidr2,                    // llvm.aarch64.sme.get.tpidr2
+    aarch64_sme_in_streaming_mode,             // llvm.aarch64.sme.in.streaming.mode
     aarch64_sme_ld1b_horiz,                    // llvm.aarch64.sme.ld1b.horiz
     aarch64_sme_ld1b_vert,                     // llvm.aarch64.sme.ld1b.vert
     aarch64_sme_ld1d_horiz,                    // llvm.aarch64.sme.ld1d.horiz
@@ -333,9 +408,19 @@ enum AARCH64Intrinsics : unsigned {
     aarch64_sme_ld1w_horiz,                    // llvm.aarch64.sme.ld1w.horiz
     aarch64_sme_ld1w_vert,                     // llvm.aarch64.sme.ld1w.vert
     aarch64_sme_ldr,                           // llvm.aarch64.sme.ldr
+    aarch64_sme_ldr_zt,                        // llvm.aarch64.sme.ldr.zt
+    aarch64_sme_luti2_lane_zt,                 // llvm.aarch64.sme.luti2.lane.zt
+    aarch64_sme_luti2_lane_zt_x2,              // llvm.aarch64.sme.luti2.lane.zt.x2
+    aarch64_sme_luti2_lane_zt_x4,              // llvm.aarch64.sme.luti2.lane.zt.x4
+    aarch64_sme_luti4_lane_zt,                 // llvm.aarch64.sme.luti4.lane.zt
+    aarch64_sme_luti4_lane_zt_x2,              // llvm.aarch64.sme.luti4.lane.zt.x2
+    aarch64_sme_luti4_lane_zt_x4,              // llvm.aarch64.sme.luti4.lane.zt.x4
+    aarch64_sme_luti4_zt_x4,                   // llvm.aarch64.sme.luti4.zt.x4
     aarch64_sme_mopa,                          // llvm.aarch64.sme.mopa
+    aarch64_sme_mopa_nonwide,                  // llvm.aarch64.sme.mopa.nonwide
     aarch64_sme_mopa_wide,                     // llvm.aarch64.sme.mopa.wide
     aarch64_sme_mops,                          // llvm.aarch64.sme.mops
+    aarch64_sme_mops_nonwide,                  // llvm.aarch64.sme.mops.nonwide
     aarch64_sme_mops_wide,                     // llvm.aarch64.sme.mops.wide
     aarch64_sme_read_hor_vg2,                  // llvm.aarch64.sme.read.hor.vg2
     aarch64_sme_read_hor_vg4,                  // llvm.aarch64.sme.read.hor.vg4
@@ -347,6 +432,16 @@ enum AARCH64Intrinsics : unsigned {
     aarch64_sme_read_vg1x4,                    // llvm.aarch64.sme.read.vg1x4
     aarch64_sme_readq_horiz,                   // llvm.aarch64.sme.readq.horiz
     aarch64_sme_readq_vert,                    // llvm.aarch64.sme.readq.vert
+    aarch64_sme_readz_horiz,                   // llvm.aarch64.sme.readz.horiz
+    aarch64_sme_readz_horiz_x2,                // llvm.aarch64.sme.readz.horiz.x2
+    aarch64_sme_readz_horiz_x4,                // llvm.aarch64.sme.readz.horiz.x4
+    aarch64_sme_readz_q_horiz,                 // llvm.aarch64.sme.readz.q.horiz
+    aarch64_sme_readz_q_vert,                  // llvm.aarch64.sme.readz.q.vert
+    aarch64_sme_readz_vert,                    // llvm.aarch64.sme.readz.vert
+    aarch64_sme_readz_vert_x2,                 // llvm.aarch64.sme.readz.vert.x2
+    aarch64_sme_readz_vert_x4,                 // llvm.aarch64.sme.readz.vert.x4
+    aarch64_sme_readz_x2,                      // llvm.aarch64.sme.readz.x2
+    aarch64_sme_readz_x4,                      // llvm.aarch64.sme.readz.x4
     aarch64_sme_sdot_lane_za32_vg1x2,          // llvm.aarch64.sme.sdot.lane.za32.vg1x2
     aarch64_sme_sdot_lane_za32_vg1x4,          // llvm.aarch64.sme.sdot.lane.za32.vg1x4
     aarch64_sme_sdot_lane_za64_vg1x2,          // llvm.aarch64.sme.sdot.lane.za64.vg1x2
@@ -423,10 +518,13 @@ enum AARCH64Intrinsics : unsigned {
     aarch64_sme_st1w_horiz,                    // llvm.aarch64.sme.st1w.horiz
     aarch64_sme_st1w_vert,                     // llvm.aarch64.sme.st1w.vert
     aarch64_sme_str,                           // llvm.aarch64.sme.str
+    aarch64_sme_str_zt,                        // llvm.aarch64.sme.str.zt
     aarch64_sme_sub_write_single_za_vg1x2,     // llvm.aarch64.sme.sub.write.single.za.vg1x2
     aarch64_sme_sub_write_single_za_vg1x4,     // llvm.aarch64.sme.sub.write.single.za.vg1x4
     aarch64_sme_sub_write_za_vg1x2,            // llvm.aarch64.sme.sub.write.za.vg1x2
     aarch64_sme_sub_write_za_vg1x4,            // llvm.aarch64.sme.sub.write.za.vg1x4
+    aarch64_sme_sub_za16_vg1x2,                // llvm.aarch64.sme.sub.za16.vg1x2
+    aarch64_sme_sub_za16_vg1x4,                // llvm.aarch64.sme.sub.za16.vg1x4
     aarch64_sme_sub_za32_vg1x2,                // llvm.aarch64.sme.sub.za32.vg1x2
     aarch64_sme_sub_za32_vg1x4,                // llvm.aarch64.sme.sub.za32.vg1x4
     aarch64_sme_sub_za64_vg1x2,                // llvm.aarch64.sme.sub.za64.vg1x2
@@ -533,16 +631,27 @@ enum AARCH64Intrinsics : unsigned {
     aarch64_sme_write_hor_vg2,                 // llvm.aarch64.sme.write.hor.vg2
     aarch64_sme_write_hor_vg4,                 // llvm.aarch64.sme.write.hor.vg4
     aarch64_sme_write_horiz,                   // llvm.aarch64.sme.write.horiz
+    aarch64_sme_write_lane_zt,                 // llvm.aarch64.sme.write.lane.zt
     aarch64_sme_write_ver_vg2,                 // llvm.aarch64.sme.write.ver.vg2
     aarch64_sme_write_ver_vg4,                 // llvm.aarch64.sme.write.ver.vg4
     aarch64_sme_write_vert,                    // llvm.aarch64.sme.write.vert
     aarch64_sme_write_vg1x2,                   // llvm.aarch64.sme.write.vg1x2
     aarch64_sme_write_vg1x4,                   // llvm.aarch64.sme.write.vg1x4
+    aarch64_sme_write_zt,                      // llvm.aarch64.sme.write.zt
     aarch64_sme_writeq_horiz,                  // llvm.aarch64.sme.writeq.horiz
     aarch64_sme_writeq_vert,                   // llvm.aarch64.sme.writeq.vert
     aarch64_sme_za_disable,                    // llvm.aarch64.sme.za.disable
     aarch64_sme_za_enable,                     // llvm.aarch64.sme.za.enable
     aarch64_sme_zero,                          // llvm.aarch64.sme.zero
+    aarch64_sme_zero_za64_vg1x2,               // llvm.aarch64.sme.zero.za64.vg1x2
+    aarch64_sme_zero_za64_vg1x4,               // llvm.aarch64.sme.zero.za64.vg1x4
+    aarch64_sme_zero_za64_vg2x1,               // llvm.aarch64.sme.zero.za64.vg2x1
+    aarch64_sme_zero_za64_vg2x2,               // llvm.aarch64.sme.zero.za64.vg2x2
+    aarch64_sme_zero_za64_vg2x4,               // llvm.aarch64.sme.zero.za64.vg2x4
+    aarch64_sme_zero_za64_vg4x1,               // llvm.aarch64.sme.zero.za64.vg4x1
+    aarch64_sme_zero_za64_vg4x2,               // llvm.aarch64.sme.zero.za64.vg4x2
+    aarch64_sme_zero_za64_vg4x4,               // llvm.aarch64.sme.zero.za64.vg4x4
+    aarch64_sme_zero_zt,                       // llvm.aarch64.sme.zero.zt
     aarch64_space,                             // llvm.aarch64.space
     aarch64_st64b,                             // llvm.aarch64.st64b
     aarch64_st64bv,                            // llvm.aarch64.st64bv
@@ -564,6 +673,7 @@ enum AARCH64Intrinsics : unsigned {
     aarch64_sve_addhnb,                        // llvm.aarch64.sve.addhnb
     aarch64_sve_addhnt,                        // llvm.aarch64.sve.addhnt
     aarch64_sve_addp,                          // llvm.aarch64.sve.addp
+    aarch64_sve_addqv,                         // llvm.aarch64.sve.addqv
     aarch64_sve_adrb,                          // llvm.aarch64.sve.adrb
     aarch64_sve_adrd,                          // llvm.aarch64.sve.adrd
     aarch64_sve_adrh,                          // llvm.aarch64.sve.adrh
@@ -575,6 +685,7 @@ enum AARCH64Intrinsics : unsigned {
     aarch64_sve_and,                           // llvm.aarch64.sve.and
     aarch64_sve_and_u,                         // llvm.aarch64.sve.and.u
     aarch64_sve_and_z,                         // llvm.aarch64.sve.and.z
+    aarch64_sve_andqv,                         // llvm.aarch64.sve.andqv
     aarch64_sve_andv,                          // llvm.aarch64.sve.andv
     aarch64_sve_asr,                           // llvm.aarch64.sve.asr
     aarch64_sve_asr_u,                         // llvm.aarch64.sve.asr.u
@@ -583,6 +694,8 @@ enum AARCH64Intrinsics : unsigned {
     aarch64_sve_bcax,                          // llvm.aarch64.sve.bcax
     aarch64_sve_bdep_x,                        // llvm.aarch64.sve.bdep.x
     aarch64_sve_bext_x,                        // llvm.aarch64.sve.bext.x
+    aarch64_sve_bfclamp_single_x2,             // llvm.aarch64.sve.bfclamp.single.x2
+    aarch64_sve_bfclamp_single_x4,             // llvm.aarch64.sve.bfclamp.single.x4
     aarch64_sve_bfcvt_x2,                      // llvm.aarch64.sve.bfcvt.x2
     aarch64_sve_bfcvtn_x2,                     // llvm.aarch64.sve.bfcvtn.x2
     aarch64_sve_bfdot,                         // llvm.aarch64.sve.bfdot
@@ -591,6 +704,10 @@ enum AARCH64Intrinsics : unsigned {
     aarch64_sve_bfmlalb_lane_v2,               // llvm.aarch64.sve.bfmlalb.lane.v2
     aarch64_sve_bfmlalt,                       // llvm.aarch64.sve.bfmlalt
     aarch64_sve_bfmlalt_lane_v2,               // llvm.aarch64.sve.bfmlalt.lane.v2
+    aarch64_sve_bfmlslb,                       // llvm.aarch64.sve.bfmlslb
+    aarch64_sve_bfmlslb_lane,                  // llvm.aarch64.sve.bfmlslb.lane
+    aarch64_sve_bfmlslt,                       // llvm.aarch64.sve.bfmlslt
+    aarch64_sve_bfmlslt_lane,                  // llvm.aarch64.sve.bfmlslt.lane
     aarch64_sve_bfmmla,                        // llvm.aarch64.sve.bfmmla
     aarch64_sve_bgrp_x,                        // llvm.aarch64.sve.bgrp.x
     aarch64_sve_bic,                           // llvm.aarch64.sve.bic
@@ -648,6 +765,7 @@ enum AARCH64Intrinsics : unsigned {
     aarch64_sve_convert_from_svbool,           // llvm.aarch64.sve.convert.from.svbool
     aarch64_sve_convert_to_svbool,             // llvm.aarch64.sve.convert.to.svbool
     aarch64_sve_dup,                           // llvm.aarch64.sve.dup
+    aarch64_sve_dup_laneq,                     // llvm.aarch64.sve.dup.laneq
     aarch64_sve_dup_x,                         // llvm.aarch64.sve.dup.x
     aarch64_sve_dupq_lane,                     // llvm.aarch64.sve.dupq.lane
     aarch64_sve_eor,                           // llvm.aarch64.sve.eor
@@ -655,9 +773,11 @@ enum AARCH64Intrinsics : unsigned {
     aarch64_sve_eor_z,                         // llvm.aarch64.sve.eor.z
     aarch64_sve_eor3,                          // llvm.aarch64.sve.eor3
     aarch64_sve_eorbt,                         // llvm.aarch64.sve.eorbt
+    aarch64_sve_eorqv,                         // llvm.aarch64.sve.eorqv
     aarch64_sve_eortb,                         // llvm.aarch64.sve.eortb
     aarch64_sve_eorv,                          // llvm.aarch64.sve.eorv
     aarch64_sve_ext,                           // llvm.aarch64.sve.ext
+    aarch64_sve_extq,                          // llvm.aarch64.sve.extq
     aarch64_sve_fabd,                          // llvm.aarch64.sve.fabd
     aarch64_sve_fabd_u,                        // llvm.aarch64.sve.fabd.u
     aarch64_sve_fabs,                          // llvm.aarch64.sve.fabs
@@ -667,7 +787,12 @@ enum AARCH64Intrinsics : unsigned {
     aarch64_sve_fadd_u,                        // llvm.aarch64.sve.fadd.u
     aarch64_sve_fadda,                         // llvm.aarch64.sve.fadda
     aarch64_sve_faddp,                         // llvm.aarch64.sve.faddp
+    aarch64_sve_faddqv,                        // llvm.aarch64.sve.faddqv
     aarch64_sve_faddv,                         // llvm.aarch64.sve.faddv
+    aarch64_sve_famax,                         // llvm.aarch64.sve.famax
+    aarch64_sve_famax_u,                       // llvm.aarch64.sve.famax.u
+    aarch64_sve_famin,                         // llvm.aarch64.sve.famin
+    aarch64_sve_famin_u,                       // llvm.aarch64.sve.famin.u
     aarch64_sve_fcadd,                         // llvm.aarch64.sve.fcadd
     aarch64_sve_fclamp,                        // llvm.aarch64.sve.fclamp
     aarch64_sve_fclamp_single_x2,              // llvm.aarch64.sve.fclamp.single.x2
@@ -680,24 +805,22 @@ enum AARCH64Intrinsics : unsigned {
     aarch64_sve_fcmpne,                        // llvm.aarch64.sve.fcmpne
     aarch64_sve_fcmpuo,                        // llvm.aarch64.sve.fcmpuo
     aarch64_sve_fcvt,                          // llvm.aarch64.sve.fcvt
-    aarch64_sve_fcvt_bf16f32,                  // llvm.aarch64.sve.fcvt.bf16f32
+    aarch64_sve_fcvt_bf16f32_v2,               // llvm.aarch64.sve.fcvt.bf16f32.v2
     aarch64_sve_fcvt_f16f32,                   // llvm.aarch64.sve.fcvt.f16f32
     aarch64_sve_fcvt_f16f64,                   // llvm.aarch64.sve.fcvt.f16f64
     aarch64_sve_fcvt_f32f16,                   // llvm.aarch64.sve.fcvt.f32f16
     aarch64_sve_fcvt_f32f64,                   // llvm.aarch64.sve.fcvt.f32f64
     aarch64_sve_fcvt_f64f16,                   // llvm.aarch64.sve.fcvt.f64f16
     aarch64_sve_fcvt_f64f32,                   // llvm.aarch64.sve.fcvt.f64f32
+    aarch64_sve_fcvt_widen_x2,                 // llvm.aarch64.sve.fcvt.widen.x2
     aarch64_sve_fcvt_x2,                       // llvm.aarch64.sve.fcvt.x2
+    aarch64_sve_fcvtl_widen_x2,                // llvm.aarch64.sve.fcvtl.widen.x2
     aarch64_sve_fcvtlt_f32f16,                 // llvm.aarch64.sve.fcvtlt.f32f16
     aarch64_sve_fcvtlt_f64f32,                 // llvm.aarch64.sve.fcvtlt.f64f32
     aarch64_sve_fcvtn_x2,                      // llvm.aarch64.sve.fcvtn.x2
-    aarch64_sve_fcvtnt_bf16f32,                // llvm.aarch64.sve.fcvtnt.bf16f32
+    aarch64_sve_fcvtnt_bf16f32_v2,             // llvm.aarch64.sve.fcvtnt.bf16f32.v2
     aarch64_sve_fcvtnt_f16f32,                 // llvm.aarch64.sve.fcvtnt.f16f32
     aarch64_sve_fcvtnt_f32f64,                 // llvm.aarch64.sve.fcvtnt.f32f64
-    aarch64_sve_fcvts_x2,                      // llvm.aarch64.sve.fcvts.x2
-    aarch64_sve_fcvts_x4,                      // llvm.aarch64.sve.fcvts.x4
-    aarch64_sve_fcvtu_x2,                      // llvm.aarch64.sve.fcvtu.x2
-    aarch64_sve_fcvtu_x4,                      // llvm.aarch64.sve.fcvtu.x4
     aarch64_sve_fcvtx_f32f64,                  // llvm.aarch64.sve.fcvtx.f32f64
     aarch64_sve_fcvtxnt_f32f64,                // llvm.aarch64.sve.fcvtxnt.f32f64
     aarch64_sve_fcvtzs,                        // llvm.aarch64.sve.fcvtzs
@@ -705,11 +828,15 @@ enum AARCH64Intrinsics : unsigned {
     aarch64_sve_fcvtzs_i32f64,                 // llvm.aarch64.sve.fcvtzs.i32f64
     aarch64_sve_fcvtzs_i64f16,                 // llvm.aarch64.sve.fcvtzs.i64f16
     aarch64_sve_fcvtzs_i64f32,                 // llvm.aarch64.sve.fcvtzs.i64f32
+    aarch64_sve_fcvtzs_x2,                     // llvm.aarch64.sve.fcvtzs.x2
+    aarch64_sve_fcvtzs_x4,                     // llvm.aarch64.sve.fcvtzs.x4
     aarch64_sve_fcvtzu,                        // llvm.aarch64.sve.fcvtzu
     aarch64_sve_fcvtzu_i32f16,                 // llvm.aarch64.sve.fcvtzu.i32f16
     aarch64_sve_fcvtzu_i32f64,                 // llvm.aarch64.sve.fcvtzu.i32f64
     aarch64_sve_fcvtzu_i64f16,                 // llvm.aarch64.sve.fcvtzu.i64f16
     aarch64_sve_fcvtzu_i64f32,                 // llvm.aarch64.sve.fcvtzu.i64f32
+    aarch64_sve_fcvtzu_x2,                     // llvm.aarch64.sve.fcvtzu.x2
+    aarch64_sve_fcvtzu_x4,                     // llvm.aarch64.sve.fcvtzu.x4
     aarch64_sve_fdiv,                          // llvm.aarch64.sve.fdiv
     aarch64_sve_fdiv_u,                        // llvm.aarch64.sve.fdiv.u
     aarch64_sve_fdivr,                         // llvm.aarch64.sve.fdivr
@@ -731,8 +858,10 @@ enum AARCH64Intrinsics : unsigned {
     aarch64_sve_fmaxnm_x2,                     // llvm.aarch64.sve.fmaxnm.x2
     aarch64_sve_fmaxnm_x4,                     // llvm.aarch64.sve.fmaxnm.x4
     aarch64_sve_fmaxnmp,                       // llvm.aarch64.sve.fmaxnmp
+    aarch64_sve_fmaxnmqv,                      // llvm.aarch64.sve.fmaxnmqv
     aarch64_sve_fmaxnmv,                       // llvm.aarch64.sve.fmaxnmv
     aarch64_sve_fmaxp,                         // llvm.aarch64.sve.fmaxp
+    aarch64_sve_fmaxqv,                        // llvm.aarch64.sve.fmaxqv
     aarch64_sve_fmaxv,                         // llvm.aarch64.sve.fmaxv
     aarch64_sve_fmin,                          // llvm.aarch64.sve.fmin
     aarch64_sve_fmin_single_x2,                // llvm.aarch64.sve.fmin.single.x2
@@ -747,8 +876,10 @@ enum AARCH64Intrinsics : unsigned {
     aarch64_sve_fminnm_x2,                     // llvm.aarch64.sve.fminnm.x2
     aarch64_sve_fminnm_x4,                     // llvm.aarch64.sve.fminnm.x4
     aarch64_sve_fminnmp,                       // llvm.aarch64.sve.fminnmp
+    aarch64_sve_fminnmqv,                      // llvm.aarch64.sve.fminnmqv
     aarch64_sve_fminnmv,                       // llvm.aarch64.sve.fminnmv
     aarch64_sve_fminp,                         // llvm.aarch64.sve.fminp
+    aarch64_sve_fminqv,                        // llvm.aarch64.sve.fminqv
     aarch64_sve_fminv,                         // llvm.aarch64.sve.fminv
     aarch64_sve_fmla,                          // llvm.aarch64.sve.fmla
     aarch64_sve_fmla_lane,                     // llvm.aarch64.sve.fmla.lane
@@ -778,6 +909,34 @@ enum AARCH64Intrinsics : unsigned {
     aarch64_sve_fnmls,                         // llvm.aarch64.sve.fnmls
     aarch64_sve_fnmls_u,                       // llvm.aarch64.sve.fnmls.u
     aarch64_sve_fnmsb,                         // llvm.aarch64.sve.fnmsb
+    aarch64_sve_fp8_cvt_x2,                    // llvm.aarch64.sve.fp8.cvt.x2
+    aarch64_sve_fp8_cvt_x4,                    // llvm.aarch64.sve.fp8.cvt.x4
+    aarch64_sve_fp8_cvt1,                      // llvm.aarch64.sve.fp8.cvt1
+    aarch64_sve_fp8_cvt1_x2,                   // llvm.aarch64.sve.fp8.cvt1.x2
+    aarch64_sve_fp8_cvt2,                      // llvm.aarch64.sve.fp8.cvt2
+    aarch64_sve_fp8_cvt2_x2,                   // llvm.aarch64.sve.fp8.cvt2.x2
+    aarch64_sve_fp8_cvtl1_x2,                  // llvm.aarch64.sve.fp8.cvtl1.x2
+    aarch64_sve_fp8_cvtl2_x2,                  // llvm.aarch64.sve.fp8.cvtl2.x2
+    aarch64_sve_fp8_cvtlt1,                    // llvm.aarch64.sve.fp8.cvtlt1
+    aarch64_sve_fp8_cvtlt2,                    // llvm.aarch64.sve.fp8.cvtlt2
+    aarch64_sve_fp8_cvtn,                      // llvm.aarch64.sve.fp8.cvtn
+    aarch64_sve_fp8_cvtn_x4,                   // llvm.aarch64.sve.fp8.cvtn.x4
+    aarch64_sve_fp8_cvtnb,                     // llvm.aarch64.sve.fp8.cvtnb
+    aarch64_sve_fp8_cvtnt,                     // llvm.aarch64.sve.fp8.cvtnt
+    aarch64_sve_fp8_fdot,                      // llvm.aarch64.sve.fp8.fdot
+    aarch64_sve_fp8_fdot_lane,                 // llvm.aarch64.sve.fp8.fdot.lane
+    aarch64_sve_fp8_fmlalb,                    // llvm.aarch64.sve.fp8.fmlalb
+    aarch64_sve_fp8_fmlalb_lane,               // llvm.aarch64.sve.fp8.fmlalb.lane
+    aarch64_sve_fp8_fmlallbb,                  // llvm.aarch64.sve.fp8.fmlallbb
+    aarch64_sve_fp8_fmlallbb_lane,             // llvm.aarch64.sve.fp8.fmlallbb.lane
+    aarch64_sve_fp8_fmlallbt,                  // llvm.aarch64.sve.fp8.fmlallbt
+    aarch64_sve_fp8_fmlallbt_lane,             // llvm.aarch64.sve.fp8.fmlallbt.lane
+    aarch64_sve_fp8_fmlalltb,                  // llvm.aarch64.sve.fp8.fmlalltb
+    aarch64_sve_fp8_fmlalltb_lane,             // llvm.aarch64.sve.fp8.fmlalltb.lane
+    aarch64_sve_fp8_fmlalltt,                  // llvm.aarch64.sve.fp8.fmlalltt
+    aarch64_sve_fp8_fmlalltt_lane,             // llvm.aarch64.sve.fp8.fmlalltt.lane
+    aarch64_sve_fp8_fmlalt,                    // llvm.aarch64.sve.fp8.fmlalt
+    aarch64_sve_fp8_fmlalt_lane,               // llvm.aarch64.sve.fp8.fmlalt.lane
     aarch64_sve_frecpe_x,                      // llvm.aarch64.sve.frecpe.x
     aarch64_sve_frecps_x,                      // llvm.aarch64.sve.frecps.x
     aarch64_sve_frecpx,                        // llvm.aarch64.sve.frecpx
@@ -822,11 +981,19 @@ enum AARCH64Intrinsics : unsigned {
     aarch64_sve_ld1_gather_uxtw_index,         // llvm.aarch64.sve.ld1.gather.uxtw.index
     aarch64_sve_ld1_pn_x2,                     // llvm.aarch64.sve.ld1.pn.x2
     aarch64_sve_ld1_pn_x4,                     // llvm.aarch64.sve.ld1.pn.x4
+    aarch64_sve_ld1q_gather_index,             // llvm.aarch64.sve.ld1q.gather.index
+    aarch64_sve_ld1q_gather_scalar_offset,     // llvm.aarch64.sve.ld1q.gather.scalar.offset
+    aarch64_sve_ld1q_gather_vector_offset,     // llvm.aarch64.sve.ld1q.gather.vector.offset
     aarch64_sve_ld1ro,                         // llvm.aarch64.sve.ld1ro
     aarch64_sve_ld1rq,                         // llvm.aarch64.sve.ld1rq
+    aarch64_sve_ld1udq,                        // llvm.aarch64.sve.ld1udq
+    aarch64_sve_ld1uwq,                        // llvm.aarch64.sve.ld1uwq
     aarch64_sve_ld2_sret,                      // llvm.aarch64.sve.ld2.sret
+    aarch64_sve_ld2q_sret,                     // llvm.aarch64.sve.ld2q.sret
     aarch64_sve_ld3_sret,                      // llvm.aarch64.sve.ld3.sret
+    aarch64_sve_ld3q_sret,                     // llvm.aarch64.sve.ld3q.sret
     aarch64_sve_ld4_sret,                      // llvm.aarch64.sve.ld4.sret
+    aarch64_sve_ld4q_sret,                     // llvm.aarch64.sve.ld4q.sret
     aarch64_sve_ldff1,                         // llvm.aarch64.sve.ldff1
     aarch64_sve_ldff1_gather,                  // llvm.aarch64.sve.ldff1.gather
     aarch64_sve_ldff1_gather_index,            // llvm.aarch64.sve.ldff1.gather.index
@@ -849,6 +1016,9 @@ enum AARCH64Intrinsics : unsigned {
     aarch64_sve_lsr,                           // llvm.aarch64.sve.lsr
     aarch64_sve_lsr_u,                         // llvm.aarch64.sve.lsr.u
     aarch64_sve_lsr_wide,                      // llvm.aarch64.sve.lsr.wide
+    aarch64_sve_luti2_lane,                    // llvm.aarch64.sve.luti2.lane
+    aarch64_sve_luti4_lane,                    // llvm.aarch64.sve.luti4.lane
+    aarch64_sve_luti4_lane_x2,                 // llvm.aarch64.sve.luti4.lane.x2
     aarch64_sve_mad,                           // llvm.aarch64.sve.mad
     aarch64_sve_match,                         // llvm.aarch64.sve.match
     aarch64_sve_mla,                           // llvm.aarch64.sve.mla
@@ -868,6 +1038,7 @@ enum AARCH64Intrinsics : unsigned {
     aarch64_sve_nor_z,                         // llvm.aarch64.sve.nor.z
     aarch64_sve_not,                           // llvm.aarch64.sve.not
     aarch64_sve_orn_z,                         // llvm.aarch64.sve.orn.z
+    aarch64_sve_orqv,                          // llvm.aarch64.sve.orqv
     aarch64_sve_orr,                           // llvm.aarch64.sve.orr
     aarch64_sve_orr_u,                         // llvm.aarch64.sve.orr.u
     aarch64_sve_orr_z,                         // llvm.aarch64.sve.orr.z
@@ -875,6 +1046,10 @@ enum AARCH64Intrinsics : unsigned {
     aarch64_sve_pext,                          // llvm.aarch64.sve.pext
     aarch64_sve_pext_x2,                       // llvm.aarch64.sve.pext.x2
     aarch64_sve_pfirst,                        // llvm.aarch64.sve.pfirst
+    aarch64_sve_pmov_to_pred_lane,             // llvm.aarch64.sve.pmov.to.pred.lane
+    aarch64_sve_pmov_to_pred_lane_zero,        // llvm.aarch64.sve.pmov.to.pred.lane.zero
+    aarch64_sve_pmov_to_vector_lane_merging,   // llvm.aarch64.sve.pmov.to.vector.lane.merging
+    aarch64_sve_pmov_to_vector_lane_zeroing,   // llvm.aarch64.sve.pmov.to.vector.lane.zeroing
     aarch64_sve_pmul,                          // llvm.aarch64.sve.pmul
     aarch64_sve_pmullb_pair,                   // llvm.aarch64.sve.pmullb.pair
     aarch64_sve_pmullt_pair,                   // llvm.aarch64.sve.pmullt.pair
@@ -977,6 +1152,7 @@ enum AARCH64Intrinsics : unsigned {
     aarch64_sve_smax_x2,                       // llvm.aarch64.sve.smax.x2
     aarch64_sve_smax_x4,                       // llvm.aarch64.sve.smax.x4
     aarch64_sve_smaxp,                         // llvm.aarch64.sve.smaxp
+    aarch64_sve_smaxqv,                        // llvm.aarch64.sve.smaxqv
     aarch64_sve_smaxv,                         // llvm.aarch64.sve.smaxv
     aarch64_sve_smin,                          // llvm.aarch64.sve.smin
     aarch64_sve_smin_single_x2,                // llvm.aarch64.sve.smin.single.x2
@@ -985,6 +1161,7 @@ enum AARCH64Intrinsics : unsigned {
     aarch64_sve_smin_x2,                       // llvm.aarch64.sve.smin.x2
     aarch64_sve_smin_x4,                       // llvm.aarch64.sve.smin.x4
     aarch64_sve_sminp,                         // llvm.aarch64.sve.sminp
+    aarch64_sve_sminqv,                        // llvm.aarch64.sve.sminqv
     aarch64_sve_sminv,                         // llvm.aarch64.sve.sminv
     aarch64_sve_smlalb,                        // llvm.aarch64.sve.smlalb
     aarch64_sve_smlalb_lane,                   // llvm.aarch64.sve.smlalb.lane
@@ -1126,9 +1303,17 @@ enum AARCH64Intrinsics : unsigned {
     aarch64_sve_st1_scatter_sxtw_index,        // llvm.aarch64.sve.st1.scatter.sxtw.index
     aarch64_sve_st1_scatter_uxtw,              // llvm.aarch64.sve.st1.scatter.uxtw
     aarch64_sve_st1_scatter_uxtw_index,        // llvm.aarch64.sve.st1.scatter.uxtw.index
+    aarch64_sve_st1dq,                         // llvm.aarch64.sve.st1dq
+    aarch64_sve_st1q_scatter_index,            // llvm.aarch64.sve.st1q.scatter.index
+    aarch64_sve_st1q_scatter_scalar_offset,    // llvm.aarch64.sve.st1q.scatter.scalar.offset
+    aarch64_sve_st1q_scatter_vector_offset,    // llvm.aarch64.sve.st1q.scatter.vector.offset
+    aarch64_sve_st1wq,                         // llvm.aarch64.sve.st1wq
     aarch64_sve_st2,                           // llvm.aarch64.sve.st2
+    aarch64_sve_st2q,                          // llvm.aarch64.sve.st2q
     aarch64_sve_st3,                           // llvm.aarch64.sve.st3
+    aarch64_sve_st3q,                          // llvm.aarch64.sve.st3q
     aarch64_sve_st4,                           // llvm.aarch64.sve.st4
+    aarch64_sve_st4q,                          // llvm.aarch64.sve.st4q
     aarch64_sve_stnt1,                         // llvm.aarch64.sve.stnt1
     aarch64_sve_stnt1_pn_x2,                   // llvm.aarch64.sve.stnt1.pn.x2
     aarch64_sve_stnt1_pn_x4,                   // llvm.aarch64.sve.stnt1.pn.x4
@@ -1152,7 +1337,9 @@ enum AARCH64Intrinsics : unsigned {
     aarch64_sve_sxtw,                          // llvm.aarch64.sve.sxtw
     aarch64_sve_tbl,                           // llvm.aarch64.sve.tbl
     aarch64_sve_tbl2,                          // llvm.aarch64.sve.tbl2
+    aarch64_sve_tblq,                          // llvm.aarch64.sve.tblq
     aarch64_sve_tbx,                           // llvm.aarch64.sve.tbx
+    aarch64_sve_tbxq,                          // llvm.aarch64.sve.tbxq
     aarch64_sve_trn1,                          // llvm.aarch64.sve.trn1
     aarch64_sve_trn1_b16,                      // llvm.aarch64.sve.trn1.b16
     aarch64_sve_trn1_b32,                      // llvm.aarch64.sve.trn1.b32
@@ -1203,6 +1390,7 @@ enum AARCH64Intrinsics : unsigned {
     aarch64_sve_umax_x2,                       // llvm.aarch64.sve.umax.x2
     aarch64_sve_umax_x4,                       // llvm.aarch64.sve.umax.x4
     aarch64_sve_umaxp,                         // llvm.aarch64.sve.umaxp
+    aarch64_sve_umaxqv,                        // llvm.aarch64.sve.umaxqv
     aarch64_sve_umaxv,                         // llvm.aarch64.sve.umaxv
     aarch64_sve_umin,                          // llvm.aarch64.sve.umin
     aarch64_sve_umin_single_x2,                // llvm.aarch64.sve.umin.single.x2
@@ -1211,6 +1399,7 @@ enum AARCH64Intrinsics : unsigned {
     aarch64_sve_umin_x2,                       // llvm.aarch64.sve.umin.x2
     aarch64_sve_umin_x4,                       // llvm.aarch64.sve.umin.x4
     aarch64_sve_uminp,                         // llvm.aarch64.sve.uminp
+    aarch64_sve_uminqv,                        // llvm.aarch64.sve.uminqv
     aarch64_sve_uminv,                         // llvm.aarch64.sve.uminv
     aarch64_sve_umlalb,                        // llvm.aarch64.sve.umlalb
     aarch64_sve_umlalb_lane,                   // llvm.aarch64.sve.umlalb.lane
@@ -1319,6 +1508,8 @@ enum AARCH64Intrinsics : unsigned {
     aarch64_sve_uzp2q,                         // llvm.aarch64.sve.uzp2q
     aarch64_sve_uzpq_x2,                       // llvm.aarch64.sve.uzpq.x2
     aarch64_sve_uzpq_x4,                       // llvm.aarch64.sve.uzpq.x4
+    aarch64_sve_uzpq1,                         // llvm.aarch64.sve.uzpq1
+    aarch64_sve_uzpq2,                         // llvm.aarch64.sve.uzpq2
     aarch64_sve_whilege,                       // llvm.aarch64.sve.whilege
     aarch64_sve_whilege_c16,                   // llvm.aarch64.sve.whilege.c16
     aarch64_sve_whilege_c32,                   // llvm.aarch64.sve.whilege.c32
@@ -1391,6 +1582,8 @@ enum AARCH64Intrinsics : unsigned {
     aarch64_sve_zip2q,                         // llvm.aarch64.sve.zip2q
     aarch64_sve_zipq_x2,                       // llvm.aarch64.sve.zipq.x2
     aarch64_sve_zipq_x4,                       // llvm.aarch64.sve.zipq.x4
+    aarch64_sve_zipq1,                         // llvm.aarch64.sve.zipq1
+    aarch64_sve_zipq2,                         // llvm.aarch64.sve.zipq2
     aarch64_tagp,                              // llvm.aarch64.tagp
     aarch64_tcancel,                           // llvm.aarch64.tcancel
     aarch64_tcommit,                           // llvm.aarch64.tcommit
@@ -1398,7 +1591,6 @@ enum AARCH64Intrinsics : unsigned {
     aarch64_ttest,                             // llvm.aarch64.ttest
     aarch64_udiv,                              // llvm.aarch64.udiv
 }; // enum
-} // namespace Intrinsic
-} // namespace llvm
-
+} // namespace llvm::Intrinsic
 #endif
+

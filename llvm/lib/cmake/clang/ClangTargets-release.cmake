@@ -354,6 +354,16 @@ set_target_properties(clangIndexSerialization PROPERTIES
 list(APPEND _cmake_import_check_targets clangIndexSerialization )
 list(APPEND _cmake_import_check_files_for_clangIndexSerialization "${_IMPORT_PREFIX}/lib/clangIndexSerialization.lib" )
 
+# Import target "clangInstallAPI" for configuration "Release"
+set_property(TARGET clangInstallAPI APPEND PROPERTY IMPORTED_CONFIGURATIONS RELEASE)
+set_target_properties(clangInstallAPI PROPERTIES
+  IMPORTED_LINK_INTERFACE_LANGUAGES_RELEASE "CXX"
+  IMPORTED_LOCATION_RELEASE "${_IMPORT_PREFIX}/lib/clangInstallAPI.lib"
+  )
+
+list(APPEND _cmake_import_check_targets clangInstallAPI )
+list(APPEND _cmake_import_check_files_for_clangInstallAPI "${_IMPORT_PREFIX}/lib/clangInstallAPI.lib" )
+
 # Import target "clangStaticAnalyzerCore" for configuration "Release"
 set_property(TARGET clangStaticAnalyzerCore APPEND PROPERTY IMPORTED_CONFIGURATIONS RELEASE)
 set_target_properties(clangStaticAnalyzerCore PROPERTIES
@@ -470,6 +480,15 @@ set_target_properties(clang-linker-wrapper PROPERTIES
 list(APPEND _cmake_import_check_targets clang-linker-wrapper )
 list(APPEND _cmake_import_check_files_for_clang-linker-wrapper "${_IMPORT_PREFIX}/bin/clang-linker-wrapper.exe" )
 
+# Import target "clang-nvlink-wrapper" for configuration "Release"
+set_property(TARGET clang-nvlink-wrapper APPEND PROPERTY IMPORTED_CONFIGURATIONS RELEASE)
+set_target_properties(clang-nvlink-wrapper PROPERTIES
+  IMPORTED_LOCATION_RELEASE "${_IMPORT_PREFIX}/bin/clang-nvlink-wrapper.exe"
+  )
+
+list(APPEND _cmake_import_check_targets clang-nvlink-wrapper )
+list(APPEND _cmake_import_check_files_for_clang-nvlink-wrapper "${_IMPORT_PREFIX}/bin/clang-nvlink-wrapper.exe" )
+
 # Import target "clang-offload-packager" for configuration "Release"
 set_property(TARGET clang-offload-packager APPEND PROPERTY IMPORTED_CONFIGURATIONS RELEASE)
 set_target_properties(clang-offload-packager PROPERTIES
@@ -497,6 +516,24 @@ set_target_properties(clang-scan-deps PROPERTIES
 list(APPEND _cmake_import_check_targets clang-scan-deps )
 list(APPEND _cmake_import_check_files_for_clang-scan-deps "${_IMPORT_PREFIX}/bin/clang-scan-deps.exe" )
 
+# Import target "clang-sycl-linker" for configuration "Release"
+set_property(TARGET clang-sycl-linker APPEND PROPERTY IMPORTED_CONFIGURATIONS RELEASE)
+set_target_properties(clang-sycl-linker PROPERTIES
+  IMPORTED_LOCATION_RELEASE "${_IMPORT_PREFIX}/bin/clang-sycl-linker.exe"
+  )
+
+list(APPEND _cmake_import_check_targets clang-sycl-linker )
+list(APPEND _cmake_import_check_files_for_clang-sycl-linker "${_IMPORT_PREFIX}/bin/clang-sycl-linker.exe" )
+
+# Import target "clang-installapi" for configuration "Release"
+set_property(TARGET clang-installapi APPEND PROPERTY IMPORTED_CONFIGURATIONS RELEASE)
+set_target_properties(clang-installapi PROPERTIES
+  IMPORTED_LOCATION_RELEASE "${_IMPORT_PREFIX}/bin/clang-installapi.exe"
+  )
+
+list(APPEND _cmake_import_check_targets clang-installapi )
+list(APPEND _cmake_import_check_files_for_clang-installapi "${_IMPORT_PREFIX}/bin/clang-installapi.exe" )
+
 # Import target "clang-repl" for configuration "Release"
 set_property(TARGET clang-repl APPEND PROPERTY IMPORTED_CONFIGURATIONS RELEASE)
 set_target_properties(clang-repl PROPERTIES
@@ -505,15 +542,6 @@ set_target_properties(clang-repl PROPERTIES
 
 list(APPEND _cmake_import_check_targets clang-repl )
 list(APPEND _cmake_import_check_files_for_clang-repl "${_IMPORT_PREFIX}/bin/clang-repl.exe" )
-
-# Import target "clang-rename" for configuration "Release"
-set_property(TARGET clang-rename APPEND PROPERTY IMPORTED_CONFIGURATIONS RELEASE)
-set_target_properties(clang-rename PROPERTIES
-  IMPORTED_LOCATION_RELEASE "${_IMPORT_PREFIX}/bin/clang-rename.exe"
-  )
-
-list(APPEND _cmake_import_check_targets clang-rename )
-list(APPEND _cmake_import_check_files_for_clang-rename "${_IMPORT_PREFIX}/bin/clang-rename.exe" )
 
 # Import target "clang-refactor" for configuration "Release"
 set_property(TARGET clang-refactor APPEND PROPERTY IMPORTED_CONFIGURATIONS RELEASE)

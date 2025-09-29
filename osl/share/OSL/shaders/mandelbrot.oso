@@ -1,5 +1,5 @@
 OpenShadingLanguage 1.00
-# Compiled by oslc 1.14.4.0dev
+# Compiled by oslc 1.14.7.0
 # options: -q -IC:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders -IC:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders -IC:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders -o C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl-build/src/shaders/mandelbrot.oso
 surface mandelbrot
 param	point	center	0 0 0		%meta{string,help,"Center point where uv=(0.5,0.5)"}  %read{0,0} %write{2147483647,-1}

@@ -3,6 +3,7 @@
 |* Used by RecursiveASTVisitor to visit attributes.                           *|
 |*                                                                            *|
 |* Automatically generated file, do not edit!                                 *|
+|* From: Attr.td                                                              *|
 |*                                                                            *|
 \*===----------------------------------------------------------------------===*/
 
@@ -22,6 +23,10 @@
   }
   bool TraverseAMDGPUKernelCallAttr(AMDGPUKernelCallAttr *A);
   bool VisitAMDGPUKernelCallAttr(AMDGPUKernelCallAttr *A) {
+    return true; 
+  }
+  bool TraverseAMDGPUMaxNumWorkGroupsAttr(AMDGPUMaxNumWorkGroupsAttr *A);
+  bool VisitAMDGPUMaxNumWorkGroupsAttr(AMDGPUMaxNumWorkGroupsAttr *A) {
     return true; 
   }
   bool TraverseAMDGPUNumSGPRAttr(AMDGPUNumSGPRAttr *A);
@@ -100,6 +105,10 @@
   bool VisitAllocSizeAttr(AllocSizeAttr *A) {
     return true; 
   }
+  bool TraverseAllocatingAttr(AllocatingAttr *A);
+  bool VisitAllocatingAttr(AllocatingAttr *A) {
+    return true; 
+  }
   bool TraverseAlwaysDestroyAttr(AlwaysDestroyAttr *A);
   bool VisitAlwaysDestroyAttr(AlwaysDestroyAttr *A) {
     return true; 
@@ -140,16 +149,48 @@
   bool VisitArgumentWithTypeTagAttr(ArgumentWithTypeTagAttr *A) {
     return true; 
   }
+  bool TraverseArmAgnosticAttr(ArmAgnosticAttr *A);
+  bool VisitArmAgnosticAttr(ArmAgnosticAttr *A) {
+    return true; 
+  }
   bool TraverseArmBuiltinAliasAttr(ArmBuiltinAliasAttr *A);
   bool VisitArmBuiltinAliasAttr(ArmBuiltinAliasAttr *A) {
+    return true; 
+  }
+  bool TraverseArmInAttr(ArmInAttr *A);
+  bool VisitArmInAttr(ArmInAttr *A) {
+    return true; 
+  }
+  bool TraverseArmInOutAttr(ArmInOutAttr *A);
+  bool VisitArmInOutAttr(ArmInOutAttr *A) {
+    return true; 
+  }
+  bool TraverseArmLocallyStreamingAttr(ArmLocallyStreamingAttr *A);
+  bool VisitArmLocallyStreamingAttr(ArmLocallyStreamingAttr *A) {
     return true; 
   }
   bool TraverseArmMveStrictPolymorphismAttr(ArmMveStrictPolymorphismAttr *A);
   bool VisitArmMveStrictPolymorphismAttr(ArmMveStrictPolymorphismAttr *A) {
     return true; 
   }
+  bool TraverseArmNewAttr(ArmNewAttr *A);
+  bool VisitArmNewAttr(ArmNewAttr *A) {
+    return true; 
+  }
+  bool TraverseArmOutAttr(ArmOutAttr *A);
+  bool VisitArmOutAttr(ArmOutAttr *A) {
+    return true; 
+  }
+  bool TraverseArmPreservesAttr(ArmPreservesAttr *A);
+  bool VisitArmPreservesAttr(ArmPreservesAttr *A) {
+    return true; 
+  }
   bool TraverseArmStreamingAttr(ArmStreamingAttr *A);
   bool VisitArmStreamingAttr(ArmStreamingAttr *A) {
+    return true; 
+  }
+  bool TraverseArmStreamingCompatibleAttr(ArmStreamingCompatibleAttr *A);
+  bool VisitArmStreamingCompatibleAttr(ArmStreamingCompatibleAttr *A) {
     return true; 
   }
   bool TraverseArtificialAttr(ArtificialAttr *A);
@@ -176,10 +217,6 @@
   bool VisitAssumeAlignedAttr(AssumeAlignedAttr *A) {
     return true; 
   }
-  bool TraverseAssumptionAttr(AssumptionAttr *A);
-  bool VisitAssumptionAttr(AssumptionAttr *A) {
-    return true; 
-  }
   bool TraverseAvailabilityAttr(AvailabilityAttr *A);
   bool VisitAvailabilityAttr(AvailabilityAttr *A) {
     return true; 
@@ -188,8 +225,16 @@
   bool VisitAvailableOnlyInDefaultEvalMethodAttr(AvailableOnlyInDefaultEvalMethodAttr *A) {
     return true; 
   }
+  bool TraverseBPFFastCallAttr(BPFFastCallAttr *A);
+  bool VisitBPFFastCallAttr(BPFFastCallAttr *A) {
+    return true; 
+  }
   bool TraverseBPFPreserveAccessIndexAttr(BPFPreserveAccessIndexAttr *A);
   bool VisitBPFPreserveAccessIndexAttr(BPFPreserveAccessIndexAttr *A) {
+    return true; 
+  }
+  bool TraverseBPFPreserveStaticOffsetAttr(BPFPreserveStaticOffsetAttr *A);
+  bool VisitBPFPreserveStaticOffsetAttr(BPFPreserveStaticOffsetAttr *A) {
     return true; 
   }
   bool TraverseBTFDeclTagAttr(BTFDeclTagAttr *A);
@@ -198,6 +243,10 @@
   }
   bool TraverseBTFTypeTagAttr(BTFTypeTagAttr *A);
   bool VisitBTFTypeTagAttr(BTFTypeTagAttr *A) {
+    return true; 
+  }
+  bool TraverseBlockingAttr(BlockingAttr *A);
+  bool VisitBlockingAttr(BlockingAttr *A) {
     return true; 
   }
   bool TraverseBlocksAttr(BlocksAttr *A);
@@ -276,6 +325,10 @@
   bool VisitCUDAGlobalAttr(CUDAGlobalAttr *A) {
     return true; 
   }
+  bool TraverseCUDAGridConstantAttr(CUDAGridConstantAttr *A);
+  bool VisitCUDAGridConstantAttr(CUDAGridConstantAttr *A) {
+    return true; 
+  }
   bool TraverseCUDAHostAttr(CUDAHostAttr *A);
   bool VisitCUDAHostAttr(CUDAHostAttr *A) {
     return true; 
@@ -294,6 +347,10 @@
   }
   bool TraverseCXX11NoReturnAttr(CXX11NoReturnAttr *A);
   bool VisitCXX11NoReturnAttr(CXX11NoReturnAttr *A) {
+    return true; 
+  }
+  bool TraverseCXXAssumeAttr(CXXAssumeAttr *A);
+  bool VisitCXXAssumeAttr(CXXAssumeAttr *A) {
     return true; 
   }
   bool TraverseCallableWhenAttr(CallableWhenAttr *A);
@@ -324,12 +381,24 @@
   bool VisitCleanupAttr(CleanupAttr *A) {
     return true; 
   }
+  bool TraverseClspvLibclcBuiltinAttr(ClspvLibclcBuiltinAttr *A);
+  bool VisitClspvLibclcBuiltinAttr(ClspvLibclcBuiltinAttr *A) {
+    return true; 
+  }
   bool TraverseCmseNSCallAttr(CmseNSCallAttr *A);
   bool VisitCmseNSCallAttr(CmseNSCallAttr *A) {
     return true; 
   }
   bool TraverseCmseNSEntryAttr(CmseNSEntryAttr *A);
   bool VisitCmseNSEntryAttr(CmseNSEntryAttr *A) {
+    return true; 
+  }
+  bool TraverseCodeAlignAttr(CodeAlignAttr *A);
+  bool VisitCodeAlignAttr(CodeAlignAttr *A) {
+    return true; 
+  }
+  bool TraverseCodeModelAttr(CodeModelAttr *A);
+  bool VisitCodeModelAttr(CodeModelAttr *A) {
     return true; 
   }
   bool TraverseCodeSegAttr(CodeSegAttr *A);
@@ -370,6 +439,42 @@
   }
   bool TraverseConvergentAttr(ConvergentAttr *A);
   bool VisitConvergentAttr(ConvergentAttr *A) {
+    return true; 
+  }
+  bool TraverseCoroAwaitElidableAttr(CoroAwaitElidableAttr *A);
+  bool VisitCoroAwaitElidableAttr(CoroAwaitElidableAttr *A) {
+    return true; 
+  }
+  bool TraverseCoroAwaitElidableArgumentAttr(CoroAwaitElidableArgumentAttr *A);
+  bool VisitCoroAwaitElidableArgumentAttr(CoroAwaitElidableArgumentAttr *A) {
+    return true; 
+  }
+  bool TraverseCoroDisableLifetimeBoundAttr(CoroDisableLifetimeBoundAttr *A);
+  bool VisitCoroDisableLifetimeBoundAttr(CoroDisableLifetimeBoundAttr *A) {
+    return true; 
+  }
+  bool TraverseCoroLifetimeBoundAttr(CoroLifetimeBoundAttr *A);
+  bool VisitCoroLifetimeBoundAttr(CoroLifetimeBoundAttr *A) {
+    return true; 
+  }
+  bool TraverseCoroOnlyDestroyWhenCompleteAttr(CoroOnlyDestroyWhenCompleteAttr *A);
+  bool VisitCoroOnlyDestroyWhenCompleteAttr(CoroOnlyDestroyWhenCompleteAttr *A) {
+    return true; 
+  }
+  bool TraverseCoroReturnTypeAttr(CoroReturnTypeAttr *A);
+  bool VisitCoroReturnTypeAttr(CoroReturnTypeAttr *A) {
+    return true; 
+  }
+  bool TraverseCoroWrapperAttr(CoroWrapperAttr *A);
+  bool VisitCoroWrapperAttr(CoroWrapperAttr *A) {
+    return true; 
+  }
+  bool TraverseCountedByAttr(CountedByAttr *A);
+  bool VisitCountedByAttr(CountedByAttr *A) {
+    return true; 
+  }
+  bool TraverseCountedByOrNullAttr(CountedByOrNullAttr *A);
+  bool VisitCountedByOrNullAttr(CountedByOrNullAttr *A) {
     return true; 
   }
   bool TraverseDLLExportAttr(DLLExportAttr *A);
@@ -444,6 +549,10 @@
   bool VisitExclusiveTrylockFunctionAttr(ExclusiveTrylockFunctionAttr *A) {
     return true; 
   }
+  bool TraverseExplicitInitAttr(ExplicitInitAttr *A);
+  bool VisitExplicitInitAttr(ExplicitInitAttr *A) {
+    return true; 
+  }
   bool TraverseExternalSourceSymbolAttr(ExternalSourceSymbolAttr *A);
   bool VisitExternalSourceSymbolAttr(ExternalSourceSymbolAttr *A) {
     return true; 
@@ -496,12 +605,40 @@
   bool VisitHIPManagedAttr(HIPManagedAttr *A) {
     return true; 
   }
+  bool TraverseHLSLContainedTypeAttr(HLSLContainedTypeAttr *A);
+  bool VisitHLSLContainedTypeAttr(HLSLContainedTypeAttr *A) {
+    return true; 
+  }
+  bool TraverseHLSLControlFlowHintAttr(HLSLControlFlowHintAttr *A);
+  bool VisitHLSLControlFlowHintAttr(HLSLControlFlowHintAttr *A) {
+    return true; 
+  }
   bool TraverseHLSLGroupSharedAddressSpaceAttr(HLSLGroupSharedAddressSpaceAttr *A);
   bool VisitHLSLGroupSharedAddressSpaceAttr(HLSLGroupSharedAddressSpaceAttr *A) {
     return true; 
   }
+  bool TraverseHLSLLoopHintAttr(HLSLLoopHintAttr *A);
+  bool VisitHLSLLoopHintAttr(HLSLLoopHintAttr *A) {
+    return true; 
+  }
   bool TraverseHLSLNumThreadsAttr(HLSLNumThreadsAttr *A);
   bool VisitHLSLNumThreadsAttr(HLSLNumThreadsAttr *A) {
+    return true; 
+  }
+  bool TraverseHLSLPackOffsetAttr(HLSLPackOffsetAttr *A);
+  bool VisitHLSLPackOffsetAttr(HLSLPackOffsetAttr *A) {
+    return true; 
+  }
+  bool TraverseHLSLParamModifierAttr(HLSLParamModifierAttr *A);
+  bool VisitHLSLParamModifierAttr(HLSLParamModifierAttr *A) {
+    return true; 
+  }
+  bool TraverseHLSLROVAttr(HLSLROVAttr *A);
+  bool VisitHLSLROVAttr(HLSLROVAttr *A) {
+    return true; 
+  }
+  bool TraverseHLSLRawBufferAttr(HLSLRawBufferAttr *A);
+  bool VisitHLSLRawBufferAttr(HLSLRawBufferAttr *A) {
     return true; 
   }
   bool TraverseHLSLResourceAttr(HLSLResourceAttr *A);
@@ -512,20 +649,40 @@
   bool VisitHLSLResourceBindingAttr(HLSLResourceBindingAttr *A) {
     return true; 
   }
+  bool TraverseHLSLResourceClassAttr(HLSLResourceClassAttr *A);
+  bool VisitHLSLResourceClassAttr(HLSLResourceClassAttr *A) {
+    return true; 
+  }
   bool TraverseHLSLSV_DispatchThreadIDAttr(HLSLSV_DispatchThreadIDAttr *A);
   bool VisitHLSLSV_DispatchThreadIDAttr(HLSLSV_DispatchThreadIDAttr *A) {
+    return true; 
+  }
+  bool TraverseHLSLSV_GroupIDAttr(HLSLSV_GroupIDAttr *A);
+  bool VisitHLSLSV_GroupIDAttr(HLSLSV_GroupIDAttr *A) {
     return true; 
   }
   bool TraverseHLSLSV_GroupIndexAttr(HLSLSV_GroupIndexAttr *A);
   bool VisitHLSLSV_GroupIndexAttr(HLSLSV_GroupIndexAttr *A) {
     return true; 
   }
+  bool TraverseHLSLSV_GroupThreadIDAttr(HLSLSV_GroupThreadIDAttr *A);
+  bool VisitHLSLSV_GroupThreadIDAttr(HLSLSV_GroupThreadIDAttr *A) {
+    return true; 
+  }
   bool TraverseHLSLShaderAttr(HLSLShaderAttr *A);
   bool VisitHLSLShaderAttr(HLSLShaderAttr *A) {
     return true; 
   }
+  bool TraverseHLSLWaveSizeAttr(HLSLWaveSizeAttr *A);
+  bool VisitHLSLWaveSizeAttr(HLSLWaveSizeAttr *A) {
+    return true; 
+  }
   bool TraverseHotAttr(HotAttr *A);
   bool VisitHotAttr(HotAttr *A) {
+    return true; 
+  }
+  bool TraverseHybridPatchableAttr(HybridPatchableAttr *A);
+  bool VisitHybridPatchableAttr(HybridPatchableAttr *A) {
     return true; 
   }
   bool TraverseIBActionAttr(IBActionAttr *A);
@@ -576,6 +733,10 @@
   bool VisitLifetimeBoundAttr(LifetimeBoundAttr *A) {
     return true; 
   }
+  bool TraverseLifetimeCaptureByAttr(LifetimeCaptureByAttr *A);
+  bool VisitLifetimeCaptureByAttr(LifetimeCaptureByAttr *A) {
+    return true; 
+  }
   bool TraverseLikelyAttr(LikelyAttr *A);
   bool VisitLikelyAttr(LikelyAttr *A) {
     return true; 
@@ -600,6 +761,10 @@
   bool VisitM68kInterruptAttr(M68kInterruptAttr *A) {
     return true; 
   }
+  bool TraverseM68kRTDAttr(M68kRTDAttr *A);
+  bool VisitM68kRTDAttr(M68kRTDAttr *A) {
+    return true; 
+  }
   bool TraverseMIGServerRoutineAttr(MIGServerRoutineAttr *A);
   bool VisitMIGServerRoutineAttr(MIGServerRoutineAttr *A) {
     return true; 
@@ -610,6 +775,10 @@
   }
   bool TraverseMSAllocatorAttr(MSAllocatorAttr *A);
   bool VisitMSAllocatorAttr(MSAllocatorAttr *A) {
+    return true; 
+  }
+  bool TraverseMSConstexprAttr(MSConstexprAttr *A);
+  bool VisitMSConstexprAttr(MSConstexprAttr *A) {
     return true; 
   }
   bool TraverseMSInheritanceAttr(MSInheritanceAttr *A);
@@ -724,6 +893,10 @@
   bool VisitNoCommonAttr(NoCommonAttr *A) {
     return true; 
   }
+  bool TraverseNoConvergentAttr(NoConvergentAttr *A);
+  bool VisitNoConvergentAttr(NoConvergentAttr *A) {
+    return true; 
+  }
   bool TraverseNoDebugAttr(NoDebugAttr *A);
   bool VisitNoDebugAttr(NoDebugAttr *A) {
     return true; 
@@ -780,6 +953,10 @@
   bool VisitNoSanitizeAttr(NoSanitizeAttr *A) {
     return true; 
   }
+  bool TraverseNoSpecializationsAttr(NoSpecializationsAttr *A);
+  bool VisitNoSpecializationsAttr(NoSpecializationsAttr *A) {
+    return true; 
+  }
   bool TraverseNoSpeculativeLoadHardeningAttr(NoSpeculativeLoadHardeningAttr *A);
   bool VisitNoSpeculativeLoadHardeningAttr(NoSpeculativeLoadHardeningAttr *A) {
     return true; 
@@ -800,12 +977,24 @@
   bool VisitNoThrowAttr(NoThrowAttr *A) {
     return true; 
   }
+  bool TraverseNoTrivialAutoVarInitAttr(NoTrivialAutoVarInitAttr *A);
+  bool VisitNoTrivialAutoVarInitAttr(NoTrivialAutoVarInitAttr *A) {
+    return true; 
+  }
   bool TraverseNoUniqueAddressAttr(NoUniqueAddressAttr *A);
   bool VisitNoUniqueAddressAttr(NoUniqueAddressAttr *A) {
     return true; 
   }
   bool TraverseNoUwtableAttr(NoUwtableAttr *A);
   bool VisitNoUwtableAttr(NoUwtableAttr *A) {
+    return true; 
+  }
+  bool TraverseNonAllocatingAttr(NonAllocatingAttr *A);
+  bool VisitNonAllocatingAttr(NonAllocatingAttr *A) {
+    return true; 
+  }
+  bool TraverseNonBlockingAttr(NonBlockingAttr *A);
+  bool VisitNonBlockingAttr(NonBlockingAttr *A) {
     return true; 
   }
   bool TraverseNonNullAttr(NonNullAttr *A);
@@ -818,6 +1007,10 @@
   }
   bool TraverseOMPAllocateDeclAttr(OMPAllocateDeclAttr *A);
   bool VisitOMPAllocateDeclAttr(OMPAllocateDeclAttr *A) {
+    return true; 
+  }
+  bool TraverseOMPAssumeAttr(OMPAssumeAttr *A);
+  bool VisitOMPAssumeAttr(OMPAssumeAttr *A) {
     return true; 
   }
   bool TraverseOMPCaptureKindAttr(OMPCaptureKindAttr *A);
@@ -1100,12 +1293,20 @@
   bool VisitPreferredNameAttr(PreferredNameAttr *A) {
     return true; 
   }
+  bool TraversePreferredTypeAttr(PreferredTypeAttr *A);
+  bool VisitPreferredTypeAttr(PreferredTypeAttr *A) {
+    return true; 
+  }
   bool TraversePreserveAllAttr(PreserveAllAttr *A);
   bool VisitPreserveAllAttr(PreserveAllAttr *A) {
     return true; 
   }
   bool TraversePreserveMostAttr(PreserveMostAttr *A);
   bool VisitPreserveMostAttr(PreserveMostAttr *A) {
+    return true; 
+  }
+  bool TraversePreserveNoneAttr(PreserveNoneAttr *A);
+  bool VisitPreserveNoneAttr(PreserveNoneAttr *A) {
     return true; 
   }
   bool TraversePtGuardedByAttr(PtGuardedByAttr *A);
@@ -1132,6 +1333,10 @@
   bool VisitRISCVInterruptAttr(RISCVInterruptAttr *A) {
     return true; 
   }
+  bool TraverseRISCVVectorCCAttr(RISCVVectorCCAttr *A);
+  bool VisitRISCVVectorCCAttr(RISCVVectorCCAttr *A) {
+    return true; 
+  }
   bool TraverseRandomizeLayoutAttr(RandomizeLayoutAttr *A);
   bool VisitRandomizeLayoutAttr(RandomizeLayoutAttr *A) {
     return true; 
@@ -1154,10 +1359,6 @@
   }
   bool TraverseReleaseHandleAttr(ReleaseHandleAttr *A);
   bool VisitReleaseHandleAttr(ReleaseHandleAttr *A) {
-    return true; 
-  }
-  bool TraverseRenderScriptKernelAttr(RenderScriptKernelAttr *A);
-  bool VisitRenderScriptKernelAttr(RenderScriptKernelAttr *A) {
     return true; 
   }
   bool TraverseReqdWorkGroupSizeAttr(ReqdWorkGroupSizeAttr *A);
@@ -1196,6 +1397,10 @@
   bool VisitSYCLKernelAttr(SYCLKernelAttr *A) {
     return true; 
   }
+  bool TraverseSYCLKernelEntryPointAttr(SYCLKernelEntryPointAttr *A);
+  bool VisitSYCLKernelEntryPointAttr(SYCLKernelEntryPointAttr *A) {
+    return true; 
+  }
   bool TraverseSYCLSpecialClassAttr(SYCLSpecialClassAttr *A);
   bool VisitSYCLSpecialClassAttr(SYCLSpecialClassAttr *A) {
     return true; 
@@ -1222,6 +1427,14 @@
   }
   bool TraverseSharedTrylockFunctionAttr(SharedTrylockFunctionAttr *A);
   bool VisitSharedTrylockFunctionAttr(SharedTrylockFunctionAttr *A) {
+    return true; 
+  }
+  bool TraverseSizedByAttr(SizedByAttr *A);
+  bool VisitSizedByAttr(SizedByAttr *A) {
+    return true; 
+  }
+  bool TraverseSizedByOrNullAttr(SizedByOrNullAttr *A);
+  bool VisitSizedByOrNullAttr(SizedByOrNullAttr *A) {
     return true; 
   }
   bool TraverseSpeculativeLoadHardeningAttr(SpeculativeLoadHardeningAttr *A);
@@ -1296,6 +1509,14 @@
   bool VisitSwiftErrorResultAttr(SwiftErrorResultAttr *A) {
     return true; 
   }
+  bool TraverseSwiftImportAsNonGenericAttr(SwiftImportAsNonGenericAttr *A);
+  bool VisitSwiftImportAsNonGenericAttr(SwiftImportAsNonGenericAttr *A) {
+    return true; 
+  }
+  bool TraverseSwiftImportPropertyAsAccessorsAttr(SwiftImportPropertyAsAccessorsAttr *A);
+  bool VisitSwiftImportPropertyAsAccessorsAttr(SwiftImportPropertyAsAccessorsAttr *A) {
+    return true; 
+  }
   bool TraverseSwiftIndirectResultAttr(SwiftIndirectResultAttr *A);
   bool VisitSwiftIndirectResultAttr(SwiftIndirectResultAttr *A) {
     return true; 
@@ -1314,6 +1535,14 @@
   }
   bool TraverseSwiftPrivateAttr(SwiftPrivateAttr *A);
   bool VisitSwiftPrivateAttr(SwiftPrivateAttr *A) {
+    return true; 
+  }
+  bool TraverseSwiftVersionedAdditionAttr(SwiftVersionedAdditionAttr *A);
+  bool VisitSwiftVersionedAdditionAttr(SwiftVersionedAdditionAttr *A) {
+    return true; 
+  }
+  bool TraverseSwiftVersionedRemovalAttr(SwiftVersionedRemovalAttr *A);
+  bool VisitSwiftVersionedRemovalAttr(SwiftVersionedRemovalAttr *A) {
     return true; 
   }
   bool TraverseSysVABIAttr(SysVABIAttr *A);
@@ -1422,6 +1651,10 @@
   }
   bool TraverseUuidAttr(UuidAttr *A);
   bool VisitUuidAttr(UuidAttr *A) {
+    return true; 
+  }
+  bool TraverseVTablePointerAuthenticationAttr(VTablePointerAuthenticationAttr *A);
+  bool VisitVTablePointerAuthenticationAttr(VTablePointerAuthenticationAttr *A) {
     return true; 
   }
   bool TraverseVecReturnAttr(VecReturnAttr *A);
@@ -1535,6 +1768,21 @@ bool VISITORCLASS<Derived>::TraverseAMDGPUKernelCallAttr(AMDGPUKernelCallAttr *A
   if (!getDerived().VisitAttr(A))
     return false;
   if (!getDerived().VisitAMDGPUKernelCallAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseAMDGPUMaxNumWorkGroupsAttr(AMDGPUMaxNumWorkGroupsAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitAMDGPUMaxNumWorkGroupsAttr(A))
+    return false;
+  if (!getDerived().TraverseStmt(A->getMaxNumWorkGroupsX()))
+    return false;
+  if (!getDerived().TraverseStmt(A->getMaxNumWorkGroupsY()))
+    return false;
+  if (!getDerived().TraverseStmt(A->getMaxNumWorkGroupsZ()))
     return false;
   return true;
 }
@@ -1748,6 +1996,15 @@ bool VISITORCLASS<Derived>::TraverseAllocSizeAttr(AllocSizeAttr *A) {
 }
 
 template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseAllocatingAttr(AllocatingAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitAllocatingAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
 bool VISITORCLASS<Derived>::TraverseAlwaysDestroyAttr(AlwaysDestroyAttr *A) {
   if (!getDerived().VisitAttr(A))
     return false;
@@ -1870,10 +2127,46 @@ bool VISITORCLASS<Derived>::TraverseArgumentWithTypeTagAttr(ArgumentWithTypeTagA
 }
 
 template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseArmAgnosticAttr(ArmAgnosticAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitArmAgnosticAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
 bool VISITORCLASS<Derived>::TraverseArmBuiltinAliasAttr(ArmBuiltinAliasAttr *A) {
   if (!getDerived().VisitAttr(A))
     return false;
   if (!getDerived().VisitArmBuiltinAliasAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseArmInAttr(ArmInAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitArmInAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseArmInOutAttr(ArmInOutAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitArmInOutAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseArmLocallyStreamingAttr(ArmLocallyStreamingAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitArmLocallyStreamingAttr(A))
     return false;
   return true;
 }
@@ -1888,10 +2181,46 @@ bool VISITORCLASS<Derived>::TraverseArmMveStrictPolymorphismAttr(ArmMveStrictPol
 }
 
 template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseArmNewAttr(ArmNewAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitArmNewAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseArmOutAttr(ArmOutAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitArmOutAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseArmPreservesAttr(ArmPreservesAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitArmPreservesAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
 bool VISITORCLASS<Derived>::TraverseArmStreamingAttr(ArmStreamingAttr *A) {
   if (!getDerived().VisitAttr(A))
     return false;
   if (!getDerived().VisitArmStreamingAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseArmStreamingCompatibleAttr(ArmStreamingCompatibleAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitArmStreamingCompatibleAttr(A))
     return false;
   return true;
 }
@@ -1979,15 +2308,6 @@ bool VISITORCLASS<Derived>::TraverseAssumeAlignedAttr(AssumeAlignedAttr *A) {
 }
 
 template <typename Derived>
-bool VISITORCLASS<Derived>::TraverseAssumptionAttr(AssumptionAttr *A) {
-  if (!getDerived().VisitAttr(A))
-    return false;
-  if (!getDerived().VisitAssumptionAttr(A))
-    return false;
-  return true;
-}
-
-template <typename Derived>
 bool VISITORCLASS<Derived>::TraverseAvailabilityAttr(AvailabilityAttr *A) {
   if (!getDerived().VisitAttr(A))
     return false;
@@ -2006,10 +2326,28 @@ bool VISITORCLASS<Derived>::TraverseAvailableOnlyInDefaultEvalMethodAttr(Availab
 }
 
 template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseBPFFastCallAttr(BPFFastCallAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitBPFFastCallAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
 bool VISITORCLASS<Derived>::TraverseBPFPreserveAccessIndexAttr(BPFPreserveAccessIndexAttr *A) {
   if (!getDerived().VisitAttr(A))
     return false;
   if (!getDerived().VisitBPFPreserveAccessIndexAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseBPFPreserveStaticOffsetAttr(BPFPreserveStaticOffsetAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitBPFPreserveStaticOffsetAttr(A))
     return false;
   return true;
 }
@@ -2028,6 +2366,15 @@ bool VISITORCLASS<Derived>::TraverseBTFTypeTagAttr(BTFTypeTagAttr *A) {
   if (!getDerived().VisitAttr(A))
     return false;
   if (!getDerived().VisitBTFTypeTagAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseBlockingAttr(BlockingAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitBlockingAttr(A))
     return false;
   return true;
 }
@@ -2204,6 +2551,15 @@ bool VISITORCLASS<Derived>::TraverseCUDAGlobalAttr(CUDAGlobalAttr *A) {
 }
 
 template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseCUDAGridConstantAttr(CUDAGridConstantAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitCUDAGridConstantAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
 bool VISITORCLASS<Derived>::TraverseCUDAHostAttr(CUDAHostAttr *A) {
   if (!getDerived().VisitAttr(A))
     return false;
@@ -2231,6 +2587,8 @@ bool VISITORCLASS<Derived>::TraverseCUDALaunchBoundsAttr(CUDALaunchBoundsAttr *A
     return false;
   if (!getDerived().TraverseStmt(A->getMinBlocks()))
     return false;
+  if (!getDerived().TraverseStmt(A->getMaxBlocks()))
+    return false;
   return true;
 }
 
@@ -2248,6 +2606,17 @@ bool VISITORCLASS<Derived>::TraverseCXX11NoReturnAttr(CXX11NoReturnAttr *A) {
   if (!getDerived().VisitAttr(A))
     return false;
   if (!getDerived().VisitCXX11NoReturnAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseCXXAssumeAttr(CXXAssumeAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitCXXAssumeAttr(A))
+    return false;
+  if (!getDerived().TraverseStmt(A->getAssumption()))
     return false;
   return true;
 }
@@ -2316,6 +2685,15 @@ bool VISITORCLASS<Derived>::TraverseCleanupAttr(CleanupAttr *A) {
 }
 
 template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseClspvLibclcBuiltinAttr(ClspvLibclcBuiltinAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitClspvLibclcBuiltinAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
 bool VISITORCLASS<Derived>::TraverseCmseNSCallAttr(CmseNSCallAttr *A) {
   if (!getDerived().VisitAttr(A))
     return false;
@@ -2329,6 +2707,26 @@ bool VISITORCLASS<Derived>::TraverseCmseNSEntryAttr(CmseNSEntryAttr *A) {
   if (!getDerived().VisitAttr(A))
     return false;
   if (!getDerived().VisitCmseNSEntryAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseCodeAlignAttr(CodeAlignAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitCodeAlignAttr(A))
+    return false;
+  if (!getDerived().TraverseStmt(A->getAlignment()))
+    return false;
+  return true;
+}
+
+template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseCodeModelAttr(CodeModelAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitCodeModelAttr(A))
     return false;
   return true;
 }
@@ -2419,6 +2817,91 @@ bool VISITORCLASS<Derived>::TraverseConvergentAttr(ConvergentAttr *A) {
   if (!getDerived().VisitAttr(A))
     return false;
   if (!getDerived().VisitConvergentAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseCoroAwaitElidableAttr(CoroAwaitElidableAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitCoroAwaitElidableAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseCoroAwaitElidableArgumentAttr(CoroAwaitElidableArgumentAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitCoroAwaitElidableArgumentAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseCoroDisableLifetimeBoundAttr(CoroDisableLifetimeBoundAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitCoroDisableLifetimeBoundAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseCoroLifetimeBoundAttr(CoroLifetimeBoundAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitCoroLifetimeBoundAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseCoroOnlyDestroyWhenCompleteAttr(CoroOnlyDestroyWhenCompleteAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitCoroOnlyDestroyWhenCompleteAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseCoroReturnTypeAttr(CoroReturnTypeAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitCoroReturnTypeAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseCoroWrapperAttr(CoroWrapperAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitCoroWrapperAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseCountedByAttr(CountedByAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitCountedByAttr(A))
+    return false;
+  if (!getDerived().TraverseStmt(A->getCount()))
+    return false;
+  return true;
+}
+
+template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseCountedByOrNullAttr(CountedByOrNullAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitCountedByOrNullAttr(A))
+    return false;
+  if (!getDerived().TraverseStmt(A->getCount()))
     return false;
   return true;
 }
@@ -2600,6 +3083,15 @@ bool VISITORCLASS<Derived>::TraverseExclusiveTrylockFunctionAttr(ExclusiveTryloc
 }
 
 template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseExplicitInitAttr(ExplicitInitAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitExplicitInitAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
 bool VISITORCLASS<Derived>::TraverseExternalSourceSymbolAttr(ExternalSourceSymbolAttr *A) {
   if (!getDerived().VisitAttr(A))
     return false;
@@ -2719,6 +3211,27 @@ bool VISITORCLASS<Derived>::TraverseHIPManagedAttr(HIPManagedAttr *A) {
 }
 
 template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseHLSLContainedTypeAttr(HLSLContainedTypeAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitHLSLContainedTypeAttr(A))
+    return false;
+  if (auto *TSI = A->getTypeLoc())
+    if (!getDerived().TraverseTypeLoc(TSI->getTypeLoc()))
+      return false;
+  return true;
+}
+
+template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseHLSLControlFlowHintAttr(HLSLControlFlowHintAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitHLSLControlFlowHintAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
 bool VISITORCLASS<Derived>::TraverseHLSLGroupSharedAddressSpaceAttr(HLSLGroupSharedAddressSpaceAttr *A) {
   if (!getDerived().VisitAttr(A))
     return false;
@@ -2728,10 +3241,55 @@ bool VISITORCLASS<Derived>::TraverseHLSLGroupSharedAddressSpaceAttr(HLSLGroupSha
 }
 
 template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseHLSLLoopHintAttr(HLSLLoopHintAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitHLSLLoopHintAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
 bool VISITORCLASS<Derived>::TraverseHLSLNumThreadsAttr(HLSLNumThreadsAttr *A) {
   if (!getDerived().VisitAttr(A))
     return false;
   if (!getDerived().VisitHLSLNumThreadsAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseHLSLPackOffsetAttr(HLSLPackOffsetAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitHLSLPackOffsetAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseHLSLParamModifierAttr(HLSLParamModifierAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitHLSLParamModifierAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseHLSLROVAttr(HLSLROVAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitHLSLROVAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseHLSLRawBufferAttr(HLSLRawBufferAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitHLSLRawBufferAttr(A))
     return false;
   return true;
 }
@@ -2755,10 +3313,28 @@ bool VISITORCLASS<Derived>::TraverseHLSLResourceBindingAttr(HLSLResourceBindingA
 }
 
 template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseHLSLResourceClassAttr(HLSLResourceClassAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitHLSLResourceClassAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
 bool VISITORCLASS<Derived>::TraverseHLSLSV_DispatchThreadIDAttr(HLSLSV_DispatchThreadIDAttr *A) {
   if (!getDerived().VisitAttr(A))
     return false;
   if (!getDerived().VisitHLSLSV_DispatchThreadIDAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseHLSLSV_GroupIDAttr(HLSLSV_GroupIDAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitHLSLSV_GroupIDAttr(A))
     return false;
   return true;
 }
@@ -2773,6 +3349,15 @@ bool VISITORCLASS<Derived>::TraverseHLSLSV_GroupIndexAttr(HLSLSV_GroupIndexAttr 
 }
 
 template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseHLSLSV_GroupThreadIDAttr(HLSLSV_GroupThreadIDAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitHLSLSV_GroupThreadIDAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
 bool VISITORCLASS<Derived>::TraverseHLSLShaderAttr(HLSLShaderAttr *A) {
   if (!getDerived().VisitAttr(A))
     return false;
@@ -2782,10 +3367,28 @@ bool VISITORCLASS<Derived>::TraverseHLSLShaderAttr(HLSLShaderAttr *A) {
 }
 
 template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseHLSLWaveSizeAttr(HLSLWaveSizeAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitHLSLWaveSizeAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
 bool VISITORCLASS<Derived>::TraverseHotAttr(HotAttr *A) {
   if (!getDerived().VisitAttr(A))
     return false;
   if (!getDerived().VisitHotAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseHybridPatchableAttr(HybridPatchableAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitHybridPatchableAttr(A))
     return false;
   return true;
 }
@@ -2902,6 +3505,15 @@ bool VISITORCLASS<Derived>::TraverseLifetimeBoundAttr(LifetimeBoundAttr *A) {
 }
 
 template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseLifetimeCaptureByAttr(LifetimeCaptureByAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitLifetimeCaptureByAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
 bool VISITORCLASS<Derived>::TraverseLikelyAttr(LikelyAttr *A) {
   if (!getDerived().VisitAttr(A))
     return false;
@@ -2968,6 +3580,15 @@ bool VISITORCLASS<Derived>::TraverseM68kInterruptAttr(M68kInterruptAttr *A) {
 }
 
 template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseM68kRTDAttr(M68kRTDAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitM68kRTDAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
 bool VISITORCLASS<Derived>::TraverseMIGServerRoutineAttr(MIGServerRoutineAttr *A) {
   if (!getDerived().VisitAttr(A))
     return false;
@@ -2990,6 +3611,15 @@ bool VISITORCLASS<Derived>::TraverseMSAllocatorAttr(MSAllocatorAttr *A) {
   if (!getDerived().VisitAttr(A))
     return false;
   if (!getDerived().VisitMSAllocatorAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseMSConstexprAttr(MSConstexprAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitMSConstexprAttr(A))
     return false;
   return true;
 }
@@ -3247,6 +3877,15 @@ bool VISITORCLASS<Derived>::TraverseNoCommonAttr(NoCommonAttr *A) {
 }
 
 template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseNoConvergentAttr(NoConvergentAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitNoConvergentAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
 bool VISITORCLASS<Derived>::TraverseNoDebugAttr(NoDebugAttr *A) {
   if (!getDerived().VisitAttr(A))
     return false;
@@ -3373,6 +4012,15 @@ bool VISITORCLASS<Derived>::TraverseNoSanitizeAttr(NoSanitizeAttr *A) {
 }
 
 template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseNoSpecializationsAttr(NoSpecializationsAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitNoSpecializationsAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
 bool VISITORCLASS<Derived>::TraverseNoSpeculativeLoadHardeningAttr(NoSpeculativeLoadHardeningAttr *A) {
   if (!getDerived().VisitAttr(A))
     return false;
@@ -3418,6 +4066,15 @@ bool VISITORCLASS<Derived>::TraverseNoThrowAttr(NoThrowAttr *A) {
 }
 
 template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseNoTrivialAutoVarInitAttr(NoTrivialAutoVarInitAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitNoTrivialAutoVarInitAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
 bool VISITORCLASS<Derived>::TraverseNoUniqueAddressAttr(NoUniqueAddressAttr *A) {
   if (!getDerived().VisitAttr(A))
     return false;
@@ -3431,6 +4088,28 @@ bool VISITORCLASS<Derived>::TraverseNoUwtableAttr(NoUwtableAttr *A) {
   if (!getDerived().VisitAttr(A))
     return false;
   if (!getDerived().VisitNoUwtableAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseNonAllocatingAttr(NonAllocatingAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitNonAllocatingAttr(A))
+    return false;
+  if (!getDerived().TraverseStmt(A->getCond()))
+    return false;
+  return true;
+}
+
+template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseNonBlockingAttr(NonBlockingAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitNonBlockingAttr(A))
+    return false;
+  if (!getDerived().TraverseStmt(A->getCond()))
     return false;
   return true;
 }
@@ -3462,6 +4141,15 @@ bool VISITORCLASS<Derived>::TraverseOMPAllocateDeclAttr(OMPAllocateDeclAttr *A) 
   if (!getDerived().TraverseStmt(A->getAllocator()))
     return false;
   if (!getDerived().TraverseStmt(A->getAlignment()))
+    return false;
+  return true;
+}
+
+template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseOMPAssumeAttr(OMPAssumeAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitOMPAssumeAttr(A))
     return false;
   return true;
 }
@@ -4170,6 +4858,18 @@ bool VISITORCLASS<Derived>::TraversePreferredNameAttr(PreferredNameAttr *A) {
 }
 
 template <typename Derived>
+bool VISITORCLASS<Derived>::TraversePreferredTypeAttr(PreferredTypeAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitPreferredTypeAttr(A))
+    return false;
+  if (auto *TSI = A->getTypeLoc())
+    if (!getDerived().TraverseTypeLoc(TSI->getTypeLoc()))
+      return false;
+  return true;
+}
+
+template <typename Derived>
 bool VISITORCLASS<Derived>::TraversePreserveAllAttr(PreserveAllAttr *A) {
   if (!getDerived().VisitAttr(A))
     return false;
@@ -4183,6 +4883,15 @@ bool VISITORCLASS<Derived>::TraversePreserveMostAttr(PreserveMostAttr *A) {
   if (!getDerived().VisitAttr(A))
     return false;
   if (!getDerived().VisitPreserveMostAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
+bool VISITORCLASS<Derived>::TraversePreserveNoneAttr(PreserveNoneAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitPreserveNoneAttr(A))
     return false;
   return true;
 }
@@ -4239,6 +4948,15 @@ bool VISITORCLASS<Derived>::TraverseRISCVInterruptAttr(RISCVInterruptAttr *A) {
   if (!getDerived().VisitAttr(A))
     return false;
   if (!getDerived().VisitRISCVInterruptAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseRISCVVectorCCAttr(RISCVVectorCCAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitRISCVVectorCCAttr(A))
     return false;
   return true;
 }
@@ -4301,15 +5019,6 @@ bool VISITORCLASS<Derived>::TraverseReleaseHandleAttr(ReleaseHandleAttr *A) {
   if (!getDerived().VisitAttr(A))
     return false;
   if (!getDerived().VisitReleaseHandleAttr(A))
-    return false;
-  return true;
-}
-
-template <typename Derived>
-bool VISITORCLASS<Derived>::TraverseRenderScriptKernelAttr(RenderScriptKernelAttr *A) {
-  if (!getDerived().VisitAttr(A))
-    return false;
-  if (!getDerived().VisitRenderScriptKernelAttr(A))
     return false;
   return true;
 }
@@ -4404,6 +5113,18 @@ bool VISITORCLASS<Derived>::TraverseSYCLKernelAttr(SYCLKernelAttr *A) {
 }
 
 template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseSYCLKernelEntryPointAttr(SYCLKernelEntryPointAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitSYCLKernelEntryPointAttr(A))
+    return false;
+  if (auto *TSI = A->getKernelNameLoc())
+    if (!getDerived().TraverseTypeLoc(TSI->getTypeLoc()))
+      return false;
+  return true;
+}
+
+template <typename Derived>
 bool VISITORCLASS<Derived>::TraverseSYCLSpecialClassAttr(SYCLSpecialClassAttr *A) {
   if (!getDerived().VisitAttr(A))
     return false;
@@ -4473,6 +5194,28 @@ bool VISITORCLASS<Derived>::TraverseSharedTrylockFunctionAttr(SharedTrylockFunct
         return false;
     }
   }
+  return true;
+}
+
+template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseSizedByAttr(SizedByAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitSizedByAttr(A))
+    return false;
+  if (!getDerived().TraverseStmt(A->getSize()))
+    return false;
+  return true;
+}
+
+template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseSizedByOrNullAttr(SizedByOrNullAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitSizedByOrNullAttr(A))
+    return false;
+  if (!getDerived().TraverseStmt(A->getSize()))
+    return false;
   return true;
 }
 
@@ -4639,6 +5382,24 @@ bool VISITORCLASS<Derived>::TraverseSwiftErrorResultAttr(SwiftErrorResultAttr *A
 }
 
 template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseSwiftImportAsNonGenericAttr(SwiftImportAsNonGenericAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitSwiftImportAsNonGenericAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseSwiftImportPropertyAsAccessorsAttr(SwiftImportPropertyAsAccessorsAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitSwiftImportPropertyAsAccessorsAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
 bool VISITORCLASS<Derived>::TraverseSwiftIndirectResultAttr(SwiftIndirectResultAttr *A) {
   if (!getDerived().VisitAttr(A))
     return false;
@@ -4679,6 +5440,24 @@ bool VISITORCLASS<Derived>::TraverseSwiftPrivateAttr(SwiftPrivateAttr *A) {
   if (!getDerived().VisitAttr(A))
     return false;
   if (!getDerived().VisitSwiftPrivateAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseSwiftVersionedAdditionAttr(SwiftVersionedAdditionAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitSwiftVersionedAdditionAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseSwiftVersionedRemovalAttr(SwiftVersionedRemovalAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitSwiftVersionedRemovalAttr(A))
     return false;
   return true;
 }
@@ -4940,6 +5719,15 @@ bool VISITORCLASS<Derived>::TraverseUuidAttr(UuidAttr *A) {
 }
 
 template <typename Derived>
+bool VISITORCLASS<Derived>::TraverseVTablePointerAuthenticationAttr(VTablePointerAuthenticationAttr *A) {
+  if (!getDerived().VisitAttr(A))
+    return false;
+  if (!getDerived().VisitVTablePointerAuthenticationAttr(A))
+    return false;
+  return true;
+}
+
+template <typename Derived>
 bool VISITORCLASS<Derived>::TraverseVecReturnAttr(VecReturnAttr *A) {
   if (!getDerived().VisitAttr(A))
     return false;
@@ -5118,6 +5906,8 @@ bool VISITORCLASS<Derived>::TraverseAttr(Attr *A) {
       return getDerived().TraverseAMDGPUFlatWorkGroupSizeAttr(cast<AMDGPUFlatWorkGroupSizeAttr>(A));
     case attr::AMDGPUKernelCall:
       return getDerived().TraverseAMDGPUKernelCallAttr(cast<AMDGPUKernelCallAttr>(A));
+    case attr::AMDGPUMaxNumWorkGroups:
+      return getDerived().TraverseAMDGPUMaxNumWorkGroupsAttr(cast<AMDGPUMaxNumWorkGroupsAttr>(A));
     case attr::AMDGPUNumSGPR:
       return getDerived().TraverseAMDGPUNumSGPRAttr(cast<AMDGPUNumSGPRAttr>(A));
     case attr::AMDGPUNumVGPR:
@@ -5156,6 +5946,8 @@ bool VISITORCLASS<Derived>::TraverseAttr(Attr *A) {
       return getDerived().TraverseAllocAlignAttr(cast<AllocAlignAttr>(A));
     case attr::AllocSize:
       return getDerived().TraverseAllocSizeAttr(cast<AllocSizeAttr>(A));
+    case attr::Allocating:
+      return getDerived().TraverseAllocatingAttr(cast<AllocatingAttr>(A));
     case attr::AlwaysDestroy:
       return getDerived().TraverseAlwaysDestroyAttr(cast<AlwaysDestroyAttr>(A));
     case attr::AlwaysInline:
@@ -5176,12 +5968,28 @@ bool VISITORCLASS<Derived>::TraverseAttr(Attr *A) {
       return getDerived().TraverseArcWeakrefUnavailableAttr(cast<ArcWeakrefUnavailableAttr>(A));
     case attr::ArgumentWithTypeTag:
       return getDerived().TraverseArgumentWithTypeTagAttr(cast<ArgumentWithTypeTagAttr>(A));
+    case attr::ArmAgnostic:
+      return getDerived().TraverseArmAgnosticAttr(cast<ArmAgnosticAttr>(A));
     case attr::ArmBuiltinAlias:
       return getDerived().TraverseArmBuiltinAliasAttr(cast<ArmBuiltinAliasAttr>(A));
+    case attr::ArmIn:
+      return getDerived().TraverseArmInAttr(cast<ArmInAttr>(A));
+    case attr::ArmInOut:
+      return getDerived().TraverseArmInOutAttr(cast<ArmInOutAttr>(A));
+    case attr::ArmLocallyStreaming:
+      return getDerived().TraverseArmLocallyStreamingAttr(cast<ArmLocallyStreamingAttr>(A));
     case attr::ArmMveStrictPolymorphism:
       return getDerived().TraverseArmMveStrictPolymorphismAttr(cast<ArmMveStrictPolymorphismAttr>(A));
+    case attr::ArmNew:
+      return getDerived().TraverseArmNewAttr(cast<ArmNewAttr>(A));
+    case attr::ArmOut:
+      return getDerived().TraverseArmOutAttr(cast<ArmOutAttr>(A));
+    case attr::ArmPreserves:
+      return getDerived().TraverseArmPreservesAttr(cast<ArmPreservesAttr>(A));
     case attr::ArmStreaming:
       return getDerived().TraverseArmStreamingAttr(cast<ArmStreamingAttr>(A));
+    case attr::ArmStreamingCompatible:
+      return getDerived().TraverseArmStreamingCompatibleAttr(cast<ArmStreamingCompatibleAttr>(A));
     case attr::Artificial:
       return getDerived().TraverseArtificialAttr(cast<ArtificialAttr>(A));
     case attr::AsmLabel:
@@ -5194,18 +6002,22 @@ bool VISITORCLASS<Derived>::TraverseAttr(Attr *A) {
       return getDerived().TraverseAssertSharedLockAttr(cast<AssertSharedLockAttr>(A));
     case attr::AssumeAligned:
       return getDerived().TraverseAssumeAlignedAttr(cast<AssumeAlignedAttr>(A));
-    case attr::Assumption:
-      return getDerived().TraverseAssumptionAttr(cast<AssumptionAttr>(A));
     case attr::Availability:
       return getDerived().TraverseAvailabilityAttr(cast<AvailabilityAttr>(A));
     case attr::AvailableOnlyInDefaultEvalMethod:
       return getDerived().TraverseAvailableOnlyInDefaultEvalMethodAttr(cast<AvailableOnlyInDefaultEvalMethodAttr>(A));
+    case attr::BPFFastCall:
+      return getDerived().TraverseBPFFastCallAttr(cast<BPFFastCallAttr>(A));
     case attr::BPFPreserveAccessIndex:
       return getDerived().TraverseBPFPreserveAccessIndexAttr(cast<BPFPreserveAccessIndexAttr>(A));
+    case attr::BPFPreserveStaticOffset:
+      return getDerived().TraverseBPFPreserveStaticOffsetAttr(cast<BPFPreserveStaticOffsetAttr>(A));
     case attr::BTFDeclTag:
       return getDerived().TraverseBTFDeclTagAttr(cast<BTFDeclTagAttr>(A));
     case attr::BTFTypeTag:
       return getDerived().TraverseBTFTypeTagAttr(cast<BTFTypeTagAttr>(A));
+    case attr::Blocking:
+      return getDerived().TraverseBlockingAttr(cast<BlockingAttr>(A));
     case attr::Blocks:
       return getDerived().TraverseBlocksAttr(cast<BlocksAttr>(A));
     case attr::Builtin:
@@ -5244,6 +6056,8 @@ bool VISITORCLASS<Derived>::TraverseAttr(Attr *A) {
       return getDerived().TraverseCUDADeviceBuiltinTextureTypeAttr(cast<CUDADeviceBuiltinTextureTypeAttr>(A));
     case attr::CUDAGlobal:
       return getDerived().TraverseCUDAGlobalAttr(cast<CUDAGlobalAttr>(A));
+    case attr::CUDAGridConstant:
+      return getDerived().TraverseCUDAGridConstantAttr(cast<CUDAGridConstantAttr>(A));
     case attr::CUDAHost:
       return getDerived().TraverseCUDAHostAttr(cast<CUDAHostAttr>(A));
     case attr::CUDAInvalidTarget:
@@ -5254,6 +6068,8 @@ bool VISITORCLASS<Derived>::TraverseAttr(Attr *A) {
       return getDerived().TraverseCUDASharedAttr(cast<CUDASharedAttr>(A));
     case attr::CXX11NoReturn:
       return getDerived().TraverseCXX11NoReturnAttr(cast<CXX11NoReturnAttr>(A));
+    case attr::CXXAssume:
+      return getDerived().TraverseCXXAssumeAttr(cast<CXXAssumeAttr>(A));
     case attr::CallableWhen:
       return getDerived().TraverseCallableWhenAttr(cast<CallableWhenAttr>(A));
     case attr::Callback:
@@ -5268,10 +6084,16 @@ bool VISITORCLASS<Derived>::TraverseAttr(Attr *A) {
       return getDerived().TraverseCarriesDependencyAttr(cast<CarriesDependencyAttr>(A));
     case attr::Cleanup:
       return getDerived().TraverseCleanupAttr(cast<CleanupAttr>(A));
+    case attr::ClspvLibclcBuiltin:
+      return getDerived().TraverseClspvLibclcBuiltinAttr(cast<ClspvLibclcBuiltinAttr>(A));
     case attr::CmseNSCall:
       return getDerived().TraverseCmseNSCallAttr(cast<CmseNSCallAttr>(A));
     case attr::CmseNSEntry:
       return getDerived().TraverseCmseNSEntryAttr(cast<CmseNSEntryAttr>(A));
+    case attr::CodeAlign:
+      return getDerived().TraverseCodeAlignAttr(cast<CodeAlignAttr>(A));
+    case attr::CodeModel:
+      return getDerived().TraverseCodeModelAttr(cast<CodeModelAttr>(A));
     case attr::CodeSeg:
       return getDerived().TraverseCodeSegAttr(cast<CodeSegAttr>(A));
     case attr::Cold:
@@ -5292,6 +6114,24 @@ bool VISITORCLASS<Derived>::TraverseAttr(Attr *A) {
       return getDerived().TraverseConsumableSetOnReadAttr(cast<ConsumableSetOnReadAttr>(A));
     case attr::Convergent:
       return getDerived().TraverseConvergentAttr(cast<ConvergentAttr>(A));
+    case attr::CoroAwaitElidable:
+      return getDerived().TraverseCoroAwaitElidableAttr(cast<CoroAwaitElidableAttr>(A));
+    case attr::CoroAwaitElidableArgument:
+      return getDerived().TraverseCoroAwaitElidableArgumentAttr(cast<CoroAwaitElidableArgumentAttr>(A));
+    case attr::CoroDisableLifetimeBound:
+      return getDerived().TraverseCoroDisableLifetimeBoundAttr(cast<CoroDisableLifetimeBoundAttr>(A));
+    case attr::CoroLifetimeBound:
+      return getDerived().TraverseCoroLifetimeBoundAttr(cast<CoroLifetimeBoundAttr>(A));
+    case attr::CoroOnlyDestroyWhenComplete:
+      return getDerived().TraverseCoroOnlyDestroyWhenCompleteAttr(cast<CoroOnlyDestroyWhenCompleteAttr>(A));
+    case attr::CoroReturnType:
+      return getDerived().TraverseCoroReturnTypeAttr(cast<CoroReturnTypeAttr>(A));
+    case attr::CoroWrapper:
+      return getDerived().TraverseCoroWrapperAttr(cast<CoroWrapperAttr>(A));
+    case attr::CountedBy:
+      return getDerived().TraverseCountedByAttr(cast<CountedByAttr>(A));
+    case attr::CountedByOrNull:
+      return getDerived().TraverseCountedByOrNullAttr(cast<CountedByOrNullAttr>(A));
     case attr::DLLExport:
       return getDerived().TraverseDLLExportAttr(cast<DLLExportAttr>(A));
     case attr::DLLExportStaticLocal:
@@ -5328,6 +6168,8 @@ bool VISITORCLASS<Derived>::TraverseAttr(Attr *A) {
       return getDerived().TraverseExcludeFromExplicitInstantiationAttr(cast<ExcludeFromExplicitInstantiationAttr>(A));
     case attr::ExclusiveTrylockFunction:
       return getDerived().TraverseExclusiveTrylockFunctionAttr(cast<ExclusiveTrylockFunctionAttr>(A));
+    case attr::ExplicitInit:
+      return getDerived().TraverseExplicitInitAttr(cast<ExplicitInitAttr>(A));
     case attr::ExternalSourceSymbol:
       return getDerived().TraverseExternalSourceSymbolAttr(cast<ExternalSourceSymbolAttr>(A));
     case attr::FallThrough:
@@ -5354,22 +6196,46 @@ bool VISITORCLASS<Derived>::TraverseAttr(Attr *A) {
       return getDerived().TraverseGuardedVarAttr(cast<GuardedVarAttr>(A));
     case attr::HIPManaged:
       return getDerived().TraverseHIPManagedAttr(cast<HIPManagedAttr>(A));
+    case attr::HLSLContainedType:
+      return getDerived().TraverseHLSLContainedTypeAttr(cast<HLSLContainedTypeAttr>(A));
+    case attr::HLSLControlFlowHint:
+      return getDerived().TraverseHLSLControlFlowHintAttr(cast<HLSLControlFlowHintAttr>(A));
     case attr::HLSLGroupSharedAddressSpace:
       return getDerived().TraverseHLSLGroupSharedAddressSpaceAttr(cast<HLSLGroupSharedAddressSpaceAttr>(A));
+    case attr::HLSLLoopHint:
+      return getDerived().TraverseHLSLLoopHintAttr(cast<HLSLLoopHintAttr>(A));
     case attr::HLSLNumThreads:
       return getDerived().TraverseHLSLNumThreadsAttr(cast<HLSLNumThreadsAttr>(A));
+    case attr::HLSLPackOffset:
+      return getDerived().TraverseHLSLPackOffsetAttr(cast<HLSLPackOffsetAttr>(A));
+    case attr::HLSLParamModifier:
+      return getDerived().TraverseHLSLParamModifierAttr(cast<HLSLParamModifierAttr>(A));
+    case attr::HLSLROV:
+      return getDerived().TraverseHLSLROVAttr(cast<HLSLROVAttr>(A));
+    case attr::HLSLRawBuffer:
+      return getDerived().TraverseHLSLRawBufferAttr(cast<HLSLRawBufferAttr>(A));
     case attr::HLSLResource:
       return getDerived().TraverseHLSLResourceAttr(cast<HLSLResourceAttr>(A));
     case attr::HLSLResourceBinding:
       return getDerived().TraverseHLSLResourceBindingAttr(cast<HLSLResourceBindingAttr>(A));
+    case attr::HLSLResourceClass:
+      return getDerived().TraverseHLSLResourceClassAttr(cast<HLSLResourceClassAttr>(A));
     case attr::HLSLSV_DispatchThreadID:
       return getDerived().TraverseHLSLSV_DispatchThreadIDAttr(cast<HLSLSV_DispatchThreadIDAttr>(A));
+    case attr::HLSLSV_GroupID:
+      return getDerived().TraverseHLSLSV_GroupIDAttr(cast<HLSLSV_GroupIDAttr>(A));
     case attr::HLSLSV_GroupIndex:
       return getDerived().TraverseHLSLSV_GroupIndexAttr(cast<HLSLSV_GroupIndexAttr>(A));
+    case attr::HLSLSV_GroupThreadID:
+      return getDerived().TraverseHLSLSV_GroupThreadIDAttr(cast<HLSLSV_GroupThreadIDAttr>(A));
     case attr::HLSLShader:
       return getDerived().TraverseHLSLShaderAttr(cast<HLSLShaderAttr>(A));
+    case attr::HLSLWaveSize:
+      return getDerived().TraverseHLSLWaveSizeAttr(cast<HLSLWaveSizeAttr>(A));
     case attr::Hot:
       return getDerived().TraverseHotAttr(cast<HotAttr>(A));
+    case attr::HybridPatchable:
+      return getDerived().TraverseHybridPatchableAttr(cast<HybridPatchableAttr>(A));
     case attr::IBAction:
       return getDerived().TraverseIBActionAttr(cast<IBActionAttr>(A));
     case attr::IBOutlet:
@@ -5394,6 +6260,8 @@ bool VISITORCLASS<Derived>::TraverseAttr(Attr *A) {
       return getDerived().TraverseLeafAttr(cast<LeafAttr>(A));
     case attr::LifetimeBound:
       return getDerived().TraverseLifetimeBoundAttr(cast<LifetimeBoundAttr>(A));
+    case attr::LifetimeCaptureBy:
+      return getDerived().TraverseLifetimeCaptureByAttr(cast<LifetimeCaptureByAttr>(A));
     case attr::Likely:
       return getDerived().TraverseLikelyAttr(cast<LikelyAttr>(A));
     case attr::LoaderUninitialized:
@@ -5406,12 +6274,16 @@ bool VISITORCLASS<Derived>::TraverseAttr(Attr *A) {
       return getDerived().TraverseLoopHintAttr(cast<LoopHintAttr>(A));
     case attr::M68kInterrupt:
       return getDerived().TraverseM68kInterruptAttr(cast<M68kInterruptAttr>(A));
+    case attr::M68kRTD:
+      return getDerived().TraverseM68kRTDAttr(cast<M68kRTDAttr>(A));
     case attr::MIGServerRoutine:
       return getDerived().TraverseMIGServerRoutineAttr(cast<MIGServerRoutineAttr>(A));
     case attr::MSABI:
       return getDerived().TraverseMSABIAttr(cast<MSABIAttr>(A));
     case attr::MSAllocator:
       return getDerived().TraverseMSAllocatorAttr(cast<MSAllocatorAttr>(A));
+    case attr::MSConstexpr:
+      return getDerived().TraverseMSConstexprAttr(cast<MSConstexprAttr>(A));
     case attr::MSInheritance:
       return getDerived().TraverseMSInheritanceAttr(cast<MSInheritanceAttr>(A));
     case attr::MSNoVTable:
@@ -5468,6 +6340,8 @@ bool VISITORCLASS<Derived>::TraverseAttr(Attr *A) {
       return getDerived().TraverseNoBuiltinAttr(cast<NoBuiltinAttr>(A));
     case attr::NoCommon:
       return getDerived().TraverseNoCommonAttr(cast<NoCommonAttr>(A));
+    case attr::NoConvergent:
+      return getDerived().TraverseNoConvergentAttr(cast<NoConvergentAttr>(A));
     case attr::NoDebug:
       return getDerived().TraverseNoDebugAttr(cast<NoDebugAttr>(A));
     case attr::NoDeref:
@@ -5496,6 +6370,8 @@ bool VISITORCLASS<Derived>::TraverseAttr(Attr *A) {
       return getDerived().TraverseNoReturnAttr(cast<NoReturnAttr>(A));
     case attr::NoSanitize:
       return getDerived().TraverseNoSanitizeAttr(cast<NoSanitizeAttr>(A));
+    case attr::NoSpecializations:
+      return getDerived().TraverseNoSpecializationsAttr(cast<NoSpecializationsAttr>(A));
     case attr::NoSpeculativeLoadHardening:
       return getDerived().TraverseNoSpeculativeLoadHardeningAttr(cast<NoSpeculativeLoadHardeningAttr>(A));
     case attr::NoSplitStack:
@@ -5506,16 +6382,24 @@ bool VISITORCLASS<Derived>::TraverseAttr(Attr *A) {
       return getDerived().TraverseNoThreadSafetyAnalysisAttr(cast<NoThreadSafetyAnalysisAttr>(A));
     case attr::NoThrow:
       return getDerived().TraverseNoThrowAttr(cast<NoThrowAttr>(A));
+    case attr::NoTrivialAutoVarInit:
+      return getDerived().TraverseNoTrivialAutoVarInitAttr(cast<NoTrivialAutoVarInitAttr>(A));
     case attr::NoUniqueAddress:
       return getDerived().TraverseNoUniqueAddressAttr(cast<NoUniqueAddressAttr>(A));
     case attr::NoUwtable:
       return getDerived().TraverseNoUwtableAttr(cast<NoUwtableAttr>(A));
+    case attr::NonAllocating:
+      return getDerived().TraverseNonAllocatingAttr(cast<NonAllocatingAttr>(A));
+    case attr::NonBlocking:
+      return getDerived().TraverseNonBlockingAttr(cast<NonBlockingAttr>(A));
     case attr::NonNull:
       return getDerived().TraverseNonNullAttr(cast<NonNullAttr>(A));
     case attr::NotTailCalled:
       return getDerived().TraverseNotTailCalledAttr(cast<NotTailCalledAttr>(A));
     case attr::OMPAllocateDecl:
       return getDerived().TraverseOMPAllocateDeclAttr(cast<OMPAllocateDeclAttr>(A));
+    case attr::OMPAssume:
+      return getDerived().TraverseOMPAssumeAttr(cast<OMPAssumeAttr>(A));
     case attr::OMPCaptureKind:
       return getDerived().TraverseOMPCaptureKindAttr(cast<OMPCaptureKindAttr>(A));
     case attr::OMPCaptureNoInit:
@@ -5656,10 +6540,14 @@ bool VISITORCLASS<Derived>::TraverseAttr(Attr *A) {
       return getDerived().TraversePragmaClangTextSectionAttr(cast<PragmaClangTextSectionAttr>(A));
     case attr::PreferredName:
       return getDerived().TraversePreferredNameAttr(cast<PreferredNameAttr>(A));
+    case attr::PreferredType:
+      return getDerived().TraversePreferredTypeAttr(cast<PreferredTypeAttr>(A));
     case attr::PreserveAll:
       return getDerived().TraversePreserveAllAttr(cast<PreserveAllAttr>(A));
     case attr::PreserveMost:
       return getDerived().TraversePreserveMostAttr(cast<PreserveMostAttr>(A));
+    case attr::PreserveNone:
+      return getDerived().TraversePreserveNoneAttr(cast<PreserveNoneAttr>(A));
     case attr::PtGuardedBy:
       return getDerived().TraversePtGuardedByAttr(cast<PtGuardedByAttr>(A));
     case attr::PtGuardedVar:
@@ -5672,6 +6560,8 @@ bool VISITORCLASS<Derived>::TraverseAttr(Attr *A) {
       return getDerived().TraversePureAttr(cast<PureAttr>(A));
     case attr::RISCVInterrupt:
       return getDerived().TraverseRISCVInterruptAttr(cast<RISCVInterruptAttr>(A));
+    case attr::RISCVVectorCC:
+      return getDerived().TraverseRISCVVectorCCAttr(cast<RISCVVectorCCAttr>(A));
     case attr::RandomizeLayout:
       return getDerived().TraverseRandomizeLayoutAttr(cast<RandomizeLayoutAttr>(A));
     case attr::ReadOnlyPlacement:
@@ -5684,8 +6574,6 @@ bool VISITORCLASS<Derived>::TraverseAttr(Attr *A) {
       return getDerived().TraverseReleaseCapabilityAttr(cast<ReleaseCapabilityAttr>(A));
     case attr::ReleaseHandle:
       return getDerived().TraverseReleaseHandleAttr(cast<ReleaseHandleAttr>(A));
-    case attr::RenderScriptKernel:
-      return getDerived().TraverseRenderScriptKernelAttr(cast<RenderScriptKernelAttr>(A));
     case attr::ReqdWorkGroupSize:
       return getDerived().TraverseReqdWorkGroupSizeAttr(cast<ReqdWorkGroupSizeAttr>(A));
     case attr::RequiresCapability:
@@ -5704,6 +6592,8 @@ bool VISITORCLASS<Derived>::TraverseAttr(Attr *A) {
       return getDerived().TraverseSPtrAttr(cast<SPtrAttr>(A));
     case attr::SYCLKernel:
       return getDerived().TraverseSYCLKernelAttr(cast<SYCLKernelAttr>(A));
+    case attr::SYCLKernelEntryPoint:
+      return getDerived().TraverseSYCLKernelEntryPointAttr(cast<SYCLKernelEntryPointAttr>(A));
     case attr::SYCLSpecialClass:
       return getDerived().TraverseSYCLSpecialClassAttr(cast<SYCLSpecialClassAttr>(A));
     case attr::ScopedLockable:
@@ -5718,6 +6608,10 @@ bool VISITORCLASS<Derived>::TraverseAttr(Attr *A) {
       return getDerived().TraverseSetTypestateAttr(cast<SetTypestateAttr>(A));
     case attr::SharedTrylockFunction:
       return getDerived().TraverseSharedTrylockFunctionAttr(cast<SharedTrylockFunctionAttr>(A));
+    case attr::SizedBy:
+      return getDerived().TraverseSizedByAttr(cast<SizedByAttr>(A));
+    case attr::SizedByOrNull:
+      return getDerived().TraverseSizedByOrNullAttr(cast<SizedByOrNullAttr>(A));
     case attr::SpeculativeLoadHardening:
       return getDerived().TraverseSpeculativeLoadHardeningAttr(cast<SpeculativeLoadHardeningAttr>(A));
     case attr::StandaloneDebug:
@@ -5754,6 +6648,10 @@ bool VISITORCLASS<Derived>::TraverseAttr(Attr *A) {
       return getDerived().TraverseSwiftErrorAttr(cast<SwiftErrorAttr>(A));
     case attr::SwiftErrorResult:
       return getDerived().TraverseSwiftErrorResultAttr(cast<SwiftErrorResultAttr>(A));
+    case attr::SwiftImportAsNonGeneric:
+      return getDerived().TraverseSwiftImportAsNonGenericAttr(cast<SwiftImportAsNonGenericAttr>(A));
+    case attr::SwiftImportPropertyAsAccessors:
+      return getDerived().TraverseSwiftImportPropertyAsAccessorsAttr(cast<SwiftImportPropertyAsAccessorsAttr>(A));
     case attr::SwiftIndirectResult:
       return getDerived().TraverseSwiftIndirectResultAttr(cast<SwiftIndirectResultAttr>(A));
     case attr::SwiftName:
@@ -5764,6 +6662,10 @@ bool VISITORCLASS<Derived>::TraverseAttr(Attr *A) {
       return getDerived().TraverseSwiftObjCMembersAttr(cast<SwiftObjCMembersAttr>(A));
     case attr::SwiftPrivate:
       return getDerived().TraverseSwiftPrivateAttr(cast<SwiftPrivateAttr>(A));
+    case attr::SwiftVersionedAddition:
+      return getDerived().TraverseSwiftVersionedAdditionAttr(cast<SwiftVersionedAdditionAttr>(A));
+    case attr::SwiftVersionedRemoval:
+      return getDerived().TraverseSwiftVersionedRemovalAttr(cast<SwiftVersionedRemovalAttr>(A));
     case attr::SysVABI:
       return getDerived().TraverseSysVABIAttr(cast<SysVABIAttr>(A));
     case attr::TLSModel:
@@ -5818,6 +6720,8 @@ bool VISITORCLASS<Derived>::TraverseAttr(Attr *A) {
       return getDerived().TraverseUsingIfExistsAttr(cast<UsingIfExistsAttr>(A));
     case attr::Uuid:
       return getDerived().TraverseUuidAttr(cast<UuidAttr>(A));
+    case attr::VTablePointerAuthentication:
+      return getDerived().TraverseVTablePointerAuthenticationAttr(cast<VTablePointerAuthenticationAttr>(A));
     case attr::VecReturn:
       return getDerived().TraverseVecReturnAttr(cast<VecReturnAttr>(A));
     case attr::VecTypeHint:

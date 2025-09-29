@@ -1,0 +1,11 @@
+prefix=${pcfiledir}/../../
+includedir=${prefix}/include
+libdir=${prefix}/lib
+
+Name: Level Zero
+Description: Level Zero
+URL: https://github.com/oneapi-src/level-zero
+Version: 1.21.9
+Requires: libze_loader
+Libs: -L${libdir}
+CFlags: -I${includedir}/level_zero

@@ -3,6 +3,7 @@
 |* Attribute deserialization code                                             *|
 |*                                                                            *|
 |* Automatically generated file, do not edit!                                 *|
+|* From: Attr.td                                                              *|
 |*                                                                            *|
 \*===----------------------------------------------------------------------===*/
 
@@ -44,6 +45,19 @@
     bool isImplicit = Record.readInt();
     bool isPackExpansion = Record.readInt();
     New = new (Context) AMDGPUKernelCallAttr(Context, Info);
+    cast<InheritableAttr>(New)->setInherited(isInherited);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
+  case attr::AMDGPUMaxNumWorkGroups: {
+    bool isInherited = Record.readInt();
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    Expr * maxNumWorkGroupsX = Record.readExpr();
+    Expr * maxNumWorkGroupsY = Record.readExpr();
+    Expr * maxNumWorkGroupsZ = Record.readExpr();
+    New = new (Context) AMDGPUMaxNumWorkGroupsAttr(Context, Info, maxNumWorkGroupsX, maxNumWorkGroupsY, maxNumWorkGroupsZ);
     cast<InheritableAttr>(New)->setInherited(isInherited);
     New->setImplicit(isImplicit);
     New->setPackExpansion(isPackExpansion);
@@ -273,6 +287,14 @@
     New->setPackExpansion(isPackExpansion);
     break;
   }
+  case attr::Allocating: {
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    New = new (Context) AllocatingAttr(Context, Info);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
   case attr::AlwaysDestroy: {
     bool isInherited = Record.readInt();
     bool isImplicit = Record.readInt();
@@ -399,12 +421,73 @@
     New->setPackExpansion(isPackExpansion);
     break;
   }
+  case attr::ArmAgnostic: {
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    unsigned agnosticArgsSize = Record.readInt();
+    SmallVector<StringRef, 4> agnosticArgs;
+    agnosticArgs.reserve(agnosticArgsSize);
+    SmallVector<std::string, 4> agnosticArgsStorage;
+    agnosticArgsStorage.reserve(agnosticArgsSize);
+    for (unsigned i = 0; i != agnosticArgsSize; ++i)
+      agnosticArgsStorage.push_back(Record.readString());
+    for (unsigned i = 0; i != agnosticArgsSize; ++i)
+      agnosticArgs.push_back(agnosticArgsStorage[i]);
+    New = new (Context) ArmAgnosticAttr(Context, Info, agnosticArgs.data(), agnosticArgsSize);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
   case attr::ArmBuiltinAlias: {
     bool isInherited = Record.readInt();
     bool isImplicit = Record.readInt();
     bool isPackExpansion = Record.readInt();
     IdentifierInfo * builtinName = Record.readIdentifier();
     New = new (Context) ArmBuiltinAliasAttr(Context, Info, builtinName);
+    cast<InheritableAttr>(New)->setInherited(isInherited);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
+  case attr::ArmIn: {
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    unsigned inArgsSize = Record.readInt();
+    SmallVector<StringRef, 4> inArgs;
+    inArgs.reserve(inArgsSize);
+    SmallVector<std::string, 4> inArgsStorage;
+    inArgsStorage.reserve(inArgsSize);
+    for (unsigned i = 0; i != inArgsSize; ++i)
+      inArgsStorage.push_back(Record.readString());
+    for (unsigned i = 0; i != inArgsSize; ++i)
+      inArgs.push_back(inArgsStorage[i]);
+    New = new (Context) ArmInAttr(Context, Info, inArgs.data(), inArgsSize);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
+  case attr::ArmInOut: {
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    unsigned inOutArgsSize = Record.readInt();
+    SmallVector<StringRef, 4> inOutArgs;
+    inOutArgs.reserve(inOutArgsSize);
+    SmallVector<std::string, 4> inOutArgsStorage;
+    inOutArgsStorage.reserve(inOutArgsSize);
+    for (unsigned i = 0; i != inOutArgsSize; ++i)
+      inOutArgsStorage.push_back(Record.readString());
+    for (unsigned i = 0; i != inOutArgsSize; ++i)
+      inOutArgs.push_back(inOutArgsStorage[i]);
+    New = new (Context) ArmInOutAttr(Context, Info, inOutArgs.data(), inOutArgsSize);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
+  case attr::ArmLocallyStreaming: {
+    bool isInherited = Record.readInt();
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    New = new (Context) ArmLocallyStreamingAttr(Context, Info);
     cast<InheritableAttr>(New)->setInherited(isInherited);
     New->setImplicit(isImplicit);
     New->setPackExpansion(isPackExpansion);
@@ -418,10 +501,71 @@
     New->setPackExpansion(isPackExpansion);
     break;
   }
+  case attr::ArmNew: {
+    bool isInherited = Record.readInt();
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    unsigned newArgsSize = Record.readInt();
+    SmallVector<StringRef, 4> newArgs;
+    newArgs.reserve(newArgsSize);
+    SmallVector<std::string, 4> newArgsStorage;
+    newArgsStorage.reserve(newArgsSize);
+    for (unsigned i = 0; i != newArgsSize; ++i)
+      newArgsStorage.push_back(Record.readString());
+    for (unsigned i = 0; i != newArgsSize; ++i)
+      newArgs.push_back(newArgsStorage[i]);
+    New = new (Context) ArmNewAttr(Context, Info, newArgs.data(), newArgsSize);
+    cast<InheritableAttr>(New)->setInherited(isInherited);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
+  case attr::ArmOut: {
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    unsigned outArgsSize = Record.readInt();
+    SmallVector<StringRef, 4> outArgs;
+    outArgs.reserve(outArgsSize);
+    SmallVector<std::string, 4> outArgsStorage;
+    outArgsStorage.reserve(outArgsSize);
+    for (unsigned i = 0; i != outArgsSize; ++i)
+      outArgsStorage.push_back(Record.readString());
+    for (unsigned i = 0; i != outArgsSize; ++i)
+      outArgs.push_back(outArgsStorage[i]);
+    New = new (Context) ArmOutAttr(Context, Info, outArgs.data(), outArgsSize);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
+  case attr::ArmPreserves: {
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    unsigned preserveArgsSize = Record.readInt();
+    SmallVector<StringRef, 4> preserveArgs;
+    preserveArgs.reserve(preserveArgsSize);
+    SmallVector<std::string, 4> preserveArgsStorage;
+    preserveArgsStorage.reserve(preserveArgsSize);
+    for (unsigned i = 0; i != preserveArgsSize; ++i)
+      preserveArgsStorage.push_back(Record.readString());
+    for (unsigned i = 0; i != preserveArgsSize; ++i)
+      preserveArgs.push_back(preserveArgsStorage[i]);
+    New = new (Context) ArmPreservesAttr(Context, Info, preserveArgs.data(), preserveArgsSize);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
   case attr::ArmStreaming: {
     bool isImplicit = Record.readInt();
     bool isPackExpansion = Record.readInt();
     New = new (Context) ArmStreamingAttr(Context, Info);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
+  case attr::ArmStreamingCompatible: {
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    New = new (Context) ArmStreamingCompatibleAttr(Context, Info);
     New->setImplicit(isImplicit);
     New->setPackExpansion(isPackExpansion);
     break;
@@ -505,17 +649,6 @@
     New->setPackExpansion(isPackExpansion);
     break;
   }
-  case attr::Assumption: {
-    bool isInherited = Record.readInt();
-    bool isImplicit = Record.readInt();
-    bool isPackExpansion = Record.readInt();
-    std::string assumption= Record.readString();
-    New = new (Context) AssumptionAttr(Context, Info, assumption);
-    cast<InheritableAttr>(New)->setInherited(isInherited);
-    New->setImplicit(isImplicit);
-    New->setPackExpansion(isPackExpansion);
-    break;
-  }
   case attr::Availability: {
     bool isInherited = Record.readInt();
     bool isImplicit = Record.readInt();
@@ -529,7 +662,8 @@
     bool strict = Record.readInt();
     std::string replacement= Record.readString();
     int priority = Record.readInt();
-    New = new (Context) AvailabilityAttr(Context, Info, platform, introduced, deprecated, obsoleted, unavailable, message, strict, replacement, priority);
+    IdentifierInfo * environment = Record.readIdentifier();
+    New = new (Context) AvailabilityAttr(Context, Info, platform, introduced, deprecated, obsoleted, unavailable, message, strict, replacement, priority, environment);
     cast<InheritableAttr>(New)->setInherited(isInherited);
     New->setImplicit(isImplicit);
     New->setPackExpansion(isPackExpansion);
@@ -545,11 +679,31 @@
     New->setPackExpansion(isPackExpansion);
     break;
   }
+  case attr::BPFFastCall: {
+    bool isInherited = Record.readInt();
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    New = new (Context) BPFFastCallAttr(Context, Info);
+    cast<InheritableAttr>(New)->setInherited(isInherited);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
   case attr::BPFPreserveAccessIndex: {
     bool isInherited = Record.readInt();
     bool isImplicit = Record.readInt();
     bool isPackExpansion = Record.readInt();
     New = new (Context) BPFPreserveAccessIndexAttr(Context, Info);
+    cast<InheritableAttr>(New)->setInherited(isInherited);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
+  case attr::BPFPreserveStaticOffset: {
+    bool isInherited = Record.readInt();
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    New = new (Context) BPFPreserveStaticOffsetAttr(Context, Info);
     cast<InheritableAttr>(New)->setInherited(isInherited);
     New->setImplicit(isImplicit);
     New->setPackExpansion(isPackExpansion);
@@ -571,6 +725,14 @@
     bool isPackExpansion = Record.readInt();
     std::string bTFTypeTag= Record.readString();
     New = new (Context) BTFTypeTagAttr(Context, Info, bTFTypeTag);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
+  case attr::Blocking: {
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    New = new (Context) BlockingAttr(Context, Info);
     New->setImplicit(isImplicit);
     New->setPackExpansion(isPackExpansion);
     break;
@@ -777,6 +939,16 @@
     New->setPackExpansion(isPackExpansion);
     break;
   }
+  case attr::CUDAGridConstant: {
+    bool isInherited = Record.readInt();
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    New = new (Context) CUDAGridConstantAttr(Context, Info);
+    cast<InheritableAttr>(New)->setInherited(isInherited);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
   case attr::CUDAHost: {
     bool isInherited = Record.readInt();
     bool isImplicit = Record.readInt();
@@ -803,7 +975,8 @@
     bool isPackExpansion = Record.readInt();
     Expr * maxThreads = Record.readExpr();
     Expr * minBlocks = Record.readExpr();
-    New = new (Context) CUDALaunchBoundsAttr(Context, Info, maxThreads, minBlocks);
+    Expr * maxBlocks = Record.readExpr();
+    New = new (Context) CUDALaunchBoundsAttr(Context, Info, maxThreads, minBlocks, maxBlocks);
     cast<InheritableAttr>(New)->setInherited(isInherited);
     New->setImplicit(isImplicit);
     New->setPackExpansion(isPackExpansion);
@@ -825,6 +998,15 @@
     bool isPackExpansion = Record.readInt();
     New = new (Context) CXX11NoReturnAttr(Context, Info);
     cast<InheritableAttr>(New)->setInherited(isInherited);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
+  case attr::CXXAssume: {
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    Expr * assumption = Record.readExpr();
+    New = new (Context) CXXAssumeAttr(Context, Info, assumption);
     New->setImplicit(isImplicit);
     New->setPackExpansion(isPackExpansion);
     break;
@@ -902,8 +1084,18 @@
     bool isInherited = Record.readInt();
     bool isImplicit = Record.readInt();
     bool isPackExpansion = Record.readInt();
-    FunctionDecl * functionDecl = Record.GetLocalDeclAs<FunctionDecl >(Record.readInt());
+    FunctionDecl * functionDecl = Record.readDeclAs<FunctionDecl >();
     New = new (Context) CleanupAttr(Context, Info, functionDecl);
+    cast<InheritableAttr>(New)->setInherited(isInherited);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
+  case attr::ClspvLibclcBuiltin: {
+    bool isInherited = Record.readInt();
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    New = new (Context) ClspvLibclcBuiltinAttr(Context, Info);
     cast<InheritableAttr>(New)->setInherited(isInherited);
     New->setImplicit(isImplicit);
     New->setPackExpansion(isPackExpansion);
@@ -922,6 +1114,26 @@
     bool isImplicit = Record.readInt();
     bool isPackExpansion = Record.readInt();
     New = new (Context) CmseNSEntryAttr(Context, Info);
+    cast<InheritableAttr>(New)->setInherited(isInherited);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
+  case attr::CodeAlign: {
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    Expr * alignment = Record.readExpr();
+    New = new (Context) CodeAlignAttr(Context, Info, alignment);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
+  case attr::CodeModel: {
+    bool isInherited = Record.readInt();
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    llvm::CodeModel::Model model(static_cast<llvm::CodeModel::Model>(Record.readInt()));
+    New = new (Context) CodeModelAttr(Context, Info, model);
     cast<InheritableAttr>(New)->setInherited(isInherited);
     New->setImplicit(isImplicit);
     New->setPackExpansion(isPackExpansion);
@@ -1030,6 +1242,100 @@
     New->setPackExpansion(isPackExpansion);
     break;
   }
+  case attr::CoroAwaitElidable: {
+    bool isInherited = Record.readInt();
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    New = new (Context) CoroAwaitElidableAttr(Context, Info);
+    cast<InheritableAttr>(New)->setInherited(isInherited);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
+  case attr::CoroAwaitElidableArgument: {
+    bool isInherited = Record.readInt();
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    New = new (Context) CoroAwaitElidableArgumentAttr(Context, Info);
+    cast<InheritableAttr>(New)->setInherited(isInherited);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
+  case attr::CoroDisableLifetimeBound: {
+    bool isInherited = Record.readInt();
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    New = new (Context) CoroDisableLifetimeBoundAttr(Context, Info);
+    cast<InheritableAttr>(New)->setInherited(isInherited);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
+  case attr::CoroLifetimeBound: {
+    bool isInherited = Record.readInt();
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    New = new (Context) CoroLifetimeBoundAttr(Context, Info);
+    cast<InheritableAttr>(New)->setInherited(isInherited);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
+  case attr::CoroOnlyDestroyWhenComplete: {
+    bool isInherited = Record.readInt();
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    New = new (Context) CoroOnlyDestroyWhenCompleteAttr(Context, Info);
+    cast<InheritableAttr>(New)->setInherited(isInherited);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
+  case attr::CoroReturnType: {
+    bool isInherited = Record.readInt();
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    New = new (Context) CoroReturnTypeAttr(Context, Info);
+    cast<InheritableAttr>(New)->setInherited(isInherited);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
+  case attr::CoroWrapper: {
+    bool isInherited = Record.readInt();
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    New = new (Context) CoroWrapperAttr(Context, Info);
+    cast<InheritableAttr>(New)->setInherited(isInherited);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
+  case attr::CountedBy: {
+    bool isInherited = Record.readInt();
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    Expr * count = Record.readExpr();
+    int nestedLevel = Record.readInt();
+    New = new (Context) CountedByAttr(Context, Info, count, nestedLevel);
+    cast<InheritableAttr>(New)->setInherited(isInherited);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
+  case attr::CountedByOrNull: {
+    bool isInherited = Record.readInt();
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    Expr * count = Record.readExpr();
+    int nestedLevel = Record.readInt();
+    New = new (Context) CountedByOrNullAttr(Context, Info, count, nestedLevel);
+    cast<InheritableAttr>(New)->setInherited(isInherited);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
   case attr::DLLExport: {
     bool isInherited = Record.readInt();
     bool isImplicit = Record.readInt();
@@ -1097,7 +1403,7 @@
     bool isInherited = Record.readInt();
     bool isImplicit = Record.readInt();
     bool isPackExpansion = Record.readInt();
-    FunctionDecl * function = Record.GetLocalDeclAs<FunctionDecl >(Record.readInt());
+    FunctionDecl * function = Record.readDeclAs<FunctionDecl >();
     unsigned argIndicesSize = Record.readInt();
     SmallVector<unsigned, 4> argIndices;
     argIndices.reserve(argIndicesSize);
@@ -1115,10 +1421,11 @@
     bool isPackExpansion = Record.readInt();
     Expr * cond = Record.readExpr();
     std::string message= Record.readString();
-    DiagnoseIfAttr::DiagnosticType diagnosticType(static_cast<DiagnoseIfAttr::DiagnosticType>(Record.readInt()));
+    DiagnoseIfAttr::DefaultSeverity defaultSeverity(static_cast<DiagnoseIfAttr::DefaultSeverity>(Record.readInt()));
+    std::string warningGroup= Record.readString();
     bool argDependent = Record.readInt();
-    NamedDecl * parent = Record.GetLocalDeclAs<NamedDecl >(Record.readInt());
-    New = new (Context) DiagnoseIfAttr(Context, Info, cond, message, diagnosticType, argDependent, parent);
+    NamedDecl * parent = Record.readDeclAs<NamedDecl >();
+    New = new (Context) DiagnoseIfAttr(Context, Info, cond, message, defaultSeverity, warningGroup, argDependent, parent);
     cast<InheritableAttr>(New)->setInherited(isInherited);
     New->setImplicit(isImplicit);
     New->setPackExpansion(isPackExpansion);
@@ -1231,6 +1538,16 @@
     for (unsigned i = 0; i != argsSize; ++i)
       args.push_back(Record.readExpr());
     New = new (Context) ExclusiveTrylockFunctionAttr(Context, Info, successValue, args.data(), argsSize);
+    cast<InheritableAttr>(New)->setInherited(isInherited);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
+  case attr::ExplicitInit: {
+    bool isInherited = Record.readInt();
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    New = new (Context) ExplicitInitAttr(Context, Info);
     cast<InheritableAttr>(New)->setInherited(isInherited);
     New->setImplicit(isImplicit);
     New->setPackExpansion(isPackExpansion);
@@ -1374,10 +1691,36 @@
     New->setPackExpansion(isPackExpansion);
     break;
   }
+  case attr::HLSLContainedType: {
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    TypeSourceInfo * type = Record.readTypeSourceInfo();
+    New = new (Context) HLSLContainedTypeAttr(Context, Info, type);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
+  case attr::HLSLControlFlowHint: {
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    New = new (Context) HLSLControlFlowHintAttr(Context, Info);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
   case attr::HLSLGroupSharedAddressSpace: {
     bool isImplicit = Record.readInt();
     bool isPackExpansion = Record.readInt();
     New = new (Context) HLSLGroupSharedAddressSpaceAttr(Context, Info);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
+  case attr::HLSLLoopHint: {
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    unsigned directive = Record.readInt();
+    New = new (Context) HLSLLoopHintAttr(Context, Info, directive);
     New->setImplicit(isImplicit);
     New->setPackExpansion(isPackExpansion);
     break;
@@ -1395,13 +1738,51 @@
     New->setPackExpansion(isPackExpansion);
     break;
   }
+  case attr::HLSLPackOffset: {
+    bool isInherited = Record.readInt();
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    int subcomponent = Record.readInt();
+    int component = Record.readInt();
+    New = new (Context) HLSLPackOffsetAttr(Context, Info, subcomponent, component);
+    cast<InheritableAttr>(New)->setInherited(isInherited);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
+  case attr::HLSLParamModifier: {
+    bool isInherited = Record.readInt();
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    bool mergedSpelling = Record.readInt();
+    New = new (Context) HLSLParamModifierAttr(Context, Info, mergedSpelling);
+    cast<InheritableAttr>(New)->setInherited(isInherited);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
+  case attr::HLSLROV: {
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    New = new (Context) HLSLROVAttr(Context, Info);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
+  case attr::HLSLRawBuffer: {
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    New = new (Context) HLSLRawBufferAttr(Context, Info);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
   case attr::HLSLResource: {
     bool isInherited = Record.readInt();
     bool isImplicit = Record.readInt();
     bool isPackExpansion = Record.readInt();
-    HLSLResourceAttr::ResourceClass resourceType(static_cast<HLSLResourceAttr::ResourceClass>(Record.readInt()));
-    HLSLResourceAttr::ResourceKind resourceShape(static_cast<HLSLResourceAttr::ResourceKind>(Record.readInt()));
-    New = new (Context) HLSLResourceAttr(Context, Info, resourceType, resourceShape);
+    llvm::hlsl::ResourceKind resourceKind(static_cast<llvm::hlsl::ResourceKind>(Record.readInt()));
+    New = new (Context) HLSLResourceAttr(Context, Info, resourceKind);
     cast<InheritableAttr>(New)->setInherited(isInherited);
     New->setImplicit(isImplicit);
     New->setPackExpansion(isPackExpansion);
@@ -1419,11 +1800,30 @@
     New->setPackExpansion(isPackExpansion);
     break;
   }
+  case attr::HLSLResourceClass: {
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    llvm::hlsl::ResourceClass resourceClass(static_cast<llvm::hlsl::ResourceClass>(Record.readInt()));
+    New = new (Context) HLSLResourceClassAttr(Context, Info, resourceClass);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
   case attr::HLSLSV_DispatchThreadID: {
     bool isInherited = Record.readInt();
     bool isImplicit = Record.readInt();
     bool isPackExpansion = Record.readInt();
     New = new (Context) HLSLSV_DispatchThreadIDAttr(Context, Info);
+    cast<InheritableAttr>(New)->setInherited(isInherited);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
+  case attr::HLSLSV_GroupID: {
+    bool isInherited = Record.readInt();
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    New = new (Context) HLSLSV_GroupIDAttr(Context, Info);
     cast<InheritableAttr>(New)->setInherited(isInherited);
     New->setImplicit(isImplicit);
     New->setPackExpansion(isPackExpansion);
@@ -1439,12 +1839,35 @@
     New->setPackExpansion(isPackExpansion);
     break;
   }
+  case attr::HLSLSV_GroupThreadID: {
+    bool isInherited = Record.readInt();
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    New = new (Context) HLSLSV_GroupThreadIDAttr(Context, Info);
+    cast<InheritableAttr>(New)->setInherited(isInherited);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
   case attr::HLSLShader: {
     bool isInherited = Record.readInt();
     bool isImplicit = Record.readInt();
     bool isPackExpansion = Record.readInt();
-    HLSLShaderAttr::ShaderType type(static_cast<HLSLShaderAttr::ShaderType>(Record.readInt()));
+    llvm::Triple::EnvironmentType type(static_cast<llvm::Triple::EnvironmentType>(Record.readInt()));
     New = new (Context) HLSLShaderAttr(Context, Info, type);
+    cast<InheritableAttr>(New)->setInherited(isInherited);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
+  case attr::HLSLWaveSize: {
+    bool isInherited = Record.readInt();
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    int min = Record.readInt();
+    int max = Record.readInt();
+    int preferred = Record.readInt();
+    New = new (Context) HLSLWaveSizeAttr(Context, Info, min, max, preferred);
     cast<InheritableAttr>(New)->setInherited(isInherited);
     New->setImplicit(isImplicit);
     New->setPackExpansion(isPackExpansion);
@@ -1455,6 +1878,16 @@
     bool isImplicit = Record.readInt();
     bool isPackExpansion = Record.readInt();
     New = new (Context) HotAttr(Context, Info);
+    cast<InheritableAttr>(New)->setInherited(isInherited);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
+  case attr::HybridPatchable: {
+    bool isInherited = Record.readInt();
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    New = new (Context) HybridPatchableAttr(Context, Info);
     cast<InheritableAttr>(New)->setInherited(isInherited);
     New->setImplicit(isImplicit);
     New->setPackExpansion(isPackExpansion);
@@ -1581,6 +2014,21 @@
     New->setPackExpansion(isPackExpansion);
     break;
   }
+  case attr::LifetimeCaptureBy: {
+    bool isInherited = Record.readInt();
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    unsigned paramsSize = Record.readInt();
+    SmallVector<int, 4> params;
+    params.reserve(paramsSize);
+    for (unsigned i = 0; i != paramsSize; ++i)
+      params.push_back(Record.readInt());
+    New = new (Context) LifetimeCaptureByAttr(Context, Info, params.data(), paramsSize);
+    cast<InheritableAttr>(New)->setInherited(isInherited);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
   case attr::Likely: {
     bool isImplicit = Record.readInt();
     bool isPackExpansion = Record.readInt();
@@ -1645,6 +2093,16 @@
     New->setPackExpansion(isPackExpansion);
     break;
   }
+  case attr::M68kRTD: {
+    bool isInherited = Record.readInt();
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    New = new (Context) M68kRTDAttr(Context, Info);
+    cast<InheritableAttr>(New)->setInherited(isInherited);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
   case attr::MIGServerRoutine: {
     bool isInherited = Record.readInt();
     bool isImplicit = Record.readInt();
@@ -1670,6 +2128,16 @@
     bool isImplicit = Record.readInt();
     bool isPackExpansion = Record.readInt();
     New = new (Context) MSAllocatorAttr(Context, Info);
+    cast<InheritableAttr>(New)->setInherited(isInherited);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
+  case attr::MSConstexpr: {
+    bool isInherited = Record.readInt();
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    New = new (Context) MSConstexprAttr(Context, Info);
     cast<InheritableAttr>(New)->setInherited(isInherited);
     New->setImplicit(isImplicit);
     New->setPackExpansion(isPackExpansion);
@@ -1872,7 +2340,7 @@
     bool isInherited = Record.readInt();
     bool isImplicit = Record.readInt();
     bool isPackExpansion = Record.readInt();
-    VarDecl * errorDomain = Record.GetLocalDeclAs<VarDecl >(Record.readInt());
+    IdentifierInfo * errorDomain = Record.readIdentifier();
     New = new (Context) NSErrorDomainAttr(Context, Info, errorDomain);
     cast<InheritableAttr>(New)->setInherited(isInherited);
     New->setImplicit(isImplicit);
@@ -1961,6 +2429,16 @@
     bool isImplicit = Record.readInt();
     bool isPackExpansion = Record.readInt();
     New = new (Context) NoCommonAttr(Context, Info);
+    cast<InheritableAttr>(New)->setInherited(isInherited);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
+  case attr::NoConvergent: {
+    bool isInherited = Record.readInt();
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    New = new (Context) NoConvergentAttr(Context, Info);
     cast<InheritableAttr>(New)->setInherited(isInherited);
     New->setImplicit(isImplicit);
     New->setPackExpansion(isPackExpansion);
@@ -2111,6 +2589,17 @@
     New->setPackExpansion(isPackExpansion);
     break;
   }
+  case attr::NoSpecializations: {
+    bool isInherited = Record.readInt();
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    std::string message= Record.readString();
+    New = new (Context) NoSpecializationsAttr(Context, Info, message);
+    cast<InheritableAttr>(New)->setInherited(isInherited);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
   case attr::NoSpeculativeLoadHardening: {
     bool isInherited = Record.readInt();
     bool isImplicit = Record.readInt();
@@ -2161,6 +2650,16 @@
     New->setPackExpansion(isPackExpansion);
     break;
   }
+  case attr::NoTrivialAutoVarInit: {
+    bool isInherited = Record.readInt();
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    New = new (Context) NoTrivialAutoVarInitAttr(Context, Info);
+    cast<InheritableAttr>(New)->setInherited(isInherited);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
   case attr::NoUniqueAddress: {
     bool isInherited = Record.readInt();
     bool isImplicit = Record.readInt();
@@ -2177,6 +2676,24 @@
     bool isPackExpansion = Record.readInt();
     New = new (Context) NoUwtableAttr(Context, Info);
     cast<InheritableAttr>(New)->setInherited(isInherited);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
+  case attr::NonAllocating: {
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    Expr * cond = Record.readExpr();
+    New = new (Context) NonAllocatingAttr(Context, Info, cond);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
+  case attr::NonBlocking: {
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    Expr * cond = Record.readExpr();
+    New = new (Context) NonBlockingAttr(Context, Info, cond);
     New->setImplicit(isImplicit);
     New->setPackExpansion(isPackExpansion);
     break;
@@ -2214,6 +2731,17 @@
     Expr * allocator = Record.readExpr();
     Expr * alignment = Record.readExpr();
     New = new (Context) OMPAllocateDeclAttr(Context, Info, allocatorType, allocator, alignment);
+    cast<InheritableAttr>(New)->setInherited(isInherited);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
+  case attr::OMPAssume: {
+    bool isInherited = Record.readInt();
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    std::string assumption= Record.readString();
+    New = new (Context) OMPAssumeAttr(Context, Info, assumption);
     cast<InheritableAttr>(New)->setInherited(isInherited);
     New->setImplicit(isImplicit);
     New->setPackExpansion(isPackExpansion);
@@ -2958,6 +3486,17 @@
     New->setPackExpansion(isPackExpansion);
     break;
   }
+  case attr::PreferredType: {
+    bool isInherited = Record.readInt();
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    TypeSourceInfo * type = Record.readTypeSourceInfo();
+    New = new (Context) PreferredTypeAttr(Context, Info, type);
+    cast<InheritableAttr>(New)->setInherited(isInherited);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
   case attr::PreserveAll: {
     bool isInherited = Record.readInt();
     bool isImplicit = Record.readInt();
@@ -2973,6 +3512,16 @@
     bool isImplicit = Record.readInt();
     bool isPackExpansion = Record.readInt();
     New = new (Context) PreserveMostAttr(Context, Info);
+    cast<InheritableAttr>(New)->setInherited(isInherited);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
+  case attr::PreserveNone: {
+    bool isInherited = Record.readInt();
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    New = new (Context) PreserveNoneAttr(Context, Info);
     cast<InheritableAttr>(New)->setInherited(isInherited);
     New->setImplicit(isImplicit);
     New->setPackExpansion(isPackExpansion);
@@ -3031,6 +3580,16 @@
     bool isPackExpansion = Record.readInt();
     RISCVInterruptAttr::InterruptType interrupt(static_cast<RISCVInterruptAttr::InterruptType>(Record.readInt()));
     New = new (Context) RISCVInterruptAttr(Context, Info, interrupt);
+    cast<InheritableAttr>(New)->setInherited(isInherited);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
+  case attr::RISCVVectorCC: {
+    bool isInherited = Record.readInt();
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    New = new (Context) RISCVVectorCCAttr(Context, Info);
     cast<InheritableAttr>(New)->setInherited(isInherited);
     New->setImplicit(isImplicit);
     New->setPackExpansion(isPackExpansion);
@@ -3098,14 +3657,6 @@
     std::string handleType= Record.readString();
     New = new (Context) ReleaseHandleAttr(Context, Info, handleType);
     cast<InheritableAttr>(New)->setInherited(isInherited);
-    New->setImplicit(isImplicit);
-    New->setPackExpansion(isPackExpansion);
-    break;
-  }
-  case attr::RenderScriptKernel: {
-    bool isImplicit = Record.readInt();
-    bool isPackExpansion = Record.readInt();
-    New = new (Context) RenderScriptKernelAttr(Context, Info);
     New->setImplicit(isImplicit);
     New->setPackExpansion(isPackExpansion);
     break;
@@ -3207,6 +3758,18 @@
     New->setPackExpansion(isPackExpansion);
     break;
   }
+  case attr::SYCLKernelEntryPoint: {
+    bool isInherited = Record.readInt();
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    TypeSourceInfo * kernelName = Record.readTypeSourceInfo();
+    bool invalid = Record.readInt();
+    New = new (Context) SYCLKernelEntryPointAttr(Context, Info, kernelName, invalid);
+    cast<InheritableAttr>(New)->setInherited(isInherited);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
   case attr::SYCLSpecialClass: {
     bool isInherited = Record.readInt();
     bool isImplicit = Record.readInt();
@@ -3287,6 +3850,30 @@
     New->setPackExpansion(isPackExpansion);
     break;
   }
+  case attr::SizedBy: {
+    bool isInherited = Record.readInt();
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    Expr * size = Record.readExpr();
+    int nestedLevel = Record.readInt();
+    New = new (Context) SizedByAttr(Context, Info, size, nestedLevel);
+    cast<InheritableAttr>(New)->setInherited(isInherited);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
+  case attr::SizedByOrNull: {
+    bool isInherited = Record.readInt();
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    Expr * size = Record.readExpr();
+    int nestedLevel = Record.readInt();
+    New = new (Context) SizedByOrNullAttr(Context, Info, size, nestedLevel);
+    cast<InheritableAttr>(New)->setInherited(isInherited);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
   case attr::SpeculativeLoadHardening: {
     bool isInherited = Record.readInt();
     bool isImplicit = Record.readInt();
@@ -3338,6 +3925,7 @@
     break;
   }
   case attr::Suppress: {
+    bool isInherited = Record.readInt();
     bool isImplicit = Record.readInt();
     bool isPackExpansion = Record.readInt();
     unsigned diagnosticIdentifiersSize = Record.readInt();
@@ -3350,6 +3938,7 @@
     for (unsigned i = 0; i != diagnosticIdentifiersSize; ++i)
       diagnosticIdentifiers.push_back(diagnosticIdentifiersStorage[i]);
     New = new (Context) SuppressAttr(Context, Info, diagnosticIdentifiers.data(), diagnosticIdentifiersSize);
+    cast<InheritableAttr>(New)->setInherited(isInherited);
     New->setImplicit(isImplicit);
     New->setPackExpansion(isPackExpansion);
     break;
@@ -3482,6 +4071,26 @@
     New->setPackExpansion(isPackExpansion);
     break;
   }
+  case attr::SwiftImportAsNonGeneric: {
+    bool isInherited = Record.readInt();
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    New = new (Context) SwiftImportAsNonGenericAttr(Context, Info);
+    cast<InheritableAttr>(New)->setInherited(isInherited);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
+  case attr::SwiftImportPropertyAsAccessors: {
+    bool isInherited = Record.readInt();
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    New = new (Context) SwiftImportPropertyAsAccessorsAttr(Context, Info);
+    cast<InheritableAttr>(New)->setInherited(isInherited);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
   case attr::SwiftIndirectResult: {
     bool isInherited = Record.readInt();
     bool isImplicit = Record.readInt();
@@ -3528,6 +4137,27 @@
     bool isPackExpansion = Record.readInt();
     New = new (Context) SwiftPrivateAttr(Context, Info);
     cast<InheritableAttr>(New)->setInherited(isInherited);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
+  case attr::SwiftVersionedAddition: {
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    VersionTuple version= Record.readVersionTuple();
+    Attr *additionalAttr = Record.readAttr();    bool isReplacedByActive = Record.readInt();
+    New = new (Context) SwiftVersionedAdditionAttr(Context, Info, version, additionalAttr, isReplacedByActive);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
+  case attr::SwiftVersionedRemoval: {
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    VersionTuple version= Record.readVersionTuple();
+    unsigned rawKind = Record.readInt();
+    bool isReplacedByActive = Record.readInt();
+    New = new (Context) SwiftVersionedRemovalAttr(Context, Info, version, rawKind, isReplacedByActive);
     New->setImplicit(isImplicit);
     New->setPackExpansion(isPackExpansion);
     break;
@@ -3676,9 +4306,11 @@
     break;
   }
   case attr::TypeNullable: {
+    bool isInherited = Record.readInt();
     bool isImplicit = Record.readInt();
     bool isPackExpansion = Record.readInt();
     New = new (Context) TypeNullableAttr(Context, Info);
+    cast<InheritableAttr>(New)->setInherited(isInherited);
     New->setImplicit(isImplicit);
     New->setPackExpansion(isPackExpansion);
     break;
@@ -3810,8 +4442,22 @@
     bool isImplicit = Record.readInt();
     bool isPackExpansion = Record.readInt();
     std::string guid= Record.readString();
-    MSGuidDecl * guidDecl = Record.GetLocalDeclAs<MSGuidDecl >(Record.readInt());
+    MSGuidDecl * guidDecl = Record.readDeclAs<MSGuidDecl >();
     New = new (Context) UuidAttr(Context, Info, guid, guidDecl);
+    cast<InheritableAttr>(New)->setInherited(isInherited);
+    New->setImplicit(isImplicit);
+    New->setPackExpansion(isPackExpansion);
+    break;
+  }
+  case attr::VTablePointerAuthentication: {
+    bool isInherited = Record.readInt();
+    bool isImplicit = Record.readInt();
+    bool isPackExpansion = Record.readInt();
+    VTablePointerAuthenticationAttr::VPtrAuthKeyType key(static_cast<VTablePointerAuthenticationAttr::VPtrAuthKeyType>(Record.readInt()));
+    VTablePointerAuthenticationAttr::AddressDiscriminationMode addressDiscrimination(static_cast<VTablePointerAuthenticationAttr::AddressDiscriminationMode>(Record.readInt()));
+    VTablePointerAuthenticationAttr::ExtraDiscrimination extraDiscrimination(static_cast<VTablePointerAuthenticationAttr::ExtraDiscrimination>(Record.readInt()));
+    int customDiscriminationValue = Record.readInt();
+    New = new (Context) VTablePointerAuthenticationAttr(Context, Info, key, addressDiscrimination, extraDiscrimination, customDiscriminationValue);
     cast<InheritableAttr>(New)->setInherited(isInherited);
     New->setImplicit(isImplicit);
     New->setPackExpansion(isPackExpansion);
