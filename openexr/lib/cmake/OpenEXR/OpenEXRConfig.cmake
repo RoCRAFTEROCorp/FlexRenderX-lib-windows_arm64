@@ -42,5 +42,9 @@ if (1)
   find_dependency(libdeflate)
 endif()
 
+if (1)
+  find_dependency(openjph)
+endif()
+
 include("${CMAKE_CURRENT_LIST_DIR}/OpenEXRTargets.cmake")
 check_required_components("OpenEXR")

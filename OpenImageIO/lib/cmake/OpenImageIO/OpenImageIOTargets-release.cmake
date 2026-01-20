@@ -20,7 +20,7 @@ list(APPEND _cmake_import_check_files_for_OpenImageIO::OpenImageIO_Util "${_IMPO
 set_property(TARGET OpenImageIO::OpenImageIO APPEND PROPERTY IMPORTED_CONFIGURATIONS RELEASE)
 set_target_properties(OpenImageIO::OpenImageIO PROPERTIES
   IMPORTED_IMPLIB_RELEASE "${_IMPORT_PREFIX}/lib/OpenImageIO.lib"
-  IMPORTED_LINK_DEPENDENT_LIBRARIES_RELEASE "Imath::Imath;OpenEXR::OpenEXR;OpenEXR::OpenEXRCore;OpenColorIO::OpenColorIO;TBB::tbb"
+  IMPORTED_LINK_DEPENDENT_LIBRARIES_RELEASE "Imath::Imath;OpenEXR::OpenEXR;openjph;OpenEXR::OpenEXRCore;OpenColorIO::OpenColorIO;TBB::tbb"
   IMPORTED_LOCATION_RELEASE "${_IMPORT_PREFIX}/bin/OpenImageIO.dll"
   )
 

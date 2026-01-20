@@ -32,6 +32,8 @@ endmacro()
 
 ####################################################################################
 
+include(CMakeFindDependencyMacro)
+
 # Gather MaterialX targets:
 include("${CMAKE_CURRENT_LIST_DIR}/MaterialXTargets.cmake")
 
@@ -46,6 +48,17 @@ set_and_check(MATERIALX_STDLIB_DIR "${PACKAGE_PREFIX_DIR}/libraries")
 if(ON AND OFF)
     set_and_check(MATERIALX_PYTHON_DIR "${PACKAGE_PREFIX_DIR}/python")
 endif()
+
+# Dependencies when building static libraries:
+if(NOT ON)
+if(OFF AND ON)
+    find_dependency(OpenImageIO CONFIG)
+endif()
+if(OFF)
+    find_dependency(OpenColorIO CONFIG)
+endif()
+endif()
+
 if(ON AND ON)
     set_and_check(MATERIALX_RESOURCES_DIR "${PACKAGE_PREFIX_DIR}/resources")
 endif()

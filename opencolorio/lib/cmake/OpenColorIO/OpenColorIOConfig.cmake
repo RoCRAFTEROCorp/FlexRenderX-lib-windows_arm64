@@ -30,11 +30,11 @@ if (NOT ON) # NOT ON
     ########################
 
     if (NOT TARGET expat::expat)
-        find_dependency(expat 2.6.4)
+        find_dependency(expat )
     endif()
 
     if (NOT TARGET Imath::Imath)
-        find_dependency(Imath 3.1.7)
+        find_dependency(Imath 3.2.2)
     endif()
 
     if (NOT TARGET pystring::pystring)
@@ -42,7 +42,7 @@ if (NOT ON) # NOT ON
     endif()
 
     if (NOT TARGET yaml-cpp::yaml-cpp)
-        find_dependency(yaml-cpp 0.7.0)
+        find_dependency(yaml-cpp 0.8.0)
         if (TARGET yaml-cpp AND NOT TARGET yaml-cpp::yaml-cpp)
             add_library(yaml-cpp::yaml-cpp ALIAS yaml-cpp)
         endif()
@@ -61,7 +61,7 @@ if (NOT ON) # NOT ON
     endif()
 
     if (NOT TARGET MINIZIP::minizip-ng)
-        find_dependency(minizip-ng 3.0.7)
+        find_dependency(minizip-ng 4.0.10)
     endif()
 
     # Remove OCIO custom find module path.

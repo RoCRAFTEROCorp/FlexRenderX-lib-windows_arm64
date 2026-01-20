@@ -174,13 +174,10 @@
 // See https://en.cppreference.com/w/cpp/compiler_support
 //
 // OIIO_CPLUSPLUS_VERSION : which C++ standard is compiling (14, 17, ...)
-// OIIO_CONSTEXPR14 :
 // OIIO_CONSTEXPR17 :
 // OIIO_CONSTEXPR20 : constexpr for C++ >= the designated version, otherwise
 //                    nothing (this is useful for things that can only be
 //                    constexpr for particular versions or greater).
-// OIIO_INLINE_CONSTEXPR : inline constexpr variables, added in C++17. For
-//                         older C++, static constexpr.
 //
 // Note: oiioversion.h defines OIIO_BUILD_CPP (set to 17, 20, etc.)
 // reflecting what OIIO itself was *built* with.  In contrast,
@@ -194,20 +191,20 @@
 #    define OIIO_CPLUSPLUS_VERSION 23
 #    define OIIO_CONSTEXPR20 constexpr
 #    define OIIO_CONSTEXPR23 constexpr
-#    define OIIO_INLINE_CONSTEXPR inline constexpr
 #elif (__cplusplus >= 202001L)
 #    define OIIO_CPLUSPLUS_VERSION 20
 #    define OIIO_CONSTEXPR20 constexpr
 #    define OIIO_CONSTEXPR23 /* not constexpr before C++23 */
-#    define OIIO_INLINE_CONSTEXPR inline constexpr
 #elif (__cplusplus >= 201703L) || (defined(_MSC_VER) && _MSC_VER >= 1914)
 #    define OIIO_CPLUSPLUS_VERSION 17
 #    define OIIO_CONSTEXPR20 /* not constexpr before C++20 */
 #    define OIIO_CONSTEXPR23 /* not constexpr before C++23 */
-#    define OIIO_INLINE_CONSTEXPR inline constexpr
 #else
 #    error "This version of OIIO is meant to work only with C++17 and above"
 #endif
+
+// DEPRECATED(3.1): use C++17 inline constexpr
+#define OIIO_INLINE_CONSTEXPR inline constexpr
 
 // DEPRECATED(3.0): use C++17 constexpr
 #define OIIO_CONSTEXPR17 constexpr
@@ -534,7 +531,7 @@
 
 
 
-OIIO_NAMESPACE_BEGIN
+OIIO_NAMESPACE_3_1_BEGIN
 
 /// Class for describing endianness. Test for endianness as
 /// `if (endian::native == endian::little)` or
@@ -618,8 +615,8 @@ inline bool cpu_has_avx512bw() {int i[4]; cpuid(i,7,0); return (i[1] & (1<<30)) 
 inline bool cpu_has_avx512vl() {int i[4]; cpuid(i,7,0); return (i[1] & (0x80000000 /*1<<31*/)) != 0; }
 
 // portable aligned malloc
-OIIO_API void* aligned_malloc(std::size_t size, std::size_t align);
-OIIO_API void  aligned_free(void* ptr);
+OIIO_UTIL_API void* aligned_malloc(std::size_t size, std::size_t align);
+OIIO_UTIL_API void  aligned_free(void* ptr);
 
 // basic wrappers to new/delete over-aligned types since this isn't guaranteed to be supported until C++17
 template <typename T, class... Args>
@@ -644,11 +641,12 @@ inline void aligned_delete(T* t) {
 // DEPRECATED(2.6)
 using std::enable_if_t;
 
+OIIO_NAMESPACE_3_1_END
+
+
 // An enable_if helper to be used in template parameters which results in
 // much shorter symbols: https://godbolt.org/z/sWw4vP
 // Borrowed from fmtlib.
 #ifndef OIIO_ENABLE_IF
 #   define OIIO_ENABLE_IF(...) std::enable_if_t<(__VA_ARGS__), int> = 0
 #endif
-
-OIIO_NAMESPACE_END

@@ -32,7 +32,7 @@ include(CMakeFindDependencyMacro)
 
 # add here all the find_dependency() whenever switching to config based dependencies
 if (NOT OFF AND NOT OPENIMAGEIO_CONFIG_DO_NOT_FIND_IMATH)
-    find_dependency(Imath 3.1.7
+    find_dependency(Imath 3.2.2
                     HINTS C:/bln-lib/build/S/VS1564R/Release/imath/lib/cmake/Imath)
 endif ()
 
@@ -82,7 +82,7 @@ if (NOT 1)
 endif ()
 
 set (OIIO_USING_IMATH_VERSION_MAJOR 3)
-set (OIIO_USING_IMATH_VERSION_MINOR 1)
+set (OIIO_USING_IMATH_VERSION_MINOR 2)
 
 #...logic to determine installedPrefix from the own location...
 #set (OpenImageIO_CONFIG_DIR  "${installedPrefix}/")

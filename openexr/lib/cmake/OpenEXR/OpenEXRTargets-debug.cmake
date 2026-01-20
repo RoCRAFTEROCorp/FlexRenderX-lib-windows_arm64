@@ -29,6 +29,7 @@ list(APPEND _cmake_import_check_files_for_OpenEXR::IlmThread "${_IMPORT_PREFIX}/
 set_property(TARGET OpenEXR::OpenEXRCore APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
 set_target_properties(OpenEXR::OpenEXRCore PROPERTIES
   IMPORTED_IMPLIB_DEBUG "${_IMPORT_PREFIX}/lib/OpenEXRCore_d.lib"
+  IMPORTED_LINK_DEPENDENT_LIBRARIES_DEBUG "openjph"
   IMPORTED_LOCATION_DEBUG "${_IMPORT_PREFIX}/bin/OpenEXRCore_d.dll"
   )
 

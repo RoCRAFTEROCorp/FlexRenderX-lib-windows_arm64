@@ -83,7 +83,7 @@ set_target_properties(OpenEXR::Iex PROPERTIES
   INTERFACE_COMPILE_DEFINITIONS "OPENEXR_DLL"
   INTERFACE_COMPILE_FEATURES "cxx_std_17"
   INTERFACE_INCLUDE_DIRECTORIES "${_IMPORT_PREFIX}/include"
-  INTERFACE_LINK_LIBRARIES "OpenEXR::IlmThreadConfig;OpenEXR::IlmThreadConfig"
+  INTERFACE_LINK_LIBRARIES "OpenEXR::OpenEXRConfig;OpenEXR::OpenEXRConfig"
 )
 
 # Create imported target OpenEXR::IlmThread
@@ -93,7 +93,7 @@ set_target_properties(OpenEXR::IlmThread PROPERTIES
   INTERFACE_COMPILE_DEFINITIONS "OPENEXR_DLL"
   INTERFACE_COMPILE_FEATURES "cxx_std_17"
   INTERFACE_INCLUDE_DIRECTORIES "${_IMPORT_PREFIX}/include"
-  INTERFACE_LINK_LIBRARIES "OpenEXR::IlmThreadConfig;OpenEXR::IlmThreadConfig;OpenEXR::Iex;Threads::Threads"
+  INTERFACE_LINK_LIBRARIES "OpenEXR::OpenEXRConfig;OpenEXR::OpenEXRConfig;OpenEXR::Iex;Threads::Threads"
 )
 
 # Create imported target OpenEXR::OpenEXRCore
@@ -103,7 +103,7 @@ set_target_properties(OpenEXR::OpenEXRCore PROPERTIES
   INTERFACE_COMPILE_DEFINITIONS "OPENEXR_DLL"
   INTERFACE_COMPILE_FEATURES "cxx_std_17"
   INTERFACE_INCLUDE_DIRECTORIES "${_IMPORT_PREFIX}/include"
-  INTERFACE_LINK_LIBRARIES "OpenEXR::IlmThreadConfig;Imath::Imath"
+  INTERFACE_LINK_LIBRARIES "OpenEXR::OpenEXRConfig;Imath::Imath"
 )
 
 # Create imported target OpenEXR::OpenEXR
@@ -113,7 +113,7 @@ set_target_properties(OpenEXR::OpenEXR PROPERTIES
   INTERFACE_COMPILE_DEFINITIONS "OPENEXR_DLL"
   INTERFACE_COMPILE_FEATURES "cxx_std_17"
   INTERFACE_INCLUDE_DIRECTORIES "${_IMPORT_PREFIX}/include"
-  INTERFACE_LINK_LIBRARIES "OpenEXR::IlmThreadConfig;Imath::Imath;OpenEXR::IlmThreadConfig;OpenEXR::Iex;OpenEXR::IlmThread;OpenEXR::OpenEXRCore"
+  INTERFACE_LINK_LIBRARIES "OpenEXR::OpenEXRConfig;Imath::Imath;OpenEXR::OpenEXRConfig;OpenEXR::Iex;OpenEXR::IlmThread;OpenEXR::OpenEXRCore"
 )
 
 # Create imported target OpenEXR::OpenEXRUtil
@@ -123,7 +123,7 @@ set_target_properties(OpenEXR::OpenEXRUtil PROPERTIES
   INTERFACE_COMPILE_DEFINITIONS "OPENEXR_DLL"
   INTERFACE_COMPILE_FEATURES "cxx_std_17"
   INTERFACE_INCLUDE_DIRECTORIES "${_IMPORT_PREFIX}/include"
-  INTERFACE_LINK_LIBRARIES "OpenEXR::IlmThreadConfig;OpenEXR::OpenEXR;OpenEXR::OpenEXRCore"
+  INTERFACE_LINK_LIBRARIES "OpenEXR::OpenEXRConfig;OpenEXR::OpenEXR;OpenEXR::OpenEXRCore"
 )
 
 # Load information for each installed configuration.
