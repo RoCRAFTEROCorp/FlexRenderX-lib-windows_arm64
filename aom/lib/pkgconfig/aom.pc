@@ -1,5 +1,5 @@
 # libaom pkg-config.
-prefix=C:/bln-lib/build/S/VS1564D/Debug/aom
+prefix=C:/bln-lib/build/S/VS1564R/Release/aom
 exec_prefix=${prefix}
 includedir=${prefix}/include
 libdir=${exec_prefix}/lib
