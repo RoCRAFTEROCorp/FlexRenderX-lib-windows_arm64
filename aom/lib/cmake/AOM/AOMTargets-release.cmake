@@ -1,25 +1,25 @@
 #----------------------------------------------------------------
-# Generated CMake target import file for configuration "Debug".
+# Generated CMake target import file for configuration "Release".
 #----------------------------------------------------------------
 
 # Commands may need to know the format version.
 set(CMAKE_IMPORT_FILE_VERSION 1)
 
-# Import target "AOM::aom" for configuration "Debug"
-set_property(TARGET AOM::aom APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
+# Import target "AOM::aom" for configuration "Release"
+set_property(TARGET AOM::aom APPEND PROPERTY IMPORTED_CONFIGURATIONS RELEASE)
 set_target_properties(AOM::aom PROPERTIES
-  IMPORTED_IMPLIB_DEBUG "${_IMPORT_PREFIX}/lib/aom_dll.lib"
-  IMPORTED_LOCATION_DEBUG "${_IMPORT_PREFIX}/bin/aom.dll"
+  IMPORTED_IMPLIB_RELEASE "${_IMPORT_PREFIX}/lib/aom_dll.lib"
+  IMPORTED_LOCATION_RELEASE "${_IMPORT_PREFIX}/bin/aom.dll"
   )
 
 list(APPEND _cmake_import_check_targets AOM::aom )
 list(APPEND _cmake_import_check_files_for_AOM::aom "${_IMPORT_PREFIX}/lib/aom_dll.lib" "${_IMPORT_PREFIX}/bin/aom.dll" )
 
-# Import target "AOM::aom_static" for configuration "Debug"
-set_property(TARGET AOM::aom_static APPEND PROPERTY IMPORTED_CONFIGURATIONS DEBUG)
+# Import target "AOM::aom_static" for configuration "Release"
+set_property(TARGET AOM::aom_static APPEND PROPERTY IMPORTED_CONFIGURATIONS RELEASE)
 set_target_properties(AOM::aom_static PROPERTIES
-  IMPORTED_LINK_INTERFACE_LANGUAGES_DEBUG "C"
-  IMPORTED_LOCATION_DEBUG "${_IMPORT_PREFIX}/lib/aom.lib"
+  IMPORTED_LINK_INTERFACE_LANGUAGES_RELEASE "C"
+  IMPORTED_LOCATION_RELEASE "${_IMPORT_PREFIX}/lib/aom.lib"
   )
 
 list(APPEND _cmake_import_check_targets AOM::aom_static )

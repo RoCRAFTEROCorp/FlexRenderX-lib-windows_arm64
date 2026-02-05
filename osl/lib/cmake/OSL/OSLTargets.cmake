@@ -60,7 +60,7 @@ add_library(OSL::oslcomp SHARED IMPORTED)
 
 set_target_properties(OSL::oslcomp PROPERTIES
   INTERFACE_COMPILE_FEATURES "cxx_std_17"
-  INTERFACE_INCLUDE_DIRECTORIES "C:/bln-lib/build/S/VS1564R/Release/osl/include"
+  INTERFACE_INCLUDE_DIRECTORIES "${_IMPORT_PREFIX}/include"
   INTERFACE_LINK_LIBRARIES "OpenImageIO::OpenImageIO;\$<TARGET_NAME_IF_EXISTS:Imath::Imath>;\$<TARGET_NAME_IF_EXISTS:Imath::Half>"
 )
 
@@ -69,7 +69,7 @@ add_library(OSL::oslquery SHARED IMPORTED)
 
 set_target_properties(OSL::oslquery PROPERTIES
   INTERFACE_COMPILE_FEATURES "cxx_std_17"
-  INTERFACE_INCLUDE_DIRECTORIES "C:/bln-lib/build/S/VS1564R/Release/osl/include"
+  INTERFACE_INCLUDE_DIRECTORIES "${_IMPORT_PREFIX}/include"
   INTERFACE_LINK_LIBRARIES "OpenImageIO::OpenImageIO_Util"
 )
 
@@ -78,7 +78,7 @@ add_library(OSL::oslexec SHARED IMPORTED)
 
 set_target_properties(OSL::oslexec PROPERTIES
   INTERFACE_COMPILE_FEATURES "cxx_std_17"
-  INTERFACE_INCLUDE_DIRECTORIES "C:/bln-lib/build/S/VS1564R/Release/osl/include;C:/bln-lib/build/S/VS1564R/Release/imath/include"
+  INTERFACE_INCLUDE_DIRECTORIES "${_IMPORT_PREFIX}/include"
   INTERFACE_LINK_LIBRARIES "OSL::oslquery;OSL::oslnoise;OpenImageIO::OpenImageIO;\$<TARGET_NAME_IF_EXISTS:Imath::Imath>;\$<TARGET_NAME_IF_EXISTS:Imath::Half>"
 )
 
@@ -87,7 +87,7 @@ add_library(OSL::oslnoise SHARED IMPORTED)
 
 set_target_properties(OSL::oslnoise PROPERTIES
   INTERFACE_COMPILE_FEATURES "cxx_std_17"
-  INTERFACE_INCLUDE_DIRECTORIES "C:/bln-lib/build/S/VS1564R/Release/osl/include"
+  INTERFACE_INCLUDE_DIRECTORIES "${_IMPORT_PREFIX}/include"
   INTERFACE_LINK_LIBRARIES "OpenImageIO::OpenImageIO;\$<TARGET_NAME_IF_EXISTS:Imath::Imath>;\$<TARGET_NAME_IF_EXISTS:Imath::Half>"
 )
 

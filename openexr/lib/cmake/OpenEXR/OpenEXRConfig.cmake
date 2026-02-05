@@ -38,7 +38,7 @@ unset(openexr_needthreads)
 
 find_dependency(Imath)
 
-if (1)
+if (1 AND 0)
   find_dependency(libdeflate)
 endif()
 
