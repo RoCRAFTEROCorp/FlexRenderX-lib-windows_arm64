@@ -25,6 +25,7 @@
 #include <OpenImageIO/dassert.h>
 #include <OpenImageIO/export.h>
 #include <OpenImageIO/oiioversion.h>
+#include <OpenImageIO/span.h>
 #include <OpenImageIO/string_view.h>
 #include <OpenImageIO/strutil.h>
 
@@ -338,6 +339,20 @@ struct OIIO_UTIL_API TypeDesc {
     static BASETYPE basetype_merge(TypeDesc a, TypeDesc b, TypeDesc c) {
         return basetype_merge(basetype_merge(a, b), c);
     }
+    /// Merge the basetype of a contiguous span of TypeDesc's
+    static BASETYPE basetype_merge(cspan<TypeDesc> types) {
+        TypeDesc merged_type;
+        for (auto t : types)
+            merged_type = basetype_merge(merged_type, t);
+        return BASETYPE(merged_type.basetype);
+    }
+    /// Are all of the types in a contiguous span exactly the same?
+    static bool all_types_equal(cspan<TypeDesc> types) {
+        bool r = true;
+        for (size_t i = 1, e = types.size(); i < e; ++i)
+            r &= (types[i] == types[0]);
+        return r;
+    }
 };
 
 // Validate that TypeDesc can be used directly as POD in a C interface.
@@ -385,6 +400,7 @@ inline constexpr TypeDesc TypeHalf (TypeDesc::HALF);
 inline constexpr TypeDesc TypeTimeCode (TypeDesc::UINT, TypeDesc::SCALAR, TypeDesc::TIMECODE, 2);
 inline constexpr TypeDesc TypeKeyCode (TypeDesc::INT, TypeDesc::SCALAR, TypeDesc::KEYCODE, 7);
 inline constexpr TypeDesc TypeRational(TypeDesc::INT, TypeDesc::VEC2, TypeDesc::RATIONAL);
+inline constexpr TypeDesc TypeURational(TypeDesc::UINT, TypeDesc::VEC2, TypeDesc::RATIONAL);
 inline constexpr TypeDesc TypePointer(TypeDesc::PTR);
 inline constexpr TypeDesc TypeUstringhash(TypeDesc::USTRINGHASH);
 
@@ -409,7 +425,7 @@ template<> struct BaseTypeFromC<uint64_t> { static constexpr TypeDesc::BASETYPE 
 template<> struct BaseTypeFromC<const uint64_t> { static constexpr TypeDesc::BASETYPE value = TypeDesc::UINT64; };
 template<> struct BaseTypeFromC<int64_t> { static constexpr TypeDesc::BASETYPE value = TypeDesc::INT64; };
 template<> struct BaseTypeFromC<const int64_t> { static constexpr TypeDesc::BASETYPE value = TypeDesc::INT64; };
-#if defined(__GNUC__) && (ULONG_MAX == 0xffffffffffffffff) && !(defined(__APPLE__) && defined(__MACH__)) || defined(__NetBSD__)
+#if defined(__GNUC__) && (ULONG_MAX == 0xffffffffffffffff) && !(defined(__APPLE__) && defined(__MACH__)) && !defined(__OpenBSD__) || defined(__NetBSD__)
 // Some platforms consider int64_t and long long to be different types, even
 // though they are actually the same size.
 static_assert(!std::is_same_v<unsigned long long, uint64_t>);

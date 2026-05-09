@@ -62,7 +62,7 @@ set_target_properties(manifold::manifold PROPERTIES
   INTERFACE_COMPILE_FEATURES "cxx_std_17"
   INTERFACE_COMPILE_OPTIONS "-DMANIFOLD_PAR=1"
   INTERFACE_INCLUDE_DIRECTORIES "${_IMPORT_PREFIX}/include"
-  INTERFACE_LINK_LIBRARIES "\$<\$<BOOL:OFF>:TracyClient>;\$<LINK_ONLY:\$<\$<BOOL:ON>:TBB::tbb>>;\$<LINK_ONLY:\$<\$<BOOL:OFF>:Clipper2::Clipper2>>;\$<LINK_ONLY:\$<\$<BOOL:OFF>:assimp::assimp>>"
+  INTERFACE_LINK_LIBRARIES "\$<\$<BOOL:OFF>:TracyClient>;\$<LINK_ONLY:\$<\$<BOOL:ON>:TBB::tbb>>;\$<LINK_ONLY:\$<\$<BOOL:OFF>:Clipper2::Clipper2>>"
 )
 
 # Load information for each installed configuration.

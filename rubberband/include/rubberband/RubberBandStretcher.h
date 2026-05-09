@@ -31,7 +31,7 @@
 #undef RUBBERBAND_DLLEXPORT
 #ifdef _MSC_VER
 #ifndef RUBBERBAND_STATIC
-#define RUBBERBAND_DLLEXPORT __declspec(dllexport)
+#define RUBBERBAND_DLLEXPORT
 #else
 #define RUBBERBAND_DLLEXPORT
 #endif

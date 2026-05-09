@@ -36,7 +36,7 @@ extern "C" {
 #undef RB_EXTERN
 #ifdef _MSC_VER
 #ifndef RUBBERBAND_STATIC
-#define RB_EXTERN extern __declspec(dllexport)
+#define RB_EXTERN extern
 #else
 #define RB_EXTERN extern
 #endif

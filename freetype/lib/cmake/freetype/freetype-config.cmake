@@ -60,7 +60,7 @@ add_library(freetype STATIC IMPORTED)
 
 set_target_properties(freetype PROPERTIES
   INTERFACE_INCLUDE_DIRECTORIES "${_IMPORT_PREFIX}/include/freetype2"
-  INTERFACE_LINK_LIBRARIES "C:/bln-lib/build/S/VS1564R/Release/zlib/lib/zlibstatic.lib;C:/bln-lib/build/S/VS1564R/Release/brotli/lib/brotlidec.lib"
+  INTERFACE_LINK_LIBRARIES "C:/bln-lib/build/S/VS1564R/Release/zlib/lib/zlibstatic.lib;C:/bln-lib/build/S/VS1564R/Release/brotli/lib/brotlicommon-static.lib"
 )
 
 # Create imported target Freetype::Freetype

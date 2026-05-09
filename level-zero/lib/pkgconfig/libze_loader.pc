@@ -5,7 +5,7 @@ libdir=${prefix}/lib
 Name: Level Zero Loader
 Description: Runtime Library Loader for Level Zero
 URL: https://github.com/oneapi-src/level-zero
-Version: 1.21.9
+Version: 1.22.2
 Requires: 
 Libs: -L${libdir} -lze_loader
 CFlags: -I${includedir}

@@ -30,7 +30,7 @@
 
 #undef RUBBERBAND_LIVE_DLLEXPORT
 #ifdef _MSC_VER
-#define RUBBERBAND_LIVE_DLLEXPORT __declspec(dllexport)
+#define RUBBERBAND_LIVE_DLLEXPORT 
 #else
 #define RUBBERBAND_LIVE_DLLEXPORT
 #endif

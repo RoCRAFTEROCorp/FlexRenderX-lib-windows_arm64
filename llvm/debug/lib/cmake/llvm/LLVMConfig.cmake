@@ -253,7 +253,7 @@ set(LLVM_HAVE_OPT_VIEWER_MODULES 0)
 set(LLVM_CONFIGURATION_TYPES )
 set(LLVM_ENABLE_SHARED_LIBS OFF)
 
-set(LLVM_DEFAULT_EXTERNAL_LIT "C:/bln-lib/build/S/VS1564D/build/ll/src/ll-build/./bin/llvm-lit.py")
+set(LLVM_DEFAULT_EXTERNAL_LIT "C:/bln-lib/build/S/VS1564D/build/llvm/src/external_llvm-build/./bin/llvm-lit.py")
 set(LLVM_LIT_ARGS "-sv")
 
 if(NOT TARGET LLVMSupport)

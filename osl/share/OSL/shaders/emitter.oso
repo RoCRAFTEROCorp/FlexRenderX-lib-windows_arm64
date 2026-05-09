@@ -1,5 +1,5 @@
 OpenShadingLanguage 1.00
-# Compiled by oslc 1.14.7.0
+# Compiled by oslc 1.15.3.0
 # options: -q -IC:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders -IC:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders -IC:/bln-lib/build/S/VS1564R/build/osl/src/external_osl/src/shaders -o C:/bln-lib/build/S/VS1564R/build/osl/src/external_osl-build/src/shaders/emitter.oso
 surface emitter	%meta{string,help,"Lambertian emitter material"} 
 param	float	power	1		%meta{string,help,"Total power of the light"}  %read{3,3} %write{2147483647,-1}
